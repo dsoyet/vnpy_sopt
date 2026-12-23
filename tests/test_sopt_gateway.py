@@ -1,45 +1,35 @@
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
 import pytest
 
-pytest.importorskip("vnpy_sopt.api", reason="缺少原生扩展")
 
-from vnpy.event import EventEngine  # noqa: E402
-from vnpy.trader.constant import (  # noqa: E402
+from vnpy.event import EventEngine
+from vnpy.trader.constant import (
     Direction,
     Exchange,
     Offset,
     OrderType,
-    Product,
     Status,
 )
-from vnpy.trader.object import (  # noqa: E402
-    ContractData,
+from vnpy.trader.object import (
     OrderData,
     OrderRequest,
     PositionData,
     TickData,
 )
 
-from vnpy_sopt.api import (  # noqa: E402
+from vnpy_sopt.api import (
     THOST_FTDC_D_Buy,
-    THOST_FTDC_OAS_Accepted,
-    THOST_FTDC_OAS_Rejected,
-    THOST_FTDC_OAS_Submitted,
     THOST_FTDC_OF_Open,
     THOST_FTDC_OPT_LimitPrice,
-    THOST_FTDC_OST_AllTraded,
-    THOST_FTDC_OST_Canceled,
     THOST_FTDC_OST_NoTradeQueueing,
-    THOST_FTDC_OST_PartTradedQueueing,
     THOST_FTDC_PD_Long,
     THOST_FTDC_TC_GFD,
     THOST_FTDC_VC_AV,
 )
-from vnpy_sopt.gateway import sopt_gateway  # noqa: E402
-from vnpy_sopt.gateway.sopt_gateway import (  # noqa: E402
+from vnpy_sopt.gateway.sopt_gateway import (
     CHINA_TZ,
     SoptGateway,
     SoptMdApi,
@@ -65,7 +55,9 @@ class CallRecorder:
     def __init__(self) -> None:
         self.calls: list[tuple[str, Any]] = []
 
-    def patch(self, monkeypatch: pytest.MonkeyPatch, api: object, names: list[str]) -> None:
+    def patch(
+        self, monkeypatch: pytest.MonkeyPatch, api: object, names: list[str]
+    ) -> None:
         for name in names:
             monkeypatch.setattr(api, name, self.make_stub(name))
 
@@ -73,6 +65,7 @@ class CallRecorder:
         def stub(*args: Any) -> int:
             self.calls.append((name, args[0] if args else None))
             return 0
+
         return stub
 
     def names(self) -> list[str]:
@@ -87,8 +80,11 @@ TD_METHODS: list[str] = [
     "init",
     "exit",
     "reqAuthenticate",
+    "reqSettlementInfoConfirm",
     "reqUserLogin",
     "reqQryInstrument",
+    "reqQryOrder",
+    "reqQryTrade",
     "reqOrderInsert",
     "reqOrderAction",
     "reqQryTradingAccount",
@@ -102,14 +98,8 @@ MD_METHODS: list[str] = [
     "exit",
     "reqUserLogin",
     "subscribeMarketData",
+    "unSubscribeMarketData",
 ]
-
-
-@pytest.fixture(autouse=True)
-def clear_contracts() -> Iterator[None]:
-    sopt_gateway.symbol_contract_map.clear()
-    yield
-    sopt_gateway.symbol_contract_map.clear()
 
 
 @pytest.fixture
@@ -123,7 +113,9 @@ def recorder() -> CallRecorder:
 
 
 @pytest.fixture
-def gateway(sink: Sink, recorder: CallRecorder, monkeypatch: pytest.MonkeyPatch) -> SoptGateway:
+def gateway(
+    sink: Sink, recorder: CallRecorder, monkeypatch: pytest.MonkeyPatch
+) -> SoptGateway:
     engine: EventEngine = EventEngine()
     gateway: SoptGateway = SoptGateway(engine, "SOPT")
     sink.attach(gateway)
@@ -142,22 +134,63 @@ def md_api(gateway: SoptGateway) -> SoptMdApi:
     return gateway.md_api
 
 
-def add_contract(
-    symbol: str = "10004829",
-    exchange: Exchange = Exchange.SSE,
-    size: int = 10000,
-) -> None:
-    contract: ContractData = ContractData(
-        symbol=symbol,
-        exchange=exchange,
-        name=symbol,
-        product=Product.OPTION,
-        size=size,
-        pricetick=0.0001,
-        gateway_name="SOPT",
+def instrument(**fields: Any) -> dict:
+    return dict(
+        dict(
+            ProductClass="7",
+            InstrumentID="10004829",
+            InstrumentName="Test",
+            UnderlyingInstrID="510050",
+            VolumeMultiple=10000,
+            PriceTick=0.0001,
+            ExchangeID="SSE",
+            OptionsType="1",
+            DeliveryYear=2026,
+            DeliveryMonth=12,
+            ExpireDate="20261223",
+            InstrumentCode="510050C2612M02500",
+            StrikePrice=2.5,
+            IsTrading=1,
+            MinLimitOrderVolume=1,
+            MaxLimitOrderVolume=50,
+            MinBuyVolume=1,
+            MinSellVolume=1,
+        ),
+        **fields,
     )
-    contract.extra = {"trading_active": True}
-    sopt_gateway.symbol_contract_map[symbol] = contract
+
+
+def login(td: SoptTdApi) -> None:
+    td.userid = "test"
+    td.brokerid = "9999"
+    td.next_query = 0
+    td.onFrontConnected()
+    td.onRspAuthenticate({"UserID": "test"}, {}, td.reqid, True)
+    td.onRspUserLogin(
+        dict(
+            TradingDay="20240315",
+            BrokerID="9999",
+            UserID="test",
+            FrontID=1,
+            SessionID=2,
+            MaxOrderRef="6",
+        ),
+        {},
+        td.reqid,
+        True,
+    )
+    td.onRspSettlementInfoConfirm({}, {}, td.reqid, True)
+
+
+@pytest.fixture
+def ready(td_api: SoptTdApi, recorder: CallRecorder) -> SoptTdApi:
+    login(td_api)
+    td_api.onRspQryInstrument(instrument(), {}, td_api.reqid, False)
+    assert not td_api.gateway.contracts
+    td_api.onRspQryInstrument({}, {}, td_api.reqid, True)
+    td_api.next_query = 0
+    recorder.calls.clear()
+    return td_api
 
 
 def order_request() -> OrderRequest:
@@ -218,7 +251,8 @@ def depth_data(**overrides: Any) -> dict[str, Any]:
 def rtn_order(**overrides: Any) -> dict[str, Any]:
     data: dict[str, Any] = {
         "InstrumentID": "10004829",
-        "InsertDate": "20250926",
+        "ExchangeID": "SSE",
+        "InsertDate": "20240315",
         "InsertTime": "09:30:00",
         "OrderStatus": THOST_FTDC_OST_NoTradeQueueing,
         "FrontID": 1,
@@ -242,7 +276,10 @@ def position_data(**overrides: Any) -> dict[str, Any]:
     data: dict[str, Any] = {
         "InstrumentID": "10004829",
         "PosiDirection": THOST_FTDC_PD_Long,
-        "YdPosition": 9,
+        "HedgeFlag": "1",
+        "StrikeFrozen": 0,
+        "AbandonFrozen": 0,
+        "CombPosition": 0,
         "TodayPosition": 2,
         "Position": 5,
         "PositionProfit": 12.5,
@@ -254,12 +291,18 @@ def position_data(**overrides: Any) -> dict[str, Any]:
     return data
 
 
-def test_connect_prefixes_bare_address(gateway: SoptGateway, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_connect_prefixes_bare_address(
+    gateway: SoptGateway, monkeypatch: pytest.MonkeyPatch
+) -> None:
     seen: dict[str, str] = {}
-    monkeypatch.setattr(gateway.td_api, "connect", lambda *args: seen.__setitem__("td", args[0]))
-    monkeypatch.setattr(gateway.md_api, "connect", lambda *args: seen.__setitem__("md", args[0]))
+    monkeypatch.setattr(
+        gateway.td_api, "connect", lambda *args: seen.__setitem__("td", args[0])
+    )
+    monkeypatch.setattr(
+        gateway.md_api, "connect", lambda *args: seen.__setitem__("md", args[0])
+    )
 
-    setting: dict[str, Any] = dict(SoptGateway.default_setting)
+    setting: dict[str, Any] = dict.fromkeys(SoptGateway.default_setting, "test")
     setting["交易服务器"] = "127.0.0.1:41205"
     setting["行情服务器"] = "tcp://127.0.0.1:41213"
     gateway.connect(setting)
@@ -268,107 +311,173 @@ def test_connect_prefixes_bare_address(gateway: SoptGateway, monkeypatch: pytest
     assert seen["md"] == "tcp://127.0.0.1:41213"
 
 
-def test_send_order_returns_local_id(td_api: SoptTdApi, sink: Sink, recorder: CallRecorder) -> None:
-    td_api.frontid = 1
-    td_api.sessionid = 2
-
-    vt_orderid: str = td_api.send_order(order_request())
-
-    assert vt_orderid == "SOPT.1_2_1"
-    request: dict[str, Any] = recorder.calls[0][1]
-    assert recorder.names() == ["reqOrderInsert"]
-    assert request["OrderRef"] == "1"
-    assert sink.orders[0].orderid == "1_2_1"
+def test_order_and_rejection(
+    ready: SoptTdApi, sink: Sink, recorder: CallRecorder
+) -> None:
+    assert ready.send_order(order_request()) == "SOPT.1_2_7"
+    payload = recorder.calls[0][1]
+    assert payload["OrderRef"] == "7" and payload["CombHedgeFlag"] == "1"
     assert sink.orders[0].status == Status.SUBMITTING
+    ready.onRspOrderInsert(payload, {}, ready.reqid, True)
+    assert len(sink.orders) == 1
+    ready.onErrRtnOrderInsert(payload, {"ErrorID": 42})
+    assert sink.orders[-1].status == Status.REJECTED
 
 
 @pytest.mark.parametrize(
-    ("sopt_status", "vt_status"),
+    ("status", "submit", "expected"),
     [
-        (THOST_FTDC_OAS_Submitted, Status.SUBMITTING),
-        (THOST_FTDC_OAS_Accepted, Status.SUBMITTING),
-        (THOST_FTDC_OAS_Rejected, Status.REJECTED),
-        (THOST_FTDC_OST_NoTradeQueueing, Status.NOTTRADED),
-        (THOST_FTDC_OST_PartTradedQueueing, Status.PARTTRADED),
-        (THOST_FTDC_OST_AllTraded, Status.ALLTRADED),
-        (THOST_FTDC_OST_Canceled, Status.CANCELLED),
+        ("a", "0", Status.SUBMITTING),
+        ("3", "3", Status.NOTTRADED),
+        ("1", "3", Status.PARTTRADED),
+        ("0", "3", Status.ALLTRADED),
+        ("5", "3", Status.CANCELLED),
+        ("5", "4", Status.REJECTED),
+        ("3", "5", Status.NOTTRADED),
+        ("2", "3", Status.CANCELLED),
     ],
 )
-def test_order_status_mapping(td_api: SoptTdApi, sink: Sink, sopt_status: str, vt_status: Status) -> None:
-    add_contract()
-    td_api.contract_inited = True
-    td_api.onRtnOrder(rtn_order(OrderStatus=sopt_status))
-
-    order: OrderData = sink.orders[0]
-    assert order.orderid == "1_2_7"
-    assert order.status == vt_status
-    assert order.direction == Direction.LONG
-    assert order.offset == Offset.OPEN
-    assert order.type == OrderType.LIMIT
-    assert order.datetime == datetime(2025, 9, 26, 9, 30, tzinfo=CHINA_TZ)
+def test_order_reports(
+    ready: SoptTdApi, sink: Sink, status: str, submit: str, expected: Status
+) -> None:
+    ready.onRtnOrder(rtn_order(OrderStatus=status, OrderSubmitStatus=submit))
+    order = sink.orders[0]
+    assert order.orderid == "1_2_7" and order.status == expected
+    assert order.datetime == datetime(2024, 3, 15, 9, 30, tzinfo=CHINA_TZ)
 
 
-def test_position_yd_volume_subtracts_today(td_api: SoptTdApi, sink: Sink) -> None:
-    add_contract(size=10000)
-    td_api.onRspQryInvestorPosition(position_data(), {}, 1, True)
-
-    position: PositionData = sink.positions[0]
-    assert position.exchange == Exchange.SSE
-    assert position.direction == Direction.LONG
-    assert position.yd_volume == 3
-    assert position.volume == 5
-    assert position.price == 2500 / (5 * 10000)
-    assert position.frozen == 1
-    assert position.pnl == 12.5
-    assert td_api.positions == {}
-
-
-def test_combination_symbol_position_uses_sse(td_api: SoptTdApi, sink: Sink) -> None:
-    symbol: str = "10004829&10004830"
-    add_contract(symbol=symbol, exchange=Exchange.SZSE, size=10000)
-    td_api.onRspQryInvestorPosition(
-        position_data(InstrumentID=symbol, Position=5, TodayPosition=2),
-        {},
-        1,
-        True,
+def test_trade_before_order_and_replay(ready: SoptTdApi) -> None:
+    fills = []
+    ready.gateway.on_trade = fills.append
+    trade = dict(
+        ExchangeID="SSE",
+        InstrumentID="10004829",
+        OrderSysID=" SYS1",
+        TradeID="12",
+        TradeDate="20240315",
+        TradeTime="09:31:01",
+        Price=0.05,
+        Volume=2,
+        OffsetFlag="0",
+        Direction="0",
     )
-
-    assert sink.positions[0].exchange == Exchange.SSE
-    assert sink.positions[0].yd_volume == 3
-    assert sink.positions[0].volume == 5
-
-
-def test_empty_position_tail_returns_without_flush(td_api: SoptTdApi, sink: Sink) -> None:
-    add_contract()
-    td_api.onRspQryInvestorPosition(position_data(), {}, 1, False)
-    assert sink.positions == []
-
-    td_api.onRspQryInvestorPosition({}, {}, 1, True)
-
-    assert sink.positions == []
-    assert len(td_api.positions) == 1
+    ready.onRtnTrade(trade)
+    assert not fills
+    ready.onRtnOrder(rtn_order())
+    ready.onRtnTrade(trade)
+    assert len(fills) == 1 and fills[0].orderid == "1_2_7"
 
 
-def test_depth_without_time_is_ignored(md_api: SoptMdApi, sink: Sink) -> None:
-    add_contract()
+def test_positions(ready: SoptTdApi, sink: Sink) -> None:
+    ready.query_position()
+    ready.onRspQryInvestorPosition(
+        position_data(StrikeFrozen=1), {}, ready.reqid, False
+    )
+    ready.onRspQryInvestorPosition(
+        position_data(PosiDirection="3", HedgeFlag="4"), {}, ready.reqid, False
+    )
+    assert not sink.positions
+    ready.onRspQryInvestorPosition({}, {}, ready.reqid, True)
+    long, short = sink.positions
+    assert long.direction == Direction.LONG and long.volume == 5 and long.frozen == 2
+    assert long.price == 0.05 and long.pnl == 12.5 and long.yd_volume == 0
+    assert short.direction == Direction.SHORT and short.frozen == 5
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        dict(InstrumentID="bad"),
+        dict(InvestorID="other"),
+        dict(Position=-1),
+        dict(PositionProfit=float("nan")),
+    ],
+)
+def test_bad_row_invalidates_batch(ready: SoptTdApi, sink: Sink, bad: dict) -> None:
+    ready.query_position()
+    ready.onRspQryInvestorPosition(position_data(), {}, ready.reqid, False)
+    ready.onRspQryInvestorPosition(position_data(**bad), {}, ready.reqid, False)
+    ready.onRspQryInvestorPosition({}, {}, ready.reqid, True)
+    assert not sink.positions
+
+
+def test_stale_and_timeout(ready: SoptTdApi, sink: Sink) -> None:
+    ready.query_position()
+    old = ready.reqid
+    ready.deadline = 0
+    ready.onRspQryInvestorPosition(position_data(), {}, old, True)
+    ready.next_query = 0
+    ready.query_position()
+    ready.onRspQryInvestorPosition(position_data(), {}, old, True)
+    ready.onRspError({"ErrorID": 1}, ready.reqid, True)
+    ready.onRspQryInvestorPosition(position_data(), {}, ready.reqid, True)
+    assert not sink.positions
+
+
+def test_auth_disconnect_and_release(
+    gateway: SoptGateway, recorder: CallRecorder
+) -> None:
+    gateway.connect(dict.fromkeys(gateway.default_setting, "test"))
+    td = gateway.td_api
+    td.onFrontConnected()
+    old = td.reqid
+    td.onFrontDisconnected(1)
+    td.onFrontConnected()
+    td.onRspAuthenticate({"UserID": "test"}, {}, old, True)
+    td.onRspAuthenticate({}, {"ErrorID": 63}, td.reqid, True)
+    assert "reqUserLogin" not in recorder.names()
+    gateway.close()
+    gateway.close()
+    assert recorder.names().count("exit") == 2
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("volume", 1.5),
+        ("volume", 51),
+        ("offset", Offset.CLOSETODAY),
+        ("price", 0.00012),
+        ("type", OrderType.MARKET),
+    ],
+)
+def test_invalid_order(
+    ready: SoptTdApi, key: str, value: Any, recorder: CallRecorder
+) -> None:
+    req = order_request()
+    setattr(req, key, value)
+    with pytest.raises(ValueError):
+        ready.send_order(req)
+    assert not recorder.calls
+
+
+def test_depth_without_time_is_ignored(
+    md_api: SoptMdApi, sink: Sink, ready: SoptTdApi
+) -> None:
+    md_api.login_status = True
     md_api.onRtnDepthMarketData(depth_data(UpdateTime=""))
 
     assert sink.ticks == []
 
 
-def test_depth_without_contract_is_ignored(md_api: SoptMdApi, sink: Sink) -> None:
-    md_api.onRtnDepthMarketData(depth_data())
+def test_depth_without_contract_is_ignored(
+    md_api: SoptMdApi, sink: Sink, ready: SoptTdApi
+) -> None:
+    md_api.login_status = True
+    md_api.onRtnDepthMarketData(depth_data(InstrumentID="unknown"))
 
     assert sink.ticks == []
 
 
-def test_depth_uses_trading_day(md_api: SoptMdApi, sink: Sink) -> None:
-    add_contract()
-    md_api.onRtnDepthMarketData(depth_data())
+def test_depth_uses_trading_day(
+    md_api: SoptMdApi, sink: Sink, ready: SoptTdApi
+) -> None:
+    md_api.login_status = True
+    md_api.onRtnDepthMarketData(depth_data(UpdateMillisec=523))
 
     tick: TickData = sink.ticks[0]
     assert tick.exchange == Exchange.SSE
-    assert tick.datetime == datetime(2024, 3, 15, 9, 30, 0, 500000, tzinfo=CHINA_TZ)
+    assert tick.datetime == datetime(2024, 3, 15, 9, 30, 0, 523000, tzinfo=CHINA_TZ)
     assert tick.last_price == 0.05
     assert tick.extra["trading_active"] is True
     assert tick.extra["market_closed"] is False
@@ -383,3 +492,84 @@ def test_close_without_connection_does_not_exit(
     md_api.close()
 
     assert recorder.calls == []
+
+
+def test_recovery_queries_preserve_live_order(ready: SoptTdApi, sink: Sink) -> None:
+    states = {}
+    ready.gateway.observe_state = states.update
+    ready.poll()
+    ready.onRspQryOrder(rtn_order(), {}, ready.reqid, False)
+    assert not sink.orders and not states
+    ready.onRtnOrder(rtn_order(OrderStatus="0", VolumeTraded=2))
+    ready.onRspQryOrder({}, {}, ready.reqid, True)
+    assert states["orders_initialized"] and sink.orders[-1].status == Status.ALLTRADED
+    ready.next_query = 0
+    ready.poll()
+    ready.onRspQryTrade({}, {"ErrorID": 7}, ready.reqid, True)
+    assert not states.get("trades_initialized")
+    ready.next_query = 0
+    ready.poll()
+    ready.onRspQryTrade({}, {}, ready.reqid, True)
+    assert states["trades_initialized"]
+
+
+def test_uncertain_submission_can_be_reconciled(
+    ready: SoptTdApi, sink: Sink, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(ready, "reqOrderInsert", lambda *_: -1)
+    req = order_request()
+    req.reference = "test-reference"
+    assert not ready.send_order(req)
+    assert not sink.orders
+    ready.onRtnOrder(rtn_order())
+    assert ready.gateway.reported_order(req.reference).status == Status.NOTTRADED
+
+
+@pytest.mark.parametrize(
+    "row", [{}, {"AccountID": "other"}, {"Available": float("nan")}]
+)
+def test_invalid_account(ready: SoptTdApi, row: dict) -> None:
+    states = {}
+    ready.gateway.observe_state = states.update
+    ready.query_account()
+    if row:
+        row = dict(
+            dict(
+                AccountID="test",
+                CurrencyID="CNY",
+                Available=1,
+                Balance=2,
+                OptionValue=0,
+                FrozenCommission=0,
+                FrozenCash=0,
+                FrozenMargin=0,
+            ),
+            **row,
+        )
+    ready.onRspQryTradingAccount(row, {}, ready.reqid, True)
+    assert states["account_initialized"] is False
+
+
+def test_md_reconnect_restores_only_live_leases(
+    ready: SoptTdApi, recorder: CallRecorder
+) -> None:
+    from vnpy.trader.object import SubscribeRequest
+
+    gate = ready.gateway
+    md = gate.md_api
+    req = SubscribeRequest("10004829", Exchange.SSE)
+    gate.subscribe(req)
+    md.onFrontConnected()
+    first = md.reqid
+    md.onFrontDisconnected(1)
+    md.onFrontConnected()
+    md.onRspUserLogin({"TradingDay": ready.day}, {}, first, True)
+    assert not md.login_status
+    md.onRspUserLogin({"TradingDay": ready.day}, {}, md.reqid, True)
+    assert md.login_status
+    gate.unsubscribe(req)
+    md.onFrontDisconnected(1)
+    md.onFrontConnected()
+    md.onRspUserLogin({"TradingDay": ready.day}, {}, md.reqid, True)
+    assert recorder.names().count("subscribeMarketData") == 1
+    assert recorder.names().count("unSubscribeMarketData") == 1
