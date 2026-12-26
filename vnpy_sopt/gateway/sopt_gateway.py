@@ -11,6 +11,7 @@ from threading import RLock
 from math import isfinite
 from typing import Any, cast
 
+from ..api import sopt_constant as sdk
 from vnpy.event import EventEngine, Event
 from vnpy.trader.constant import (
     Direction,
@@ -301,6 +302,27 @@ class SoptGateway(BaseGateway):
             if md.login_status and not self.closed:
                 md.unSubscribeMarketData(req.symbol)
 
+    def query_records(self, *tables: str) -> None:
+        self.td_api.synchronize(*tables)
+
+    def lock_security(
+        self, exchange: Exchange, symbol: str, volume: int, *, unlock: bool = False
+    ) -> int:
+        return self.td_api.submit(
+            "unlock" if unlock else "lock", exchange, symbol, volume
+        )
+
+    def exercise(self, exchange: Exchange, symbol: str, volume: int) -> int:
+        return self.td_api.submit("exercise", exchange, symbol, volume)
+
+    def withdraw_exercise(
+        self, exchange: Exchange, symbol: str, volume: int, original: str
+    ) -> int:
+        return self.td_api.submit("withdraw", exchange, symbol, volume, original)
+
+    def send_covered(self, req: OrderRequest) -> str:
+        return self.td_api.send_order(req, covered=True)
+
     def active_orders(self) -> list[OrderData]:
         with self.td_api.lock:
             return [order for order in self.td_api.orders.values() if order.is_active()]
@@ -340,6 +362,8 @@ class SoptGateway(BaseGateway):
         if self.closed:
             return
         self.td_api.poll()
+        if self.td_api.refresh:
+            return
         self.count += 1
         if self.count < 2:
             return
@@ -560,6 +584,20 @@ class SoptTdApi(TdApi):
         self.connect_status: bool = False
         self.login_status: bool = False
         self.lock = RLock()
+        self.snapshots: dict[str, dict] = {}
+        self.updated: dict[str, float] = {}
+        self.invalidated = self.started = 0.0
+        self.query_interval = 1.0
+        self.trade_interval = 1.0
+        self.max_age = 20.0
+        self.next_trade = 0.0
+        self.action: dict = {}
+        self.fills: dict = {}
+        self.uncertain: set[str] = set()
+        self.rules: dict = {}
+        self.refresh: list[str] = []
+        self.require_md = False
+        self.failure = ""
         self.contract_inited: bool = False
 
         self.userid: str = ""
@@ -592,6 +630,13 @@ class SoptTdApi(TdApi):
         self.publish: Callable | None = None
 
     def invalidate(self) -> None:
+        self.snapshots.clear()
+        self.updated.clear()
+        self.invalidated = monotonic()
+        self.fills.clear()
+        self.refresh.clear()
+        if self.action and self.action["status"] in ("uncertain", "submitted"):
+            self.action["status"] = "uncertain"
         self.online = self.login_status = self.settled = self.contract_inited = False
         self.pending = ""
         self.publish = None
@@ -644,6 +689,7 @@ class SoptTdApi(TdApi):
         self.reqid += 1
         if stage == "orders":
             self.newer_orders.clear()
+        self.started = monotonic()
         self.pending_id = self.reqid
         self.pending = stage
         self.deadline = monotonic() + 30
@@ -651,7 +697,7 @@ class SoptTdApi(TdApi):
         if stage in ("accounts", "positions"):
             self.publish = self.gateway.begin_snapshot(stage)
         if stage in ("accounts", "positions", "contracts", "orders", "trades"):
-            self.next_query = monotonic() + 1
+            self.next_query = monotonic() + self.query_interval
         try:
             result = send(payload, self.reqid)
         except Exception:
@@ -662,6 +708,8 @@ class SoptTdApi(TdApi):
 
     def fail(self) -> None:
         stage, self.pending = self.pending, ""
+        self.updated.pop(stage, None)
+        self.failure = stage
         self.rows.clear()
         if self.publish:
             self.publish(None)
@@ -692,6 +740,8 @@ class SoptTdApi(TdApi):
 
     @serialized
     def onRspError(self, error: dict, reqid: int, last: bool) -> None:
+        if self.action.get("request") == reqid:
+            self.action.update(status="uncertain", error=error.get("ErrorID"))
         if self.pending and reqid == self.pending_id:
             self.fail()
         self.gateway.write_error("SOPT request failed", error)
@@ -775,6 +825,15 @@ class SoptTdApi(TdApi):
             self.request("orders", self.reqQryOrder, self.identity())
         elif not self.trades_ready:
             self.request("trades", self.reqQryTrade, self.identity())
+        elif self.refresh:
+            table = self.refresh.pop(0)
+            if table == "accounts":
+                self.query_account()
+            elif table == "positions":
+                self.query_position()
+            else:
+                self.next_query = monotonic() + self.query_interval
+                self.request(table, getattr(self, self.queries[table]), self.identity())
 
     def onRspQryOrder(self, data: dict, error: dict, reqid: int, last: bool) -> None:
         self.receive("orders", data, error, reqid, last, self.add_order)
@@ -842,6 +901,11 @@ class SoptTdApi(TdApi):
             return
         rows, self.rows = self.rows, {}
         self.pending = ""
+        if table in self.queries:
+            self.snapshots[table] = rows
+            if self.started >= self.invalidated:
+                self.updated[table] = self.started
+            return
         if table == "orders":
             for order, sysid in rows.values():
                 if order.orderid not in self.newer_orders:
@@ -889,6 +953,9 @@ class SoptTdApi(TdApi):
                     self.gateway.on_position(row)
 
         if publish and publish(emit):
+            self.snapshots[table] = rows
+            if self.started >= self.invalidated:
+                self.updated[table] = self.started
             flag = "account_initialized" if account else "positions_initialized"
             self.gateway.observe_state(**{flag: True}, error_code=None)
 
@@ -955,6 +1022,11 @@ class SoptTdApi(TdApi):
         frozen += sum(
             quantity(data[k]) for k in ("StrikeFrozen", "AbandonFrozen", "CombPosition")
         )
+        if pos.extra is None:
+            pos.extra = {}
+        bucket = pos.extra.setdefault(data["HedgeFlag"], {"volume": 0, "available": 0})
+        bucket["volume"] += volume
+        bucket["available"] += max(0, volume - frozen)
         # Only speculative single legs can close through ordinary orders.
         pos.frozen += (
             min(volume, frozen)
@@ -1033,6 +1105,12 @@ class SoptTdApi(TdApi):
         _, order = self.submissions.pop(ref)
         order = copy(order)
         order.status = Status.REJECTED
+        self.uncertain.discard(order.orderid)
+        if (
+            self.action.get("kind") in ("order", "covered")
+            and self.action.get("id") == order.orderid
+        ):
+            self.action.update(status="rejected", error=error["ErrorID"])
         self.orders[order.orderid] = order
         self.gateway.on_order(order)
         self.gateway.write_error("Order rejected", error)
@@ -1043,6 +1121,7 @@ class SoptTdApi(TdApi):
     @serialized
     def onRspOrderAction(self, data: dict, error: dict, reqid: int, last: bool) -> None:
         if error.get("ErrorID") and self.matches(data) and reqid in self.cancels:
+            self.action_error(data, error, reqid, last)
             self.rejected_cancels.add(self.cancels.pop(reqid))
             self.gateway.write_error("Cancel rejected", error)
 
@@ -1110,6 +1189,7 @@ class SoptTdApi(TdApi):
         ):
             raise ValueError
         vars(order)["trading_day"] = self.day
+        order.extra = {"hedge": data.get("CombHedgeFlag", "")}
         return order, sysid
 
     def emit_order(self, order: OrderData, sysid: str) -> None:
@@ -1126,6 +1206,17 @@ class SoptTdApi(TdApi):
             f"{self.frontid}_{self.sessionid}_"
         ):
             self.submissions.pop(oid.split("_", 2)[2], None)
+        if order.status != Status.SUBMITTING:
+            self.uncertain.discard(oid)
+        if (
+            self.action.get("kind") in ("order", "covered", "cancel")
+            and self.action.get("id") == oid
+            and order.status != Status.SUBMITTING
+        ):
+            if self.action["kind"] != "cancel" or order.status == Status.CANCELLED:
+                self.action.update(status=order.status.name.lower())
+            self.updated.clear()
+            self.invalidated = monotonic()
         self.orders[oid] = order
         self.gateway.on_order(order)
         if sysid:
@@ -1182,12 +1273,20 @@ class SoptTdApi(TdApi):
             or trade.offset != order.offset
         ):
             raise ValueError
+        hedge = data.get("HedgeFlag", "")
+        expected = (order.extra or {}).get("hedge")
+        if expected and hedge and expected != hedge:
+            raise ValueError("INCONSISTENT_HEDGE")
+        trade.extra = {"hedge": hedge or expected}
         vars(trade)["trading_day"] = self.day
         return trade
 
     def emit_trade(self, trade: TradeData) -> None:
         if trade.tradeid not in self.trades:
             self.trades.add(trade.tradeid)
+            self.fills[trade.tradeid] = trade
+            self.updated.clear()
+            self.invalidated = monotonic()
             self.gateway.on_trade(trade)
             if self.trades_ready and len(self.trades) == 1:
                 self.gateway.observe_state(trade_history_state="synchronized")
@@ -1231,8 +1330,349 @@ class SoptTdApi(TdApi):
 
             self.connect_status = True
 
+    queries = {
+        "locked": "reqQryLockPosition",
+        "locks": "reqQryLock",
+        "securities": "reqQrySecInvestorPosition",
+        "exercises": "reqQryExecOrder",
+    }
+
     @serialized
-    def send_order(self, req: OrderRequest) -> str:
+    def synchronize(self, *tables: str) -> None:
+        if self.refresh or not self.trades_ready:
+            raise RuntimeError("SYNC_NOT_READY")
+        for table in tables:
+            if table not in ("accounts", "positions") and table not in self.queries:
+                raise ValueError(table)
+        self.failure = ""
+        for table in tables:
+            self.updated.pop(table, None)
+        self.refresh.extend(tables)
+
+    def add_record(self, data: dict) -> None:
+        market = EXCHANGE_SOPT2VT[data["ExchangeID"]].value
+        symbol = data[
+            "UnderlyingInstrID" if self.pending == "securities" else "InstrumentID"
+        ]
+        if not symbol or any(data[k] != v for k, v in self.identity().items()):
+            raise ValueError
+        if self.pending in ("locks", "exercises"):
+            ref = data["LockRef" if self.pending == "locks" else "ExecOrderRef"]
+            if not ref or data["TradingDay"] != self.day:
+                raise ValueError
+            key = f"{data['FrontID']}_{data['SessionID']}_{ref}"
+        else:
+            key = (market, symbol)
+            for name in (
+                ("Position", "TotalFrozen")
+                if self.pending == "securities"
+                else ("Volume", "FrozenVolume")
+            ):
+                quantity(data[name])
+        if key in self.rows:
+            raise ValueError
+        self.rows[key] = data.copy()
+
+    def onRspQryLockPosition(
+        self, data: dict, error: dict, reqid: int, last: bool
+    ) -> None:
+        self.receive("locked", data, error, reqid, last, self.add_record)
+
+    def onRspQryLock(self, data: dict, error: dict, reqid: int, last: bool) -> None:
+        self.receive("locks", data, error, reqid, last, self.add_record)
+
+    def onRspQrySecInvestorPosition(
+        self, data: dict, error: dict, reqid: int, last: bool
+    ) -> None:
+        self.receive("securities", data, error, reqid, last, self.add_record)
+
+    def onRspQryExecOrder(
+        self, data: dict, error: dict, reqid: int, last: bool
+    ) -> None:
+        self.receive("exercises", data, error, reqid, last, self.add_record)
+
+    def throttle(self) -> None:
+        now = monotonic()
+        if now < self.next_trade:
+            raise RuntimeError("RATE_LIMIT")
+        self.next_trade = now + self.trade_interval
+
+    def fresh(self, table: str) -> dict:
+        if (
+            table not in self.updated
+            or monotonic() - self.updated[table] > self.max_age
+        ):
+            raise RuntimeError("STALE_" + table.upper())
+        return self.snapshots[table]
+
+    def require_ready(self) -> None:
+        if (
+            not (
+                self.online
+                and self.settled
+                and self.login_status
+                and self.contract_inited
+                and self.orders_ready
+                and self.trades_ready
+            )
+            or self.gateway.closed
+            or self.uncertain
+            or (self.require_md and not self.gateway.md_api.login_status)
+            or self.action.get("status") in ("uncertain", "submitted")
+        ):
+            raise RuntimeError("SOPT_NOT_READY")
+        self.fresh("accounts")
+        self.fresh("positions")
+
+    def holding(self, c: ContractData, side: Direction, hedge: str) -> dict:
+        pos = self.fresh("positions").get((c.vt_symbol, side))
+        return (pos.extra if pos else {}).get(hedge, dict(volume=0, available=0))
+
+    def check_security(self, table: str, market: str, symbol: str, needed: int) -> None:
+        row = self.fresh(table).get((market, symbol))
+        if not row:
+            raise PermissionError("MISSING_SECURITY")
+        if table == "locked":
+            free = row["Volume"] - row["FrozenVolume"]
+        else:
+            free = row["Position"] - row["TotalFrozen"]
+        if free < needed:
+            raise PermissionError("INSUFFICIENT_SECURITY")
+
+    @serialized
+    def submit(
+        self,
+        kind: str,
+        exchange: Exchange,
+        symbol: str,
+        volume: int,
+        original: str = "",
+    ) -> int:
+        market = exchange.value
+        if (
+            exchange not in (Exchange.SSE, Exchange.SZSE)
+            or not quantity(volume)
+            or volume > 2147483647
+            or self.order_ref >= 999999999999
+        ):
+            raise ValueError("INVALID_REQUEST")
+        if kind != "withdraw":
+            self.require_ready()
+        elif not self.login_status or self.gateway.closed:
+            raise RuntimeError("OFFLINE")
+        ref = str(self.order_ref + 1)
+        payload = dict(
+            **self.identity(),
+            UserID=self.userid,
+            ExchangeID=market,
+            InstrumentID=symbol,
+            RequestID=self.reqid + 1,
+        )
+        front, session = self.frontid, self.sessionid
+        if kind in ("lock", "unlock"):
+            if exchange != Exchange.SSE or not any(
+                c.exchange == exchange
+                and c.option_portfolio == symbol + "_O"
+                and c.option_type == OptionType.CALL
+                for c in self.gateway.contracts.values()
+            ):
+                raise ValueError("INVALID_LOCK_TARGET")
+            self.check_security(
+                "securities" if kind == "lock" else "locked", market, symbol, volume
+            )
+            payload.update(
+                LockRef=ref,
+                Volume=volume,
+                LockType=sdk.THOST_FTDC_LCKT_Lock
+                if kind == "lock"
+                else sdk.THOST_FTDC_LCKT_Unlock,
+            )
+            send = self.reqLockInsert
+        elif kind == "exercise":
+            c = self.gateway.contracts[symbol]
+            now = datetime.now(CHINA_TZ)
+            rule = self.rules[market]
+            if (
+                c.exchange != exchange
+                or c.option_type not in (OptionType.CALL, OptionType.PUT)
+                or not c.option_expiry
+                or c.option_expiry.date() != now.date()
+                or self.day != now.strftime("%Y%m%d")
+                or not any(
+                    a <= now.strftime("%H:%M:%S") < b for a, b in rule["windows"]
+                )
+            ):
+                raise ValueError("OUTSIDE_EXERCISE_WINDOW")
+            if (
+                self.holding(c, Direction.LONG, sdk.THOST_FTDC_HF_Speculation)[
+                    "available"
+                ]
+                < volume
+            ):
+                raise PermissionError("INSUFFICIENT_RIGHTS")
+            fee = number(rule["fee"])
+            if fee < 0 or c.option_strike <= 0:
+                raise ValueError("INVALID_EXERCISE_RULE")
+            needed = Decimal(str(fee)) * volume
+            if c.option_type == OptionType.CALL:
+                needed += Decimal(str(c.option_strike)) * volume * c.size
+            else:
+                self.check_security(
+                    "securities",
+                    market,
+                    c.option_portfolio.removesuffix("_O"),
+                    volume * c.size,
+                )
+            if Decimal(str(self.snapshots["accounts"][self.userid].available)) < needed:
+                raise PermissionError("INSUFFICIENT_FUNDS")
+            payload.update(
+                ExecOrderRef=ref,
+                Volume=volume,
+                OffsetFlag=sdk.THOST_FTDC_OF_Close,
+                HedgeFlag=sdk.THOST_FTDC_HF_Speculation,
+                ActionType=sdk.THOST_FTDC_ACTP_Exec,
+                PosiDirection=sdk.THOST_FTDC_PD_Long,
+                ReservePositionFlag=sdk.THOST_FTDC_EOPF_UnReserve,
+                CloseFlag=sdk.THOST_FTDC_EOCF_NotToClose,
+            )
+            send = self.reqExecOrderInsert
+        elif kind == "withdraw":
+            row = self.fresh("exercises")[original]
+            if (
+                row["ExchangeID"] != market
+                or row["InstrumentID"] != symbol
+                or row["Volume"] != volume
+                or row["ExecResult"] != sdk.THOST_FTDC_OER_NoExec
+                or row["OrderSubmitStatus"] != sdk.THOST_FTDC_OSS_Accepted
+            ):
+                raise ValueError("NOT_WITHDRAWABLE")
+            ref, front, session = row["ExecOrderRef"], row["FrontID"], row["SessionID"]
+            payload.update(
+                ExecOrderRef=ref,
+                FrontID=front,
+                SessionID=session,
+                ExecOrderSysID=row["ExecOrderSysID"],
+                ExecOrderActionRef=self.reqid + 1,
+                ActionFlag=sdk.THOST_FTDC_AF_Delete,
+            )
+            send = self.reqExecOrderAction
+        else:
+            raise ValueError("UNKNOWN_ACTION")
+        self.throttle()
+        self.reqid += 1
+        self.order_ref += 1
+        self.action = dict(
+            kind=kind,
+            request=self.reqid,
+            id=f"{front}_{session}_{ref}",
+            symbol=symbol,
+            market=market,
+            volume=volume,
+            status="uncertain",
+        )
+        self.updated.clear()
+        self.invalidated = monotonic()
+        self.uncertain.add(kind + ":" + self.action["id"])
+        if send(payload, self.reqid):
+            raise RuntimeError("SUBMISSION_UNCONFIRMED")
+        return self.reqid
+
+    @serialized
+    def report(self, data: dict, locking: bool) -> None:
+        act = self.action
+        if (
+            not self.login_status
+            or not self.matches(data)
+            or data.get("TradingDay") != self.day
+            or any(data.get(k) != v for k, v in self.identity().items())
+        ):
+            return
+        ref = data.get("LockRef" if locking else "ExecOrderRef")
+        if (
+            act.get("kind")
+            not in (("lock", "unlock") if locking else ("exercise", "withdraw"))
+            or act["id"] != f"{data.get('FrontID')}_{data.get('SessionID')}_{ref}"
+            or data.get("InstrumentID") != act["symbol"]
+            or data.get("ExchangeID") != act["market"]
+            or data.get("Volume") != act["volume"]
+            or (
+                locking
+                and data.get("LockType") != ("1" if act["kind"] == "lock" else "2")
+            )
+            or (
+                act["kind"] != "withdraw"
+                and data.get("RequestID") not in (None, 0, act["request"])
+            )
+        ):
+            return
+        submit = data.get("OrderSubmitStatus")
+        if submit in (
+            sdk.THOST_FTDC_OSS_InsertRejected,
+            sdk.THOST_FTDC_OSS_CancelRejected,
+        ):
+            state = "rejected"
+        elif locking:
+            state = {"a": "submitted", "b": "confirmed", "c": "rejected"}.get(
+                data.get("LockStatus"), "uncertain"
+            )
+        else:
+            result = data.get("ExecResult")
+            state = (
+                {
+                    "c": "withdrawn",
+                    "0": "executed",
+                    "n": "confirmed"
+                    if submit == "3" and act["kind"] == "exercise"
+                    else "submitted",
+                }.get(result, "rejected" if result in "12346789" else "uncertain")
+                if isinstance(result, str)
+                else "uncertain"
+            )
+        if act["status"] in ("executed", "withdrawn", "rejected") or (
+            act["status"] == "confirmed" and state in ("submitted", "uncertain")
+        ):
+            return
+        if state not in ("uncertain", "submitted"):
+            self.uncertain.discard(act["kind"] + ":" + act["id"])
+        act.update(
+            status=state,
+            submit=submit,
+            result=data.get("LockStatus" if locking else "ExecResult"),
+        )
+        self.updated.clear()
+        self.invalidated = monotonic()
+
+    def onRtnLock(self, data: dict) -> None:
+        self.report(data, True)
+
+    def onRtnExecOrder(self, data: dict) -> None:
+        self.report(data, False)
+
+    @serialized
+    def action_error(self, data: dict, error: dict, reqid: int, last: bool) -> None:
+        if (
+            self.action.get("request") == reqid
+            and self.action.get("status") in ("submitted", "uncertain")
+            and self.matches(data)
+            and error.get("ErrorID")
+        ):
+            if self.action["kind"] in ("lock", "unlock", "exercise", "withdraw"):
+                ref = data.get("LockRef") or data.get("ExecOrderRef")
+                if ref and ref != self.action["id"].split("_")[-1]:
+                    return
+            self.uncertain.discard(self.action["kind"] + ":" + self.action["id"])
+            self.action.update(status="rejected", error=error["ErrorID"])
+
+    def action_return(self, data: dict, error: dict) -> None:
+        self.action_error(data, error, data.get("RequestID"), True)
+
+    onRspLockInsert = onRspExecOrderInsert = onRspExecOrderAction = action_error
+    onErrRtnLockInsert = onErrRtnExecOrderInsert = onErrRtnExecOrderAction = (
+        action_return
+    )
+
+    @serialized
+    def send_order(self, req: OrderRequest, covered: bool = False) -> str:
         contract = self.gateway.contracts.get(req.symbol)
         if (
             not self.contract_inited
@@ -1242,6 +1682,32 @@ class SoptTdApi(TdApi):
         ):
             raise RuntimeError("SOPT_NOT_READY")
         self.gateway.validate_order(req, contract)
+        self.require_ready()
+        self.gateway.check_funds(
+            req, contract, self.snapshots["accounts"][self.userid].available
+        )
+        hedge = sdk.THOST_FTDC_HF_Covered if covered else THOST_FTDC_HF_Speculation
+        if covered:
+            if contract.option_type != OptionType.CALL or (
+                req.offset == Offset.OPEN
+            ) != (req.direction == Direction.SHORT):
+                raise ValueError("INVALID_COVERED_ORDER")
+            if req.offset == Offset.OPEN:
+                market = req.exchange.value
+                table = "locked" if req.exchange == Exchange.SSE else "securities"
+                self.check_security(
+                    table,
+                    market,
+                    contract.option_portfolio.removesuffix("_O"),
+                    req.volume * contract.size,
+                )
+        if req.offset == Offset.CLOSE:
+            side = (
+                Direction.SHORT if req.direction == Direction.LONG else Direction.LONG
+            )
+            if self.holding(contract, side, hedge)["available"] < req.volume:
+                raise PermissionError("INSUFFICIENT_POSITION")
+        self.throttle()
         self.order_ref += 1
 
         tp: tuple = ORDERTYPE_VT2SOPT[req.type]
@@ -1262,7 +1728,7 @@ class SoptTdApi(TdApi):
             "InvestorID": self.userid,
             "UserID": self.userid,
             "BrokerID": self.brokerid,
-            "CombHedgeFlag": THOST_FTDC_HF_Speculation,
+            "CombHedgeFlag": hedge,
             "ContingentCondition": THOST_FTDC_CC_Immediately,
             "ForceCloseReason": THOST_FTDC_FCC_NotForceClose,
             "IsAutoSuspend": 0,
@@ -1276,6 +1742,16 @@ class SoptTdApi(TdApi):
         orderid = f"{self.frontid}_{self.sessionid}_{self.order_ref}"
         order = req.create_order_data(orderid, self.gateway_name)
         vars(order)["trading_day"] = self.day
+        order.extra = {"hedge": hedge}
+        self.action = dict(
+            kind="covered" if covered else "order",
+            id=orderid,
+            request=self.reqid,
+            status="uncertain",
+        )
+        self.updated.clear()
+        self.invalidated = monotonic()
+        self.uncertain.add(orderid)
         self.submissions[str(self.order_ref)] = (self.reqid, order)
         if req.reference:
             self.references[req.reference] = orderid
@@ -1317,6 +1793,12 @@ class SoptTdApi(TdApi):
 
         self.reqid += 1
         sopt_req["RequestID"] = self.reqid
+        self.throttle()
+        self.updated.clear()
+        self.invalidated = monotonic()
+        self.action = dict(
+            kind="cancel", id=req.orderid, request=self.reqid, status="uncertain"
+        )
         self.cancels[self.reqid] = getattr(req, "reference", "")
         if self.reqOrderAction(sopt_req, self.reqid):
             raise RuntimeError("CANCEL_UNCONFIRMED")

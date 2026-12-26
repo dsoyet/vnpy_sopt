@@ -358,3 +358,9 @@ dist/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+
+# Local vendor SDK inputs
+/sdk/
+/vnpy_sopt/api/include/sopt/
+/vnpy_sopt/api/libs/
+/vnpy_sopt/api/*.dll

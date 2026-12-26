@@ -314,6 +314,8 @@ def test_connect_prefixes_bare_address(
 def test_order_and_rejection(
     ready: SoptTdApi, sink: Sink, recorder: CallRecorder
 ) -> None:
+    enable_trading(ready)
+    recorder.calls.clear()
     assert ready.send_order(order_request()) == "SOPT.1_2_7"
     payload = recorder.calls[0][1]
     assert payload["OrderRef"] == "7" and payload["CombHedgeFlag"] == "1"
@@ -518,6 +520,7 @@ def test_uncertain_submission_can_be_reconciled(
 ) -> None:
     monkeypatch.setattr(ready, "reqOrderInsert", lambda *_: -1)
     req = order_request()
+    enable_trading(ready)
     req.reference = "test-reference"
     assert not ready.send_order(req)
     assert not sink.orders
@@ -573,3 +576,190 @@ def test_md_reconnect_restores_only_live_leases(
     md.onRspUserLogin({"TradingDay": ready.day}, {}, md.reqid, True)
     assert recorder.names().count("subscribeMarketData") == 1
     assert recorder.names().count("unSubscribeMarketData") == 1
+
+
+def enable_trading(td: SoptTdApi) -> None:
+    td.orders_ready = td.trades_ready = True
+    td.query_account()
+    td.onRspQryTradingAccount(
+        dict(
+            AccountID=td.userid,
+            CurrencyID="CNY",
+            Balance=50000,
+            Available=50000,
+            OptionValue=0,
+            FrozenCash=0,
+            FrozenMargin=0,
+            FrozenCommission=0,
+        ),
+        {},
+        td.reqid,
+        True,
+    )
+    td.next_query = 0
+    td.query_position()
+    td.onRspQryInvestorPosition({}, {}, td.reqid, True)
+
+
+def test_submission_guard(ready: SoptTdApi) -> None:
+    with pytest.raises(RuntimeError):
+        ready.send_order(order_request())
+    enable_trading(ready)
+    ready.snapshots["accounts"][ready.userid].available = 0
+    with pytest.raises(PermissionError):
+        ready.send_order(order_request())
+    ready.throttle()
+    with pytest.raises(RuntimeError):
+        ready.throttle()
+
+
+def test_security_snapshot(ready: SoptTdApi, monkeypatch: pytest.MonkeyPatch) -> None:
+    ready.orders_ready = ready.trades_ready = True
+    sent = []
+    monkeypatch.setattr(
+        ready, "reqQrySecInvestorPosition", lambda data, i: sent.append((data, i)) or 0
+    )
+    ready.synchronize("securities")
+    ready.poll()
+    assert sent == [(ready.identity(), ready.reqid)]
+    row = dict(
+        ready.identity(),
+        ExchangeID="SSE",
+        UnderlyingInstrID="510050",
+        Position=100,
+        TotalFrozen=10,
+    )
+    ready.onRspQrySecInvestorPosition(row, {}, ready.reqid, False)
+    assert "securities" not in ready.updated
+    ready.onRspQrySecInvestorPosition({}, {}, ready.reqid, True)
+    ready.check_security("securities", "SSE", "510050", 90)
+    with pytest.raises(PermissionError):
+        ready.check_security("securities", "SSE", "510050", 91)
+
+
+def test_lock_correlation(ready: SoptTdApi, monkeypatch: pytest.MonkeyPatch) -> None:
+    from time import monotonic
+
+    enable_trading(ready)
+    c = ready.gateway.contracts["10004829"]
+    from vnpy.trader.constant import OptionType
+
+    c.option_type = OptionType.CALL
+    symbol = c.option_portfolio.removesuffix("_O")
+    ready.snapshots["securities"] = {
+        ("SSE", symbol): dict(Position=100, TotalFrozen=10)
+    }
+    ready.updated["securities"] = monotonic()
+    sent = {}
+    monkeypatch.setattr(ready, "reqLockInsert", lambda data, i: sent.update(data))
+    with pytest.raises(PermissionError):
+        ready.submit("lock", Exchange.SSE, symbol, 91)
+    i = ready.submit("lock", Exchange.SSE, symbol, 90)
+    ready.onRspLockInsert(sent, {"ErrorID": 1}, i + 1, True)
+    assert ready.action["status"] == "uncertain"
+    ready.onRtnLock(
+        dict(sent, FrontID=1, SessionID=2, TradingDay=ready.day, LockStatus="b")
+    )
+    assert ready.action["status"] == "confirmed"
+
+
+def test_exercise_query_and_withdraw(
+    ready: SoptTdApi, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from time import monotonic
+
+    enable_trading(ready)
+    c = ready.gateway.contracts["10004829"]
+    ready.next_query = 0
+    monkeypatch.setattr(ready, "reqQryExecOrder", lambda *_: 0)
+    ready.synchronize("exercises")
+    ready.poll()
+    row = dict(
+        **ready.identity(),
+        TradingDay=ready.day,
+        InstrumentID=c.symbol,
+        ExchangeID="SSE",
+        ExecOrderRef="9",
+        FrontID=1,
+        SessionID=2,
+        Volume=1,
+        ExecResult="n",
+        OrderSubmitStatus="3",
+        ExecOrderSysID="X",
+    )
+    ready.onRspQryExecOrder(row, {}, ready.reqid, False)
+    assert "exercises" not in ready.updated
+    ready.onRspQryExecOrder({}, {}, ready.reqid, True)
+    assert ready.updated["exercises"] <= monotonic()
+    sent = {}
+    monkeypatch.setattr(ready, "reqExecOrderAction", lambda req, i: sent.update(req))
+    ready.submit("withdraw", Exchange.SSE, c.symbol, 1, "1_2_9")
+    assert sent["ExecOrderSysID"] == "X"
+    ready.onRtnExecOrder(dict(row, ExecOrderRef="8", ExecResult="c"))
+    assert ready.action["status"] == "uncertain"
+    ready.onRtnExecOrder(dict(row, ExecResult="c"))
+    assert ready.action["status"] == "withdrawn"
+
+
+def test_mixed_holdings(ready: SoptTdApi, recorder: CallRecorder) -> None:
+    enable_trading(ready)
+    ready.next_query = 0
+    ready.query_position()
+    ready.onRspQryInvestorPosition(
+        position_data(PosiDirection="3", HedgeFlag="4", LongFrozen=3), {}, ready.reqid, False
+    )
+    ready.onRspQryInvestorPosition(
+        position_data(PosiDirection="3", Position=1), {}, ready.reqid, True
+    )
+    req = order_request()
+    req.offset = Offset.CLOSE
+    with pytest.raises(PermissionError):
+        ready.send_order(req)
+    ready.gateway.send_covered(req)
+    assert recorder.calls[-1][1]["CombHedgeFlag"] == "4"
+    with pytest.raises(RuntimeError):
+        ready.require_ready()
+
+
+def test_stale_batch(ready: SoptTdApi) -> None:
+    from time import monotonic
+
+    enable_trading(ready)
+    ready.next_query = 0
+    ready.query_position()
+    ready.updated.clear()
+    ready.invalidated = monotonic()
+    ready.onRspQryInvestorPosition({}, {}, ready.reqid, True)
+    with pytest.raises(RuntimeError):
+        ready.fresh("positions")
+
+
+@pytest.mark.parametrize("put", [False, True])
+def test_exercise_resources(
+    ready: SoptTdApi, monkeypatch: pytest.MonkeyPatch, put: bool
+) -> None:
+    from time import monotonic
+    from vnpy.trader.constant import OptionType
+
+    enable_trading(ready)
+    c = ready.gateway.contracts["10004829"]
+    now = datetime.now(CHINA_TZ)
+    ready.day = now.strftime("%Y%m%d")
+    c.option_expiry = now
+    c.option_type = OptionType.PUT if put else OptionType.CALL
+    ready.rules = {"SSE": dict(windows=[("00:00:00", "24:00:00")], fee=1)}
+    ready.next_query = 0
+    ready.query_position()
+    ready.onRspQryInvestorPosition(position_data(), {}, ready.reqid, True)
+    sent = {}
+    monkeypatch.setattr(ready, "reqExecOrderInsert", lambda data, i: sent.update(data))
+    ready.updated["securities"] = monotonic()
+    ready.snapshots["securities"] = {
+        ("SSE", "510050"): dict(Position=10000, TotalFrozen=0)
+    }
+    with pytest.raises(PermissionError):
+        ready.gateway.exercise(Exchange.SSE, c.symbol, 2)
+    ready.gateway.exercise(Exchange.SSE, c.symbol, 1)
+    assert sent["ExecOrderRef"] == "7" and sent["Volume"] == 1
+    ready.onErrRtnExecOrderInsert(sent, {"ErrorID": 22})
+    assert ready.action["status"] == "rejected"

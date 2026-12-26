@@ -5,41 +5,33 @@
 </p>
 
 <p align="center">
-    <img src ="https://img.shields.io/badge/version-3.7.1.3-blueviolet.svg"/>
-    <img src ="https://img.shields.io/badge/platform-windows|linux-yellow.svg"/>
+    <img src ="https://img.shields.io/badge/version-3.7.5.2-blueviolet.svg"/>
+    <img src ="https://img.shields.io/badge/platform-windows-yellow.svg"/>
     <img src ="https://img.shields.io/badge/python-3.10|3.11|3.12|3.13-blue.svg" />
     <img src ="https://img.shields.io/github/license/vnpy/vnpy.svg?color=orange"/>
 </p>
 
 ## 说明
 
-基于CTP期权版的3.7.0接口封装开发，接口中自带的是【穿透式实盘环境】的dll文件。
+Windows x64 使用官方 SOPT 3.7.5_P2。CP 和 PRO 共用头文件及绑定，分别链接对应的官方库。
 
-## 安装
+Windows x64 SDK 压缩包及 SHA-256
 
-安装环境推荐基于4.0.0版本以上的【[**VeighNa Studio**](https://www.vnpy.com)】。
+- CP `traderAPI_3.7.5_P2_CP_20260625.zip`  `61de9c816f3a6852b395e02886d65acddfcdc1dd16d8b4512b21cb64f2f40745`
+- PRO `traderAPI_3.7.5_P2_20260806.zip`  `74ab32bb5bf4736775f87118278a75d295fdacd6d657c175a274ebd90775c9a3`
 
-直接使用pip命令：
+## 构建和安装
 
-```
-pip install vnpy_sopt
-```
+官方 SDK 不随源码分发。将对应官方 ZIP 原样放在仓库的 sdk/ 目录，或通过 --sdk-dir 指定所在目录。构建脚本核对 SHA-256 后在临时目录中提取 x64 文件。
 
-
-或者下载源代码后，解压后在cmd中运行：
+在 Visual Studio x64 开发环境中使用 uv 和 Python 3.13，按目标选择一条命令。
 
 ```
-pip install .
+uv run --no-project --python 3.13 python build_wheel.py CP
+uv run --no-project --python 3.13 python build_wheel.py PRO
 ```
 
-使用源代码安装时需要进行C++编译，因此在执行上述命令之前请确保已经安装了【Visual Studio（Windows）】或者【GCC（Linux）】编译器。
-
-如果需要以**开发模式**安装到当前Python环境，可以使用下述命令：
-
-```
-pip install -e . --no-build-isolation --config-settings=build-dir=build
-```
-
+将 dist/ 中带有 +cp 或 +pro 的 wheel 分别安装到独立环境。请使用上述构建入口，直接安装源码不会提取 SDK。
 
 ## 使用
 

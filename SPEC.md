@@ -1,6 +1,6 @@
 # SOPT gateway
 
-Use vn.py and the bundled SOPT 3.7.1 API. Keep Windows x64 wheels. Release
+Use vn.py and official SOPT 3.7.5_P2. Keep Windows x64 wheels. Release
 the GIL while joining native callback threads. Close once and stop timers.
 Track TD authentication, login, trading day, settlement and MD login separately.
 Reconnect with fresh request IDs, contracts and snapshots, restore subscriptions
@@ -23,6 +23,23 @@ Bridge uses ordinary SSE/SZSE ETF option DAY limit orders with OPEN/CLOSE.
 Check buy premium and positive opening funds against fresh broker availability.
 Delegate margin to the broker. No futures close buckets or night sessions.
 Distinguish explicit rejection from missing acknowledgement. Correlate fills
-by exchange and system ID, including out-of-order callbacks. No exercise,
-combination trading or locking. Consumers own authorization, snapshot freshness,
+by exchange and system ID, including out-of-order callbacks. No
+combination trading. Consumers own authorization, snapshot freshness,
 persistence, idempotency and reconciliation.
+
+Build isolated Windows x64 wheels for PRO (traderAPI_3.7.5_P2_20260806.zip)
+and CP (traderAPI_3.7.5_P2_CP_20260625.zip). Share the four identical x64
+headers, C++ bindings and Python gateway. Select only the matching DLLs and
+import libraries at build time. Rebuild and verify ABI, requests and callbacks.
+Both targets use ReqQrySecInvestorPosition for independent securities snapshots
+and enforce the same availability checks. Fail closed on unverifiable holdings.
+Expose build identity, gateway version and both native API versions. Preserve
+official terminal reporting and Bridge compatibility.
+
+Support explicit covered call open/close, securities lock/unlock, exercise
+and withdrawal with separate holdings, queries and correlated reports.
+Validate exchange rules, units, exercise window and broker resources. Reject
+unverifiable requests. Rate limit queries and submissions, pause new risk on
+stale state, disconnection or uncertain results while retaining safe cancels.
+Distinguish acceptance, confirmation, rejection, partial and uncertain results
+from execution and settlement. Never automatically exercise or resubmit.

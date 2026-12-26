@@ -1,3 +1,4 @@
+#include <atomic>
 #include <string>
 #include <queue>
 #include <thread>
@@ -63,6 +64,7 @@ public:
 
     void terminate()
     {
+        unique_lock<mutex> mlock(mutex_);
         _terminate = true;
         cond_.notify_all();					//通知正在阻塞等待的线程
     }

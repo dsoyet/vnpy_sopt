@@ -1,4 +1,4 @@
-#include "vnsopttd.h"
+﻿#include "vnsopttd.h"
 
 ///-------------------------------------------------------------------------------------
 ///C++的回调函数将数据保存到队列中
@@ -27,19 +27,19 @@ void TdApi::OnHeartBeatWarning(int nTimeLapse)
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateField, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspAuthenticate(CThostFtdcRspAuthenticateField* pRspAuthenticateField, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPAUTHENTICATE;
 	if (pRspAuthenticateField)
 	{
-		CThostFtdcRspAuthenticateField *task_data = new CThostFtdcRspAuthenticateField();
+		CThostFtdcRspAuthenticateField* task_data = new CThostFtdcRspAuthenticateField();
 		*task_data = *pRspAuthenticateField;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -48,19 +48,19 @@ void TdApi::OnRspAuthenticate(CThostFtdcRspAuthenticateField *pRspAuthenticateFi
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUSERLOGIN;
 	if (pRspUserLogin)
 	{
-		CThostFtdcRspUserLoginField *task_data = new CThostFtdcRspUserLoginField();
+		CThostFtdcRspUserLoginField* task_data = new CThostFtdcRspUserLoginField();
 		*task_data = *pRspUserLogin;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -69,19 +69,19 @@ void TdApi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtd
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspUserLogout(CThostFtdcUserLogoutField* pUserLogout, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUSERLOGOUT;
 	if (pUserLogout)
 	{
-		CThostFtdcUserLogoutField *task_data = new CThostFtdcUserLogoutField();
+		CThostFtdcUserLogoutField* task_data = new CThostFtdcUserLogoutField();
 		*task_data = *pUserLogout;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -90,19 +90,19 @@ void TdApi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRs
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField *pUserPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField* pUserPasswordUpdate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUSERPASSWORDUPDATE;
 	if (pUserPasswordUpdate)
 	{
-		CThostFtdcUserPasswordUpdateField *task_data = new CThostFtdcUserPasswordUpdateField();
+		CThostFtdcUserPasswordUpdateField* task_data = new CThostFtdcUserPasswordUpdateField();
 		*task_data = *pUserPasswordUpdate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -111,19 +111,19 @@ void TdApi::OnRspUserPasswordUpdate(CThostFtdcUserPasswordUpdateField *pUserPass
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField *pTradingAccountPasswordUpdate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUpdateField* pTradingAccountPasswordUpdate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPTRADINGACCOUNTPASSWORDUPDATE;
 	if (pTradingAccountPasswordUpdate)
 	{
-		CThostFtdcTradingAccountPasswordUpdateField *task_data = new CThostFtdcTradingAccountPasswordUpdateField();
+		CThostFtdcTradingAccountPasswordUpdateField* task_data = new CThostFtdcTradingAccountPasswordUpdateField();
 		*task_data = *pTradingAccountPasswordUpdate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -132,19 +132,19 @@ void TdApi::OnRspTradingAccountPasswordUpdate(CThostFtdcTradingAccountPasswordUp
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPORDERINSERT;
 	if (pInputOrder)
 	{
-		CThostFtdcInputOrderField *task_data = new CThostFtdcInputOrderField();
+		CThostFtdcInputOrderField* task_data = new CThostFtdcInputOrderField();
 		*task_data = *pInputOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -153,19 +153,19 @@ void TdApi::OnRspOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcR
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField* pParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPPARKEDORDERINSERT;
 	if (pParkedOrder)
 	{
-		CThostFtdcParkedOrderField *task_data = new CThostFtdcParkedOrderField();
+		CThostFtdcParkedOrderField* task_data = new CThostFtdcParkedOrderField();
 		*task_data = *pParkedOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -174,19 +174,19 @@ void TdApi::OnRspParkedOrderInsert(CThostFtdcParkedOrderField *pParkedOrder, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPPARKEDORDERACTION;
 	if (pParkedOrderAction)
 	{
-		CThostFtdcParkedOrderActionField *task_data = new CThostFtdcParkedOrderActionField();
+		CThostFtdcParkedOrderActionField* task_data = new CThostFtdcParkedOrderActionField();
 		*task_data = *pParkedOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -195,19 +195,19 @@ void TdApi::OnRspParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedOrde
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspOrderAction(CThostFtdcInputOrderActionField *pInputOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspOrderAction(CThostFtdcInputOrderActionField* pInputOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPORDERACTION;
 	if (pInputOrderAction)
 	{
-		CThostFtdcInputOrderActionField *task_data = new CThostFtdcInputOrderActionField();
+		CThostFtdcInputOrderActionField* task_data = new CThostFtdcInputOrderActionField();
 		*task_data = *pInputOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -216,19 +216,19 @@ void TdApi::OnRspOrderAction(CThostFtdcInputOrderActionField *pInputOrderAction,
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQueryMaxOrderVolume(CThostFtdcQueryMaxOrderVolumeField *pQueryMaxOrderVolume, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryMaxOrderVolume(CThostFtdcQryMaxOrderVolumeField* pQueryMaxOrderVolume, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
-	task.task_name = ONRSPQUERYMAXORDERVOLUME;
+	task.task_name = ONRSPQRYMAXORDERVOLUME;
 	if (pQueryMaxOrderVolume)
 	{
-		CThostFtdcQueryMaxOrderVolumeField *task_data = new CThostFtdcQueryMaxOrderVolumeField();
+		CThostFtdcQryMaxOrderVolumeField* task_data = new CThostFtdcQryMaxOrderVolumeField();
 		*task_data = *pQueryMaxOrderVolume;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -237,19 +237,19 @@ void TdApi::OnRspQueryMaxOrderVolume(CThostFtdcQueryMaxOrderVolumeField *pQueryM
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPSETTLEMENTINFOCONFIRM;
 	if (pSettlementInfoConfirm)
 	{
-		CThostFtdcSettlementInfoConfirmField *task_data = new CThostFtdcSettlementInfoConfirmField();
+		CThostFtdcSettlementInfoConfirmField* task_data = new CThostFtdcSettlementInfoConfirmField();
 		*task_data = *pSettlementInfoConfirm;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -258,19 +258,19 @@ void TdApi::OnRspSettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSe
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField *pRemoveParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField* pRemoveParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPREMOVEPARKEDORDER;
 	if (pRemoveParkedOrder)
 	{
-		CThostFtdcRemoveParkedOrderField *task_data = new CThostFtdcRemoveParkedOrderField();
+		CThostFtdcRemoveParkedOrderField* task_data = new CThostFtdcRemoveParkedOrderField();
 		*task_data = *pRemoveParkedOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -279,19 +279,19 @@ void TdApi::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField *pRemovePark
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField *pRemoveParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField* pRemoveParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPREMOVEPARKEDORDERACTION;
 	if (pRemoveParkedOrderAction)
 	{
-		CThostFtdcRemoveParkedOrderActionField *task_data = new CThostFtdcRemoveParkedOrderActionField();
+		CThostFtdcRemoveParkedOrderActionField* task_data = new CThostFtdcRemoveParkedOrderActionField();
 		*task_data = *pRemoveParkedOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -300,19 +300,19 @@ void TdApi::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField 
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPEXECORDERINSERT;
 	if (pInputExecOrder)
 	{
-		CThostFtdcInputExecOrderField *task_data = new CThostFtdcInputExecOrderField();
+		CThostFtdcInputExecOrderField* task_data = new CThostFtdcInputExecOrderField();
 		*task_data = *pInputExecOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -321,19 +321,19 @@ void TdApi::OnRspExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecOrder,
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField *pInputExecOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField* pInputExecOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPEXECORDERACTION;
 	if (pInputExecOrderAction)
 	{
-		CThostFtdcInputExecOrderActionField *task_data = new CThostFtdcInputExecOrderActionField();
+		CThostFtdcInputExecOrderActionField* task_data = new CThostFtdcInputExecOrderActionField();
 		*task_data = *pInputExecOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -342,19 +342,19 @@ void TdApi::OnRspExecOrderAction(CThostFtdcInputExecOrderActionField *pInputExec
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPFORQUOTEINSERT;
 	if (pInputForQuote)
 	{
-		CThostFtdcInputForQuoteField *task_data = new CThostFtdcInputForQuoteField();
+		CThostFtdcInputForQuoteField* task_data = new CThostFtdcInputForQuoteField();
 		*task_data = *pInputForQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -363,19 +363,19 @@ void TdApi::OnRspForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuote, CT
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQUOTEINSERT;
 	if (pInputQuote)
 	{
-		CThostFtdcInputQuoteField *task_data = new CThostFtdcInputQuoteField();
+		CThostFtdcInputQuoteField* task_data = new CThostFtdcInputQuoteField();
 		*task_data = *pInputQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -384,19 +384,19 @@ void TdApi::OnRspQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThostFtdcR
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQuoteAction(CThostFtdcInputQuoteActionField *pInputQuoteAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQuoteAction(CThostFtdcInputQuoteActionField* pInputQuoteAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQUOTEACTION;
 	if (pInputQuoteAction)
 	{
-		CThostFtdcInputQuoteActionField *task_data = new CThostFtdcInputQuoteActionField();
+		CThostFtdcInputQuoteActionField* task_data = new CThostFtdcInputQuoteActionField();
 		*task_data = *pInputQuoteAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -405,19 +405,19 @@ void TdApi::OnRspQuoteAction(CThostFtdcInputQuoteActionField *pInputQuoteAction,
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspLockInsert(CThostFtdcInputLockField *pInputLock, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspLockInsert(CThostFtdcInputLockField* pInputLock, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPLOCKINSERT;
 	if (pInputLock)
 	{
-		CThostFtdcInputLockField *task_data = new CThostFtdcInputLockField();
+		CThostFtdcInputLockField* task_data = new CThostFtdcInputLockField();
 		*task_data = *pInputLock;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -426,19 +426,19 @@ void TdApi::OnRspLockInsert(CThostFtdcInputLockField *pInputLock, CThostFtdcRspI
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField *pInputBatchOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField* pInputBatchOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPBATCHORDERACTION;
 	if (pInputBatchOrderAction)
 	{
-		CThostFtdcInputBatchOrderActionField *task_data = new CThostFtdcInputBatchOrderActionField();
+		CThostFtdcInputBatchOrderActionField* task_data = new CThostFtdcInputBatchOrderActionField();
 		*task_data = *pInputBatchOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -447,19 +447,19 @@ void TdApi::OnRspBatchOrderAction(CThostFtdcInputBatchOrderActionField *pInputBa
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspCombActionInsert(CThostFtdcInputCombActionField *pInputCombAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspCombActionInsert(CThostFtdcInputCombActionField* pInputCombAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPCOMBACTIONINSERT;
 	if (pInputCombAction)
 	{
-		CThostFtdcInputCombActionField *task_data = new CThostFtdcInputCombActionField();
+		CThostFtdcInputCombActionField* task_data = new CThostFtdcInputCombActionField();
 		*task_data = *pInputCombAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -468,19 +468,19 @@ void TdApi::OnRspCombActionInsert(CThostFtdcInputCombActionField *pInputCombActi
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryOrder(CThostFtdcOrderField* pOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYORDER;
 	if (pOrder)
 	{
-		CThostFtdcOrderField *task_data = new CThostFtdcOrderField();
+		CThostFtdcOrderField* task_data = new CThostFtdcOrderField();
 		*task_data = *pOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -489,19 +489,19 @@ void TdApi::OnRspQryOrder(CThostFtdcOrderField *pOrder, CThostFtdcRspInfoField *
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTrade(CThostFtdcTradeField *pTrade, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTrade(CThostFtdcTradeField* pTrade, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRADE;
 	if (pTrade)
 	{
-		CThostFtdcTradeField *task_data = new CThostFtdcTradeField();
+		CThostFtdcTradeField* task_data = new CThostFtdcTradeField();
 		*task_data = *pTrade;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -510,19 +510,19 @@ void TdApi::OnRspQryTrade(CThostFtdcTradeField *pTrade, CThostFtdcRspInfoField *
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField *pInvestorPosition, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField* pInvestorPosition, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTORPOSITION;
 	if (pInvestorPosition)
 	{
-		CThostFtdcInvestorPositionField *task_data = new CThostFtdcInvestorPositionField();
+		CThostFtdcInvestorPositionField* task_data = new CThostFtdcInvestorPositionField();
 		*task_data = *pInvestorPosition;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -531,19 +531,19 @@ void TdApi::OnRspQryInvestorPosition(CThostFtdcInvestorPositionField *pInvestorP
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTradingAccount(CThostFtdcTradingAccountField *pTradingAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTradingAccount(CThostFtdcTradingAccountField* pTradingAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRADINGACCOUNT;
 	if (pTradingAccount)
 	{
-		CThostFtdcTradingAccountField *task_data = new CThostFtdcTradingAccountField();
+		CThostFtdcTradingAccountField* task_data = new CThostFtdcTradingAccountField();
 		*task_data = *pTradingAccount;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -552,19 +552,19 @@ void TdApi::OnRspQryTradingAccount(CThostFtdcTradingAccountField *pTradingAccoun
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestor(CThostFtdcInvestorField *pInvestor, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestor(CThostFtdcInvestorField* pInvestor, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTOR;
 	if (pInvestor)
 	{
-		CThostFtdcInvestorField *task_data = new CThostFtdcInvestorField();
+		CThostFtdcInvestorField* task_data = new CThostFtdcInvestorField();
 		*task_data = *pInvestor;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -573,19 +573,19 @@ void TdApi::OnRspQryInvestor(CThostFtdcInvestorField *pInvestor, CThostFtdcRspIn
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTradingCode(CThostFtdcTradingCodeField *pTradingCode, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTradingCode(CThostFtdcTradingCodeField* pTradingCode, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRADINGCODE;
 	if (pTradingCode)
 	{
-		CThostFtdcTradingCodeField *task_data = new CThostFtdcTradingCodeField();
+		CThostFtdcTradingCodeField* task_data = new CThostFtdcTradingCodeField();
 		*task_data = *pTradingCode;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -594,19 +594,19 @@ void TdApi::OnRspQryTradingCode(CThostFtdcTradingCodeField *pTradingCode, CThost
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateField *pInstrumentMarginRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateField* pInstrumentMarginRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINSTRUMENTMARGINRATE;
 	if (pInstrumentMarginRate)
 	{
-		CThostFtdcInstrumentMarginRateField *task_data = new CThostFtdcInstrumentMarginRateField();
+		CThostFtdcInstrumentMarginRateField* task_data = new CThostFtdcInstrumentMarginRateField();
 		*task_data = *pInstrumentMarginRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -615,19 +615,19 @@ void TdApi::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentMarginRateField *pI
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField *pInstrumentCommissionRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField* pInstrumentCommissionRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINSTRUMENTCOMMISSIONRATE;
 	if (pInstrumentCommissionRate)
 	{
-		CThostFtdcInstrumentCommissionRateField *task_data = new CThostFtdcInstrumentCommissionRateField();
+		CThostFtdcInstrumentCommissionRateField* task_data = new CThostFtdcInstrumentCommissionRateField();
 		*task_data = *pInstrumentCommissionRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -636,19 +636,19 @@ void TdApi::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateF
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExchange(CThostFtdcExchangeField *pExchange, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExchange(CThostFtdcExchangeField* pExchange, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXCHANGE;
 	if (pExchange)
 	{
-		CThostFtdcExchangeField *task_data = new CThostFtdcExchangeField();
+		CThostFtdcExchangeField* task_data = new CThostFtdcExchangeField();
 		*task_data = *pExchange;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -657,19 +657,19 @@ void TdApi::OnRspQryExchange(CThostFtdcExchangeField *pExchange, CThostFtdcRspIn
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryProduct(CThostFtdcProductField *pProduct, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryProduct(CThostFtdcProductField* pProduct, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYPRODUCT;
 	if (pProduct)
 	{
-		CThostFtdcProductField *task_data = new CThostFtdcProductField();
+		CThostFtdcProductField* task_data = new CThostFtdcProductField();
 		*task_data = *pProduct;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -678,19 +678,19 @@ void TdApi::OnRspQryProduct(CThostFtdcProductField *pProduct, CThostFtdcRspInfoF
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInstrument(CThostFtdcInstrumentField *pInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINSTRUMENT;
 	if (pInstrument)
 	{
-		CThostFtdcInstrumentField *task_data = new CThostFtdcInstrumentField();
+		CThostFtdcInstrumentField* task_data = new CThostFtdcInstrumentField();
 		*task_data = *pInstrument;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -699,19 +699,19 @@ void TdApi::OnRspQryInstrument(CThostFtdcInstrumentField *pInstrument, CThostFtd
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketData, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField* pDepthMarketData, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYDEPTHMARKETDATA;
 	if (pDepthMarketData)
 	{
-		CThostFtdcDepthMarketDataField *task_data = new CThostFtdcDepthMarketDataField();
+		CThostFtdcDepthMarketDataField* task_data = new CThostFtdcDepthMarketDataField();
 		*task_data = *pDepthMarketData;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -720,19 +720,19 @@ void TdApi::OnRspQryDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarket
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField *pSettlementInfo, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField* pSettlementInfo, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYSETTLEMENTINFO;
 	if (pSettlementInfo)
 	{
-		CThostFtdcSettlementInfoField *task_data = new CThostFtdcSettlementInfoField();
+		CThostFtdcSettlementInfoField* task_data = new CThostFtdcSettlementInfoField();
 		*task_data = *pSettlementInfo;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -741,19 +741,19 @@ void TdApi::OnRspQrySettlementInfo(CThostFtdcSettlementInfoField *pSettlementInf
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTransferBank(CThostFtdcTransferBankField *pTransferBank, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTransferBank(CThostFtdcTransferBankField* pTransferBank, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRANSFERBANK;
 	if (pTransferBank)
 	{
-		CThostFtdcTransferBankField *task_data = new CThostFtdcTransferBankField();
+		CThostFtdcTransferBankField* task_data = new CThostFtdcTransferBankField();
 		*task_data = *pTransferBank;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -762,19 +762,19 @@ void TdApi::OnRspQryTransferBank(CThostFtdcTransferBankField *pTransferBank, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetailField *pInvestorPositionDetail, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetailField* pInvestorPositionDetail, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTORPOSITIONDETAIL;
 	if (pInvestorPositionDetail)
 	{
-		CThostFtdcInvestorPositionDetailField *task_data = new CThostFtdcInvestorPositionDetailField();
+		CThostFtdcInvestorPositionDetailField* task_data = new CThostFtdcInvestorPositionDetailField();
 		*task_data = *pInvestorPositionDetail;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -783,19 +783,19 @@ void TdApi::OnRspQryInvestorPositionDetail(CThostFtdcInvestorPositionDetailField
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryNotice(CThostFtdcNoticeField *pNotice, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryNotice(CThostFtdcNoticeField* pNotice, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYNOTICE;
 	if (pNotice)
 	{
-		CThostFtdcNoticeField *task_data = new CThostFtdcNoticeField();
+		CThostFtdcNoticeField* task_data = new CThostFtdcNoticeField();
 		*task_data = *pNotice;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -804,19 +804,19 @@ void TdApi::OnRspQryNotice(CThostFtdcNoticeField *pNotice, CThostFtdcRspInfoFiel
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *pSettlementInfoConfirm, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYSETTLEMENTINFOCONFIRM;
 	if (pSettlementInfoConfirm)
 	{
-		CThostFtdcSettlementInfoConfirmField *task_data = new CThostFtdcSettlementInfoConfirmField();
+		CThostFtdcSettlementInfoConfirmField* task_data = new CThostFtdcSettlementInfoConfirmField();
 		*task_data = *pSettlementInfoConfirm;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -825,19 +825,19 @@ void TdApi::OnRspQrySettlementInfoConfirm(CThostFtdcSettlementInfoConfirmField *
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositionCombineDetailField *pInvestorPositionCombineDetail, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositionCombineDetailField* pInvestorPositionCombineDetail, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTORPOSITIONCOMBINEDETAIL;
 	if (pInvestorPositionCombineDetail)
 	{
-		CThostFtdcInvestorPositionCombineDetailField *task_data = new CThostFtdcInvestorPositionCombineDetailField();
+		CThostFtdcInvestorPositionCombineDetailField* task_data = new CThostFtdcInvestorPositionCombineDetailField();
 		*task_data = *pInvestorPositionCombineDetail;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -846,19 +846,19 @@ void TdApi::OnRspQryInvestorPositionCombineDetail(CThostFtdcInvestorPositionComb
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKeyField *pCFMMCTradingAccountKey, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKeyField* pCFMMCTradingAccountKey, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYCFMMCTRADINGACCOUNTKEY;
 	if (pCFMMCTradingAccountKey)
 	{
-		CThostFtdcCFMMCTradingAccountKeyField *task_data = new CThostFtdcCFMMCTradingAccountKeyField();
+		CThostFtdcCFMMCTradingAccountKeyField* task_data = new CThostFtdcCFMMCTradingAccountKeyField();
 		*task_data = *pCFMMCTradingAccountKey;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -867,19 +867,19 @@ void TdApi::OnRspQryCFMMCTradingAccountKey(CThostFtdcCFMMCTradingAccountKeyField
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField *pEWarrantOffset, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField* pEWarrantOffset, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEWARRANTOFFSET;
 	if (pEWarrantOffset)
 	{
-		CThostFtdcEWarrantOffsetField *task_data = new CThostFtdcEWarrantOffsetField();
+		CThostFtdcEWarrantOffsetField* task_data = new CThostFtdcEWarrantOffsetField();
 		*task_data = *pEWarrantOffset;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -888,19 +888,19 @@ void TdApi::OnRspQryEWarrantOffset(CThostFtdcEWarrantOffsetField *pEWarrantOffse
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGroupMarginField *pInvestorProductGroupMargin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGroupMarginField* pInvestorProductGroupMargin, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTORPRODUCTGROUPMARGIN;
 	if (pInvestorProductGroupMargin)
 	{
-		CThostFtdcInvestorProductGroupMarginField *task_data = new CThostFtdcInvestorProductGroupMarginField();
+		CThostFtdcInvestorProductGroupMarginField* task_data = new CThostFtdcInvestorProductGroupMarginField();
 		*task_data = *pInvestorProductGroupMargin;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -909,19 +909,19 @@ void TdApi::OnRspQryInvestorProductGroupMargin(CThostFtdcInvestorProductGroupMar
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField *pExchangeMarginRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField* pExchangeMarginRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXCHANGEMARGINRATE;
 	if (pExchangeMarginRate)
 	{
-		CThostFtdcExchangeMarginRateField *task_data = new CThostFtdcExchangeMarginRateField();
+		CThostFtdcExchangeMarginRateField* task_data = new CThostFtdcExchangeMarginRateField();
 		*task_data = *pExchangeMarginRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -930,19 +930,19 @@ void TdApi::OnRspQryExchangeMarginRate(CThostFtdcExchangeMarginRateField *pExcha
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAdjustField *pExchangeMarginRateAdjust, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAdjustField* pExchangeMarginRateAdjust, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXCHANGEMARGINRATEADJUST;
 	if (pExchangeMarginRateAdjust)
 	{
-		CThostFtdcExchangeMarginRateAdjustField *task_data = new CThostFtdcExchangeMarginRateAdjustField();
+		CThostFtdcExchangeMarginRateAdjustField* task_data = new CThostFtdcExchangeMarginRateAdjustField();
 		*task_data = *pExchangeMarginRateAdjust;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -951,19 +951,19 @@ void TdApi::OnRspQryExchangeMarginRateAdjust(CThostFtdcExchangeMarginRateAdjustF
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExchangeRate(CThostFtdcExchangeRateField *pExchangeRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExchangeRate(CThostFtdcExchangeRateField* pExchangeRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXCHANGERATE;
 	if (pExchangeRate)
 	{
-		CThostFtdcExchangeRateField *task_data = new CThostFtdcExchangeRateField();
+		CThostFtdcExchangeRateField* task_data = new CThostFtdcExchangeRateField();
 		*task_data = *pExchangeRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -972,19 +972,19 @@ void TdApi::OnRspQryExchangeRate(CThostFtdcExchangeRateField *pExchangeRate, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField *pSecAgentACIDMap, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField* pSecAgentACIDMap, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYSECAGENTACIDMAP;
 	if (pSecAgentACIDMap)
 	{
-		CThostFtdcSecAgentACIDMapField *task_data = new CThostFtdcSecAgentACIDMapField();
+		CThostFtdcSecAgentACIDMapField* task_data = new CThostFtdcSecAgentACIDMapField();
 		*task_data = *pSecAgentACIDMap;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -993,19 +993,19 @@ void TdApi::OnRspQrySecAgentACIDMap(CThostFtdcSecAgentACIDMapField *pSecAgentACI
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryProductExchRate(CThostFtdcProductExchRateField *pProductExchRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryProductExchRate(CThostFtdcProductExchRateField* pProductExchRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYPRODUCTEXCHRATE;
 	if (pProductExchRate)
 	{
-		CThostFtdcProductExchRateField *task_data = new CThostFtdcProductExchRateField();
+		CThostFtdcProductExchRateField* task_data = new CThostFtdcProductExchRateField();
 		*task_data = *pProductExchRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1014,19 +1014,19 @@ void TdApi::OnRspQryProductExchRate(CThostFtdcProductExchRateField *pProductExch
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryProductGroup(CThostFtdcProductGroupField *pProductGroup, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryProductGroup(CThostFtdcProductGroupField* pProductGroup, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYPRODUCTGROUP;
 	if (pProductGroup)
 	{
-		CThostFtdcProductGroupField *task_data = new CThostFtdcProductGroupField();
+		CThostFtdcProductGroupField* task_data = new CThostFtdcProductGroupField();
 		*task_data = *pProductGroup;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1035,19 +1035,19 @@ void TdApi::OnRspQryProductGroup(CThostFtdcProductGroupField *pProductGroup, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommissionRateField *pMMInstrumentCommissionRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommissionRateField* pMMInstrumentCommissionRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYMMINSTRUMENTCOMMISSIONRATE;
 	if (pMMInstrumentCommissionRate)
 	{
-		CThostFtdcMMInstrumentCommissionRateField *task_data = new CThostFtdcMMInstrumentCommissionRateField();
+		CThostFtdcMMInstrumentCommissionRateField* task_data = new CThostFtdcMMInstrumentCommissionRateField();
 		*task_data = *pMMInstrumentCommissionRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1056,19 +1056,19 @@ void TdApi::OnRspQryMMInstrumentCommissionRate(CThostFtdcMMInstrumentCommissionR
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateField *pMMOptionInstrCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateField* pMMOptionInstrCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYMMOPTIONINSTRCOMMRATE;
 	if (pMMOptionInstrCommRate)
 	{
-		CThostFtdcMMOptionInstrCommRateField *task_data = new CThostFtdcMMOptionInstrCommRateField();
+		CThostFtdcMMOptionInstrCommRateField* task_data = new CThostFtdcMMOptionInstrCommRateField();
 		*task_data = *pMMOptionInstrCommRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1077,19 +1077,19 @@ void TdApi::OnRspQryMMOptionInstrCommRate(CThostFtdcMMOptionInstrCommRateField *
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRateField *pInstrumentOrderCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRateField* pInstrumentOrderCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINSTRUMENTORDERCOMMRATE;
 	if (pInstrumentOrderCommRate)
 	{
-		CThostFtdcInstrumentOrderCommRateField *task_data = new CThostFtdcInstrumentOrderCommRateField();
+		CThostFtdcInstrumentOrderCommRateField* task_data = new CThostFtdcInstrumentOrderCommRateField();
 		*task_data = *pInstrumentOrderCommRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1098,19 +1098,19 @@ void TdApi::OnRspQryInstrumentOrderCommRate(CThostFtdcInstrumentOrderCommRateFie
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostField *pOptionInstrTradeCost, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostField* pOptionInstrTradeCost, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYOPTIONINSTRTRADECOST;
 	if (pOptionInstrTradeCost)
 	{
-		CThostFtdcOptionInstrTradeCostField *task_data = new CThostFtdcOptionInstrTradeCostField();
+		CThostFtdcOptionInstrTradeCostField* task_data = new CThostFtdcOptionInstrTradeCostField();
 		*task_data = *pOptionInstrTradeCost;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1119,19 +1119,19 @@ void TdApi::OnRspQryOptionInstrTradeCost(CThostFtdcOptionInstrTradeCostField *pO
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField *pOptionInstrCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField* pOptionInstrCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYOPTIONINSTRCOMMRATE;
 	if (pOptionInstrCommRate)
 	{
-		CThostFtdcOptionInstrCommRateField *task_data = new CThostFtdcOptionInstrCommRateField();
+		CThostFtdcOptionInstrCommRateField* task_data = new CThostFtdcOptionInstrCommRateField();
 		*task_data = *pOptionInstrCommRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1140,19 +1140,19 @@ void TdApi::OnRspQryOptionInstrCommRate(CThostFtdcOptionInstrCommRateField *pOpt
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExecOrder(CThostFtdcExecOrderField *pExecOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExecOrder(CThostFtdcExecOrderField* pExecOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXECORDER;
 	if (pExecOrder)
 	{
-		CThostFtdcExecOrderField *task_data = new CThostFtdcExecOrderField();
+		CThostFtdcExecOrderField* task_data = new CThostFtdcExecOrderField();
 		*task_data = *pExecOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1161,19 +1161,19 @@ void TdApi::OnRspQryExecOrder(CThostFtdcExecOrderField *pExecOrder, CThostFtdcRs
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryForQuote(CThostFtdcForQuoteField *pForQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryForQuote(CThostFtdcForQuoteField* pForQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYFORQUOTE;
 	if (pForQuote)
 	{
-		CThostFtdcForQuoteField *task_data = new CThostFtdcForQuoteField();
+		CThostFtdcForQuoteField* task_data = new CThostFtdcForQuoteField();
 		*task_data = *pForQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1182,19 +1182,19 @@ void TdApi::OnRspQryForQuote(CThostFtdcForQuoteField *pForQuote, CThostFtdcRspIn
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryQuote(CThostFtdcQuoteField *pQuote, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryQuote(CThostFtdcQuoteField* pQuote, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYQUOTE;
 	if (pQuote)
 	{
-		CThostFtdcQuoteField *task_data = new CThostFtdcQuoteField();
+		CThostFtdcQuoteField* task_data = new CThostFtdcQuoteField();
 		*task_data = *pQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1203,19 +1203,19 @@ void TdApi::OnRspQryQuote(CThostFtdcQuoteField *pQuote, CThostFtdcRspInfoField *
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryLock(CThostFtdcLockField *pLock, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryLock(CThostFtdcLockField* pLock, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYLOCK;
 	if (pLock)
 	{
-		CThostFtdcLockField *task_data = new CThostFtdcLockField();
+		CThostFtdcLockField* task_data = new CThostFtdcLockField();
 		*task_data = *pLock;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1224,19 +1224,19 @@ void TdApi::OnRspQryLock(CThostFtdcLockField *pLock, CThostFtdcRspInfoField *pRs
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryLockPosition(CThostFtdcLockPositionField *pLockPosition, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryLockPosition(CThostFtdcLockPositionField* pLockPosition, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYLOCKPOSITION;
 	if (pLockPosition)
 	{
-		CThostFtdcLockPositionField *task_data = new CThostFtdcLockPositionField();
+		CThostFtdcLockPositionField* task_data = new CThostFtdcLockPositionField();
 		*task_data = *pLockPosition;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1245,19 +1245,19 @@ void TdApi::OnRspQryLockPosition(CThostFtdcLockPositionField *pLockPosition, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryETFOptionInstrCommRate(CThostFtdcETFOptionInstrCommRateField *pETFOptionInstrCommRate, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryETFOptionInstrCommRate(CThostFtdcETFOptionInstrCommRateField* pETFOptionInstrCommRate, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYETFOPTIONINSTRCOMMRATE;
 	if (pETFOptionInstrCommRate)
 	{
-		CThostFtdcETFOptionInstrCommRateField *task_data = new CThostFtdcETFOptionInstrCommRateField();
+		CThostFtdcETFOptionInstrCommRateField* task_data = new CThostFtdcETFOptionInstrCommRateField();
 		*task_data = *pETFOptionInstrCommRate;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1266,19 +1266,19 @@ void TdApi::OnRspQryETFOptionInstrCommRate(CThostFtdcETFOptionInstrCommRateField
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryLimitPosi(CThostFtdcLimitPosiField *pLimitPosi, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryLimitPosi(CThostFtdcLimitPosiField* pLimitPosi, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYLIMITPOSI;
 	if (pLimitPosi)
 	{
-		CThostFtdcLimitPosiField *task_data = new CThostFtdcLimitPosiField();
+		CThostFtdcLimitPosiField* task_data = new CThostFtdcLimitPosiField();
 		*task_data = *pLimitPosi;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1287,19 +1287,19 @@ void TdApi::OnRspQryLimitPosi(CThostFtdcLimitPosiField *pLimitPosi, CThostFtdcRs
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInvestorLevel(CThostFtdcInvestorLevelField *pInvestorLevel, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInvestorLevel(CThostFtdcInvestorLevelField* pInvestorLevel, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINVESTORLEVEL;
 	if (pInvestorLevel)
 	{
-		CThostFtdcInvestorLevelField *task_data = new CThostFtdcInvestorLevelField();
+		CThostFtdcInvestorLevelField* task_data = new CThostFtdcInvestorLevelField();
 		*task_data = *pInvestorLevel;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1308,19 +1308,19 @@ void TdApi::OnRspQryInvestorLevel(CThostFtdcInvestorLevelField *pInvestorLevel, 
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExecFreeze(CThostFtdcExecFreezeField *pExecFreeze, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExecFreeze(CThostFtdcExecFreezeField* pExecFreeze, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXECFREEZE;
 	if (pExecFreeze)
 	{
-		CThostFtdcExecFreezeField *task_data = new CThostFtdcExecFreezeField();
+		CThostFtdcExecFreezeField* task_data = new CThostFtdcExecFreezeField();
 		*task_data = *pExecFreeze;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1329,19 +1329,19 @@ void TdApi::OnRspQryExecFreeze(CThostFtdcExecFreezeField *pExecFreeze, CThostFtd
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryLimitAmount(CThostFtdcLimitAmountField *pLimitAmount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryLimitAmount(CThostFtdcLimitAmountField* pLimitAmount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYLIMITAMOUNT;
 	if (pLimitAmount)
 	{
-		CThostFtdcLimitAmountField *task_data = new CThostFtdcLimitAmountField();
+		CThostFtdcLimitAmountField* task_data = new CThostFtdcLimitAmountField();
 		*task_data = *pLimitAmount;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1350,19 +1350,40 @@ void TdApi::OnRspQryLimitAmount(CThostFtdcLimitAmountField *pLimitAmount, CThost
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField *pCombInstrumentGuard, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQrySecInvestorPosition(CThostFtdcSecInvestorPositionField* pSecInvestorPosition, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
+{
+	Task task = Task();
+	task.task_name = ONRSPQRYSECINVESTORPOSITION;
+	if (pSecInvestorPosition)
+	{
+		CThostFtdcSecInvestorPositionField* task_data = new CThostFtdcSecInvestorPositionField();
+		*task_data = *pSecInvestorPosition;
+		task.task_data = task_data;
+	}
+	if (pRspInfo)
+	{
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
+		*task_error = *pRspInfo;
+		task.task_error = task_error;
+	}
+	task.task_id = nRequestID;
+	task.task_last = bIsLast;
+	this->task_queue.push(task);
+};
+
+void TdApi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField* pCombInstrumentGuard, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYCOMBINSTRUMENTGUARD;
 	if (pCombInstrumentGuard)
 	{
-		CThostFtdcCombInstrumentGuardField *task_data = new CThostFtdcCombInstrumentGuardField();
+		CThostFtdcCombInstrumentGuardField* task_data = new CThostFtdcCombInstrumentGuardField();
 		*task_data = *pCombInstrumentGuard;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1371,19 +1392,19 @@ void TdApi::OnRspQryCombInstrumentGuard(CThostFtdcCombInstrumentGuardField *pCom
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryCombAction(CThostFtdcCombActionField *pCombAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryCombAction(CThostFtdcCombActionField* pCombAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYCOMBACTION;
 	if (pCombAction)
 	{
-		CThostFtdcCombActionField *task_data = new CThostFtdcCombActionField();
+		CThostFtdcCombActionField* task_data = new CThostFtdcCombActionField();
 		*task_data = *pCombAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1392,19 +1413,19 @@ void TdApi::OnRspQryCombAction(CThostFtdcCombActionField *pCombAction, CThostFtd
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTransferSerial(CThostFtdcTransferSerialField *pTransferSerial, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTransferSerial(CThostFtdcTransferSerialField* pTransferSerial, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRANSFERSERIAL;
 	if (pTransferSerial)
 	{
-		CThostFtdcTransferSerialField *task_data = new CThostFtdcTransferSerialField();
+		CThostFtdcTransferSerialField* task_data = new CThostFtdcTransferSerialField();
 		*task_data = *pTransferSerial;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1413,19 +1434,19 @@ void TdApi::OnRspQryTransferSerial(CThostFtdcTransferSerialField *pTransferSeria
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryAccountregister(CThostFtdcAccountregisterField *pAccountregister, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryAccountregister(CThostFtdcAccountregisterField* pAccountregister, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYACCOUNTREGISTER;
 	if (pAccountregister)
 	{
-		CThostFtdcAccountregisterField *task_data = new CThostFtdcAccountregisterField();
+		CThostFtdcAccountregisterField* task_data = new CThostFtdcAccountregisterField();
 		*task_data = *pAccountregister;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1434,13 +1455,13 @@ void TdApi::OnRspQryAccountregister(CThostFtdcAccountregisterField *pAccountregi
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPERROR;
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1449,365 +1470,365 @@ void TdApi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bI
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnOrder(CThostFtdcOrderField *pOrder) 
+void TdApi::OnRtnOrder(CThostFtdcOrderField* pOrder)
 {
 	Task task = Task();
 	task.task_name = ONRTNORDER;
 	if (pOrder)
 	{
-		CThostFtdcOrderField *task_data = new CThostFtdcOrderField();
+		CThostFtdcOrderField* task_data = new CThostFtdcOrderField();
 		*task_data = *pOrder;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnTrade(CThostFtdcTradeField *pTrade) 
+void TdApi::OnRtnTrade(CThostFtdcTradeField* pTrade)
 {
 	Task task = Task();
 	task.task_name = ONRTNTRADE;
 	if (pTrade)
 	{
-		CThostFtdcTradeField *task_data = new CThostFtdcTradeField();
+		CThostFtdcTradeField* task_data = new CThostFtdcTradeField();
 		*task_data = *pTrade;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnOrderInsert(CThostFtdcInputOrderField *pInputOrder, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnOrderInsert(CThostFtdcInputOrderField* pInputOrder, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNORDERINSERT;
 	if (pInputOrder)
 	{
-		CThostFtdcInputOrderField *task_data = new CThostFtdcInputOrderField();
+		CThostFtdcInputOrderField* task_data = new CThostFtdcInputOrderField();
 		*task_data = *pInputOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnOrderAction(CThostFtdcOrderActionField *pOrderAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnOrderAction(CThostFtdcOrderActionField* pOrderAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNORDERACTION;
 	if (pOrderAction)
 	{
-		CThostFtdcOrderActionField *task_data = new CThostFtdcOrderActionField();
+		CThostFtdcOrderActionField* task_data = new CThostFtdcOrderActionField();
 		*task_data = *pOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField *pInstrumentStatus) 
+void TdApi::OnRtnInstrumentStatus(CThostFtdcInstrumentStatusField* pInstrumentStatus)
 {
 	Task task = Task();
 	task.task_name = ONRTNINSTRUMENTSTATUS;
 	if (pInstrumentStatus)
 	{
-		CThostFtdcInstrumentStatusField *task_data = new CThostFtdcInstrumentStatusField();
+		CThostFtdcInstrumentStatusField* task_data = new CThostFtdcInstrumentStatusField();
 		*task_data = *pInstrumentStatus;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnBulletin(CThostFtdcBulletinField *pBulletin) 
+void TdApi::OnRtnBulletin(CThostFtdcBulletinField* pBulletin)
 {
 	Task task = Task();
 	task.task_name = ONRTNBULLETIN;
 	if (pBulletin)
 	{
-		CThostFtdcBulletinField *task_data = new CThostFtdcBulletinField();
+		CThostFtdcBulletinField* task_data = new CThostFtdcBulletinField();
 		*task_data = *pBulletin;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnTradingNotice(CThostFtdcTradingNoticeInfoField *pTradingNoticeInfo) 
+void TdApi::OnRtnTradingNotice(CThostFtdcTradingNoticeInfoField* pTradingNoticeInfo)
 {
 	Task task = Task();
 	task.task_name = ONRTNTRADINGNOTICE;
 	if (pTradingNoticeInfo)
 	{
-		CThostFtdcTradingNoticeInfoField *task_data = new CThostFtdcTradingNoticeInfoField();
+		CThostFtdcTradingNoticeInfoField* task_data = new CThostFtdcTradingNoticeInfoField();
 		*task_data = *pTradingNoticeInfo;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnErrorConditionalOrder(CThostFtdcErrorConditionalOrderField *pErrorConditionalOrder) 
+void TdApi::OnRtnErrorConditionalOrder(CThostFtdcErrorConditionalOrderField* pErrorConditionalOrder)
 {
 	Task task = Task();
 	task.task_name = ONRTNERRORCONDITIONALORDER;
 	if (pErrorConditionalOrder)
 	{
-		CThostFtdcErrorConditionalOrderField *task_data = new CThostFtdcErrorConditionalOrderField();
+		CThostFtdcErrorConditionalOrderField* task_data = new CThostFtdcErrorConditionalOrderField();
 		*task_data = *pErrorConditionalOrder;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnExecOrder(CThostFtdcExecOrderField *pExecOrder) 
+void TdApi::OnRtnExecOrder(CThostFtdcExecOrderField* pExecOrder)
 {
 	Task task = Task();
 	task.task_name = ONRTNEXECORDER;
 	if (pExecOrder)
 	{
-		CThostFtdcExecOrderField *task_data = new CThostFtdcExecOrderField();
+		CThostFtdcExecOrderField* task_data = new CThostFtdcExecOrderField();
 		*task_data = *pExecOrder;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnExecOrderInsert(CThostFtdcInputExecOrderField *pInputExecOrder, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnExecOrderInsert(CThostFtdcInputExecOrderField* pInputExecOrder, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNEXECORDERINSERT;
 	if (pInputExecOrder)
 	{
-		CThostFtdcInputExecOrderField *task_data = new CThostFtdcInputExecOrderField();
+		CThostFtdcInputExecOrderField* task_data = new CThostFtdcInputExecOrderField();
 		*task_data = *pInputExecOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnExecOrderAction(CThostFtdcExecOrderActionField *pExecOrderAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnExecOrderAction(CThostFtdcExecOrderActionField* pExecOrderAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNEXECORDERACTION;
 	if (pExecOrderAction)
 	{
-		CThostFtdcExecOrderActionField *task_data = new CThostFtdcExecOrderActionField();
+		CThostFtdcExecOrderActionField* task_data = new CThostFtdcExecOrderActionField();
 		*task_data = *pExecOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnForQuoteInsert(CThostFtdcInputForQuoteField *pInputForQuote, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnForQuoteInsert(CThostFtdcInputForQuoteField* pInputForQuote, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNFORQUOTEINSERT;
 	if (pInputForQuote)
 	{
-		CThostFtdcInputForQuoteField *task_data = new CThostFtdcInputForQuoteField();
+		CThostFtdcInputForQuoteField* task_data = new CThostFtdcInputForQuoteField();
 		*task_data = *pInputForQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnQuote(CThostFtdcQuoteField *pQuote) 
+void TdApi::OnRtnQuote(CThostFtdcQuoteField* pQuote)
 {
 	Task task = Task();
 	task.task_name = ONRTNQUOTE;
 	if (pQuote)
 	{
-		CThostFtdcQuoteField *task_data = new CThostFtdcQuoteField();
+		CThostFtdcQuoteField* task_data = new CThostFtdcQuoteField();
 		*task_data = *pQuote;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnQuoteInsert(CThostFtdcInputQuoteField *pInputQuote, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnQuoteInsert(CThostFtdcInputQuoteField* pInputQuote, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNQUOTEINSERT;
 	if (pInputQuote)
 	{
-		CThostFtdcInputQuoteField *task_data = new CThostFtdcInputQuoteField();
+		CThostFtdcInputQuoteField* task_data = new CThostFtdcInputQuoteField();
 		*task_data = *pInputQuote;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnQuoteAction(CThostFtdcQuoteActionField *pQuoteAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnQuoteAction(CThostFtdcQuoteActionField* pQuoteAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNQUOTEACTION;
 	if (pQuoteAction)
 	{
-		CThostFtdcQuoteActionField *task_data = new CThostFtdcQuoteActionField();
+		CThostFtdcQuoteActionField* task_data = new CThostFtdcQuoteActionField();
 		*task_data = *pQuoteAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp) 
+void TdApi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField* pForQuoteRsp)
 {
 	Task task = Task();
 	task.task_name = ONRTNFORQUOTERSP;
 	if (pForQuoteRsp)
 	{
-		CThostFtdcForQuoteRspField *task_data = new CThostFtdcForQuoteRspField();
+		CThostFtdcForQuoteRspField* task_data = new CThostFtdcForQuoteRspField();
 		*task_data = *pForQuoteRsp;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnCFMMCTradingAccountToken(CThostFtdcCFMMCTradingAccountTokenField *pCFMMCTradingAccountToken) 
+void TdApi::OnRtnCFMMCTradingAccountToken(CThostFtdcCFMMCTradingAccountTokenField* pCFMMCTradingAccountToken)
 {
 	Task task = Task();
 	task.task_name = ONRTNCFMMCTRADINGACCOUNTTOKEN;
 	if (pCFMMCTradingAccountToken)
 	{
-		CThostFtdcCFMMCTradingAccountTokenField *task_data = new CThostFtdcCFMMCTradingAccountTokenField();
+		CThostFtdcCFMMCTradingAccountTokenField* task_data = new CThostFtdcCFMMCTradingAccountTokenField();
 		*task_data = *pCFMMCTradingAccountToken;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnLock(CThostFtdcLockField *pLock) 
+void TdApi::OnRtnLock(CThostFtdcLockField* pLock)
 {
 	Task task = Task();
 	task.task_name = ONRTNLOCK;
 	if (pLock)
 	{
-		CThostFtdcLockField *task_data = new CThostFtdcLockField();
+		CThostFtdcLockField* task_data = new CThostFtdcLockField();
 		*task_data = *pLock;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnLockInsert(CThostFtdcInputLockField *pInputLock, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnLockInsert(CThostFtdcInputLockField* pInputLock, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNLOCKINSERT;
 	if (pInputLock)
 	{
-		CThostFtdcInputLockField *task_data = new CThostFtdcInputLockField();
+		CThostFtdcInputLockField* task_data = new CThostFtdcInputLockField();
 		*task_data = *pInputLock;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnBatchOrderAction(CThostFtdcBatchOrderActionField *pBatchOrderAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnBatchOrderAction(CThostFtdcBatchOrderActionField* pBatchOrderAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNBATCHORDERACTION;
 	if (pBatchOrderAction)
 	{
-		CThostFtdcBatchOrderActionField *task_data = new CThostFtdcBatchOrderActionField();
+		CThostFtdcBatchOrderActionField* task_data = new CThostFtdcBatchOrderActionField();
 		*task_data = *pBatchOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnCombAction(CThostFtdcCombActionField *pCombAction) 
+void TdApi::OnRtnCombAction(CThostFtdcCombActionField* pCombAction)
 {
 	Task task = Task();
 	task.task_name = ONRTNCOMBACTION;
 	if (pCombAction)
 	{
-		CThostFtdcCombActionField *task_data = new CThostFtdcCombActionField();
+		CThostFtdcCombActionField* task_data = new CThostFtdcCombActionField();
 		*task_data = *pCombAction;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnCombActionInsert(CThostFtdcInputCombActionField *pInputCombAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnCombActionInsert(CThostFtdcInputCombActionField* pInputCombAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNCOMBACTIONINSERT;
 	if (pInputCombAction)
 	{
-		CThostFtdcInputCombActionField *task_data = new CThostFtdcInputCombActionField();
+		CThostFtdcInputCombActionField* task_data = new CThostFtdcInputCombActionField();
 		*task_data = *pInputCombAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryContractBank(CThostFtdcContractBankField *pContractBank, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryContractBank(CThostFtdcContractBankField* pContractBank, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYCONTRACTBANK;
 	if (pContractBank)
 	{
-		CThostFtdcContractBankField *task_data = new CThostFtdcContractBankField();
+		CThostFtdcContractBankField* task_data = new CThostFtdcContractBankField();
 		*task_data = *pContractBank;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1816,19 +1837,19 @@ void TdApi::OnRspQryContractBank(CThostFtdcContractBankField *pContractBank, CTh
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryParkedOrder(CThostFtdcParkedOrderField *pParkedOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryParkedOrder(CThostFtdcParkedOrderField* pParkedOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYPARKEDORDER;
 	if (pParkedOrder)
 	{
-		CThostFtdcParkedOrderField *task_data = new CThostFtdcParkedOrderField();
+		CThostFtdcParkedOrderField* task_data = new CThostFtdcParkedOrderField();
 		*task_data = *pParkedOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1837,19 +1858,19 @@ void TdApi::OnRspQryParkedOrder(CThostFtdcParkedOrderField *pParkedOrder, CThost
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField* pParkedOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYPARKEDORDERACTION;
 	if (pParkedOrderAction)
 	{
-		CThostFtdcParkedOrderActionField *task_data = new CThostFtdcParkedOrderActionField();
+		CThostFtdcParkedOrderActionField* task_data = new CThostFtdcParkedOrderActionField();
 		*task_data = *pParkedOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1858,19 +1879,19 @@ void TdApi::OnRspQryParkedOrderAction(CThostFtdcParkedOrderActionField *pParkedO
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField *pTradingNotice, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField* pTradingNotice, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYTRADINGNOTICE;
 	if (pTradingNotice)
 	{
-		CThostFtdcTradingNoticeField *task_data = new CThostFtdcTradingNoticeField();
+		CThostFtdcTradingNoticeField* task_data = new CThostFtdcTradingNoticeField();
 		*task_data = *pTradingNotice;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1879,19 +1900,19 @@ void TdApi::OnRspQryTradingNotice(CThostFtdcTradingNoticeField *pTradingNotice, 
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField *pBrokerTradingParams, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField* pBrokerTradingParams, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYBROKERTRADINGPARAMS;
 	if (pBrokerTradingParams)
 	{
-		CThostFtdcBrokerTradingParamsField *task_data = new CThostFtdcBrokerTradingParamsField();
+		CThostFtdcBrokerTradingParamsField* task_data = new CThostFtdcBrokerTradingParamsField();
 		*task_data = *pBrokerTradingParams;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1900,19 +1921,19 @@ void TdApi::OnRspQryBrokerTradingParams(CThostFtdcBrokerTradingParamsField *pBro
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField *pBrokerTradingAlgos, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField* pBrokerTradingAlgos, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYBROKERTRADINGALGOS;
 	if (pBrokerTradingAlgos)
 	{
-		CThostFtdcBrokerTradingAlgosField *task_data = new CThostFtdcBrokerTradingAlgosField();
+		CThostFtdcBrokerTradingAlgosField* task_data = new CThostFtdcBrokerTradingAlgosField();
 		*task_data = *pBrokerTradingAlgos;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1921,19 +1942,19 @@ void TdApi::OnRspQryBrokerTradingAlgos(CThostFtdcBrokerTradingAlgosField *pBroke
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAccountTokenField *pQueryCFMMCTradingAccountToken, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAccountTokenField* pQueryCFMMCTradingAccountToken, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQUERYCFMMCTRADINGACCOUNTTOKEN;
 	if (pQueryCFMMCTradingAccountToken)
 	{
-		CThostFtdcQueryCFMMCTradingAccountTokenField *task_data = new CThostFtdcQueryCFMMCTradingAccountTokenField();
+		CThostFtdcQueryCFMMCTradingAccountTokenField* task_data = new CThostFtdcQueryCFMMCTradingAccountTokenField();
 		*task_data = *pQueryCFMMCTradingAccountToken;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -1942,257 +1963,257 @@ void TdApi::OnRspQueryCFMMCTradingAccountToken(CThostFtdcQueryCFMMCTradingAccoun
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnFromBankToFutureByBank(CThostFtdcRspTransferField *pRspTransfer) 
+void TdApi::OnRtnFromBankToFutureByBank(CThostFtdcRspTransferField* pRspTransfer)
 {
 	Task task = Task();
 	task.task_name = ONRTNFROMBANKTOFUTUREBYBANK;
 	if (pRspTransfer)
 	{
-		CThostFtdcRspTransferField *task_data = new CThostFtdcRspTransferField();
+		CThostFtdcRspTransferField* task_data = new CThostFtdcRspTransferField();
 		*task_data = *pRspTransfer;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnFromFutureToBankByBank(CThostFtdcRspTransferField *pRspTransfer) 
+void TdApi::OnRtnFromFutureToBankByBank(CThostFtdcRspTransferField* pRspTransfer)
 {
 	Task task = Task();
 	task.task_name = ONRTNFROMFUTURETOBANKBYBANK;
 	if (pRspTransfer)
 	{
-		CThostFtdcRspTransferField *task_data = new CThostFtdcRspTransferField();
+		CThostFtdcRspTransferField* task_data = new CThostFtdcRspTransferField();
 		*task_data = *pRspTransfer;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromBankToFutureByBank(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromBankToFutureByBank(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMBANKTOFUTUREBYBANK;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromFutureToBankByBank(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromFutureToBankByBank(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMFUTURETOBANKBYBANK;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnFromBankToFutureByFuture(CThostFtdcRspTransferField *pRspTransfer) 
+void TdApi::OnRtnFromBankToFutureByFuture(CThostFtdcRspTransferField* pRspTransfer)
 {
 	Task task = Task();
 	task.task_name = ONRTNFROMBANKTOFUTUREBYFUTURE;
 	if (pRspTransfer)
 	{
-		CThostFtdcRspTransferField *task_data = new CThostFtdcRspTransferField();
+		CThostFtdcRspTransferField* task_data = new CThostFtdcRspTransferField();
 		*task_data = *pRspTransfer;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnFromFutureToBankByFuture(CThostFtdcRspTransferField *pRspTransfer) 
+void TdApi::OnRtnFromFutureToBankByFuture(CThostFtdcRspTransferField* pRspTransfer)
 {
 	Task task = Task();
 	task.task_name = ONRTNFROMFUTURETOBANKBYFUTURE;
 	if (pRspTransfer)
 	{
-		CThostFtdcRspTransferField *task_data = new CThostFtdcRspTransferField();
+		CThostFtdcRspTransferField* task_data = new CThostFtdcRspTransferField();
 		*task_data = *pRspTransfer;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromBankToFutureByFutureManual(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromBankToFutureByFutureManual(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMBANKTOFUTUREBYFUTUREMANUAL;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromFutureToBankByFutureManual(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromFutureToBankByFutureManual(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMFUTURETOBANKBYFUTUREMANUAL;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnQueryBankBalanceByFuture(CThostFtdcNotifyQueryAccountField *pNotifyQueryAccount) 
+void TdApi::OnRtnQueryBankBalanceByFuture(CThostFtdcNotifyQueryAccountField* pNotifyQueryAccount)
 {
 	Task task = Task();
 	task.task_name = ONRTNQUERYBANKBALANCEBYFUTURE;
 	if (pNotifyQueryAccount)
 	{
-		CThostFtdcNotifyQueryAccountField *task_data = new CThostFtdcNotifyQueryAccountField();
+		CThostFtdcNotifyQueryAccountField* task_data = new CThostFtdcNotifyQueryAccountField();
 		*task_data = *pNotifyQueryAccount;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnBankToFutureByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnBankToFutureByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNBANKTOFUTUREBYFUTURE;
 	if (pReqTransfer)
 	{
-		CThostFtdcReqTransferField *task_data = new CThostFtdcReqTransferField();
+		CThostFtdcReqTransferField* task_data = new CThostFtdcReqTransferField();
 		*task_data = *pReqTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnFutureToBankByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnFutureToBankByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNFUTURETOBANKBYFUTURE;
 	if (pReqTransfer)
 	{
-		CThostFtdcReqTransferField *task_data = new CThostFtdcReqTransferField();
+		CThostFtdcReqTransferField* task_data = new CThostFtdcReqTransferField();
 		*task_data = *pReqTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnRepealBankToFutureByFutureManual(CThostFtdcReqRepealField *pReqRepeal, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnRepealBankToFutureByFutureManual(CThostFtdcReqRepealField* pReqRepeal, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNREPEALBANKTOFUTUREBYFUTUREMANUAL;
 	if (pReqRepeal)
 	{
-		CThostFtdcReqRepealField *task_data = new CThostFtdcReqRepealField();
+		CThostFtdcReqRepealField* task_data = new CThostFtdcReqRepealField();
 		*task_data = *pReqRepeal;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnRepealFutureToBankByFutureManual(CThostFtdcReqRepealField *pReqRepeal, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnRepealFutureToBankByFutureManual(CThostFtdcReqRepealField* pReqRepeal, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNREPEALFUTURETOBANKBYFUTUREMANUAL;
 	if (pReqRepeal)
 	{
-		CThostFtdcReqRepealField *task_data = new CThostFtdcReqRepealField();
+		CThostFtdcReqRepealField* task_data = new CThostFtdcReqRepealField();
 		*task_data = *pReqRepeal;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnQueryBankBalanceByFuture(CThostFtdcReqQueryAccountField *pReqQueryAccount, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnQueryBankBalanceByFuture(CThostFtdcReqQueryAccountField* pReqQueryAccount, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNQUERYBANKBALANCEBYFUTURE;
 	if (pReqQueryAccount)
 	{
-		CThostFtdcReqQueryAccountField *task_data = new CThostFtdcReqQueryAccountField();
+		CThostFtdcReqQueryAccountField* task_data = new CThostFtdcReqQueryAccountField();
 		*task_data = *pReqQueryAccount;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromBankToFutureByFuture(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromBankToFutureByFuture(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMBANKTOFUTUREBYFUTURE;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnRepealFromFutureToBankByFuture(CThostFtdcRspRepealField *pRspRepeal) 
+void TdApi::OnRtnRepealFromFutureToBankByFuture(CThostFtdcRspRepealField* pRspRepeal)
 {
 	Task task = Task();
 	task.task_name = ONRTNREPEALFROMFUTURETOBANKBYFUTURE;
 	if (pRspRepeal)
 	{
-		CThostFtdcRspRepealField *task_data = new CThostFtdcRspRepealField();
+		CThostFtdcRspRepealField* task_data = new CThostFtdcRspRepealField();
 		*task_data = *pRspRepeal;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPFROMBANKTOFUTUREBYFUTURE;
 	if (pReqTransfer)
 	{
-		CThostFtdcReqTransferField *task_data = new CThostFtdcReqTransferField();
+		CThostFtdcReqTransferField* task_data = new CThostFtdcReqTransferField();
 		*task_data = *pReqTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2201,19 +2222,19 @@ void TdApi::OnRspFromBankToFutureByFuture(CThostFtdcReqTransferField *pReqTransf
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField *pReqTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField* pReqTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPFROMFUTURETOBANKBYFUTURE;
 	if (pReqTransfer)
 	{
-		CThostFtdcReqTransferField *task_data = new CThostFtdcReqTransferField();
+		CThostFtdcReqTransferField* task_data = new CThostFtdcReqTransferField();
 		*task_data = *pReqTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2222,19 +2243,19 @@ void TdApi::OnRspFromFutureToBankByFuture(CThostFtdcReqTransferField *pReqTransf
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField *pReqQueryAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField* pReqQueryAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQUERYBANKACCOUNTMONEYBYFUTURE;
 	if (pReqQueryAccount)
 	{
-		CThostFtdcReqQueryAccountField *task_data = new CThostFtdcReqQueryAccountField();
+		CThostFtdcReqQueryAccountField* task_data = new CThostFtdcReqQueryAccountField();
 		*task_data = *pReqQueryAccount;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2243,71 +2264,71 @@ void TdApi::OnRspQueryBankAccountMoneyByFuture(CThostFtdcReqQueryAccountField *p
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnOpenAccountByBank(CThostFtdcOpenAccountField *pOpenAccount) 
+void TdApi::OnRtnOpenAccountByBank(CThostFtdcOpenAccountField* pOpenAccount)
 {
 	Task task = Task();
 	task.task_name = ONRTNOPENACCOUNTBYBANK;
 	if (pOpenAccount)
 	{
-		CThostFtdcOpenAccountField *task_data = new CThostFtdcOpenAccountField();
+		CThostFtdcOpenAccountField* task_data = new CThostFtdcOpenAccountField();
 		*task_data = *pOpenAccount;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnCancelAccountByBank(CThostFtdcCancelAccountField *pCancelAccount) 
+void TdApi::OnRtnCancelAccountByBank(CThostFtdcCancelAccountField* pCancelAccount)
 {
 	Task task = Task();
 	task.task_name = ONRTNCANCELACCOUNTBYBANK;
 	if (pCancelAccount)
 	{
-		CThostFtdcCancelAccountField *task_data = new CThostFtdcCancelAccountField();
+		CThostFtdcCancelAccountField* task_data = new CThostFtdcCancelAccountField();
 		*task_data = *pCancelAccount;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnChangeAccountByBank(CThostFtdcChangeAccountField *pChangeAccount) 
+void TdApi::OnRtnChangeAccountByBank(CThostFtdcChangeAccountField* pChangeAccount)
 {
 	Task task = Task();
 	task.task_name = ONRTNCHANGEACCOUNTBYBANK;
 	if (pChangeAccount)
 	{
-		CThostFtdcChangeAccountField *task_data = new CThostFtdcChangeAccountField();
+		CThostFtdcChangeAccountField* task_data = new CThostFtdcChangeAccountField();
 		*task_data = *pChangeAccount;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnResOpenAccConfirmTpdByBank(CThostFtdcResOpenAccConfirmTpdField *pResOpenAccConfirmTpd) 
+void TdApi::OnRtnResOpenAccConfirmTpdByBank(CThostFtdcResOpenAccConfirmTpdField* pResOpenAccConfirmTpd)
 {
 	Task task = Task();
 	task.task_name = ONRTNRESOPENACCCONFIRMTPDBYBANK;
 	if (pResOpenAccConfirmTpd)
 	{
-		CThostFtdcResOpenAccConfirmTpdField *task_data = new CThostFtdcResOpenAccConfirmTpdField();
+		CThostFtdcResOpenAccConfirmTpdField* task_data = new CThostFtdcResOpenAccConfirmTpdField();
 		*task_data = *pResOpenAccConfirmTpd;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspReserveOpenAccountTpdByFuture(CThostFtdcReqReserveOpenAccountTpdField *pReqReserveOpenAccountTpd, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspReserveOpenAccountTpdByFuture(CThostFtdcReqReserveOpenAccountTpdField* pReqReserveOpenAccountTpd, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPRESERVEOPENACCOUNTTPDBYFUTURE;
 	if (pReqReserveOpenAccountTpd)
 	{
-		CThostFtdcReqReserveOpenAccountTpdField *task_data = new CThostFtdcReqReserveOpenAccountTpdField();
+		CThostFtdcReqReserveOpenAccountTpdField* task_data = new CThostFtdcReqReserveOpenAccountTpdField();
 		*task_data = *pReqReserveOpenAccountTpd;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2316,19 +2337,19 @@ void TdApi::OnRspReserveOpenAccountTpdByFuture(CThostFtdcReqReserveOpenAccountTp
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspSecuritiesDepositInterestByFuture(CThostFtdcReqSecuritiesDepositInterestField *pReqSecuritiesDepositInterest, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspSecuritiesDepositInterestByFuture(CThostFtdcReqSecuritiesDepositInterestField* pReqSecuritiesDepositInterest, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPSECURITIESDEPOSITINTERESTBYFUTURE;
 	if (pReqSecuritiesDepositInterest)
 	{
-		CThostFtdcReqSecuritiesDepositInterestField *task_data = new CThostFtdcReqSecuritiesDepositInterestField();
+		CThostFtdcReqSecuritiesDepositInterestField* task_data = new CThostFtdcReqSecuritiesDepositInterestField();
 		*task_data = *pReqSecuritiesDepositInterest;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2337,19 +2358,19 @@ void TdApi::OnRspSecuritiesDepositInterestByFuture(CThostFtdcReqSecuritiesDeposi
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspDayEndFileReadyByFuture(CThostFtdcReqDayEndFileReadyField *pReqDayEndFileReady, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspDayEndFileReadyByFuture(CThostFtdcReqDayEndFileReadyField* pReqDayEndFileReady, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPDAYENDFILEREADYBYFUTURE;
 	if (pReqDayEndFileReady)
 	{
-		CThostFtdcReqDayEndFileReadyField *task_data = new CThostFtdcReqDayEndFileReadyField();
+		CThostFtdcReqDayEndFileReadyField* task_data = new CThostFtdcReqDayEndFileReadyField();
 		*task_data = *pReqDayEndFileReady;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2358,19 +2379,19 @@ void TdApi::OnRspDayEndFileReadyByFuture(CThostFtdcReqDayEndFileReadyField *pReq
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspExecCombineOrderInsert(CThostFtdcInputExecCombineOrderField *pInputExecCombineOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspExecCombineOrderInsert(CThostFtdcInputExecCombineOrderField* pInputExecCombineOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPEXECCOMBINEORDERINSERT;
 	if (pInputExecCombineOrder)
 	{
-		CThostFtdcInputExecCombineOrderField *task_data = new CThostFtdcInputExecCombineOrderField();
+		CThostFtdcInputExecCombineOrderField* task_data = new CThostFtdcInputExecCombineOrderField();
 		*task_data = *pInputExecCombineOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2379,19 +2400,19 @@ void TdApi::OnRspExecCombineOrderInsert(CThostFtdcInputExecCombineOrderField *pI
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspExecCombineOrderAction(CThostFtdcInputExecCombineOrderActionField *pInputExecCombineOrderAction, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspExecCombineOrderAction(CThostFtdcInputExecCombineOrderActionField* pInputExecCombineOrderAction, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPEXECCOMBINEORDERACTION;
 	if (pInputExecCombineOrderAction)
 	{
-		CThostFtdcInputExecCombineOrderActionField *task_data = new CThostFtdcInputExecCombineOrderActionField();
+		CThostFtdcInputExecCombineOrderActionField* task_data = new CThostFtdcInputExecCombineOrderActionField();
 		*task_data = *pInputExecCombineOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2400,19 +2421,19 @@ void TdApi::OnRspExecCombineOrderAction(CThostFtdcInputExecCombineOrderActionFie
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryExecCombineOrder(CThostFtdcExecCombineOrderField *pExecCombineOrder, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryExecCombineOrder(CThostFtdcExecCombineOrderField* pExecCombineOrder, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYEXECCOMBINEORDER;
 	if (pExecCombineOrder)
 	{
-		CThostFtdcExecCombineOrderField *task_data = new CThostFtdcExecCombineOrderField();
+		CThostFtdcExecCombineOrderField* task_data = new CThostFtdcExecCombineOrderField();
 		*task_data = *pExecCombineOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2421,70 +2442,70 @@ void TdApi::OnRspQryExecCombineOrder(CThostFtdcExecCombineOrderField *pExecCombi
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnExecCombineOrderAction(CThostFtdcExecCombineOrderActionField *pExecCombineOrderAction, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnExecCombineOrderAction(CThostFtdcExecCombineOrderActionField* pExecCombineOrderAction, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNEXECCOMBINEORDERACTION;
 	if (pExecCombineOrderAction)
 	{
-		CThostFtdcExecCombineOrderActionField *task_data = new CThostFtdcExecCombineOrderActionField();
+		CThostFtdcExecCombineOrderActionField* task_data = new CThostFtdcExecCombineOrderActionField();
 		*task_data = *pExecCombineOrderAction;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnErrRtnExecCombineOrderInsert(CThostFtdcInputExecCombineOrderField *pInputExecCombineOrder, CThostFtdcRspInfoField *pRspInfo) 
+void TdApi::OnErrRtnExecCombineOrderInsert(CThostFtdcInputExecCombineOrderField* pInputExecCombineOrder, CThostFtdcRspInfoField* pRspInfo)
 {
 	Task task = Task();
 	task.task_name = ONERRRTNEXECCOMBINEORDERINSERT;
 	if (pInputExecCombineOrder)
 	{
-		CThostFtdcInputExecCombineOrderField *task_data = new CThostFtdcInputExecCombineOrderField();
+		CThostFtdcInputExecCombineOrderField* task_data = new CThostFtdcInputExecCombineOrderField();
 		*task_data = *pInputExecCombineOrder;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnExecCombineOrder(CThostFtdcExecCombineOrderField *pExecCombineOrder) 
+void TdApi::OnRtnExecCombineOrder(CThostFtdcExecCombineOrderField* pExecCombineOrder)
 {
 	Task task = Task();
 	task.task_name = ONRTNEXECCOMBINEORDER;
 	if (pExecCombineOrder)
 	{
-		CThostFtdcExecCombineOrderField *task_data = new CThostFtdcExecCombineOrderField();
+		CThostFtdcExecCombineOrderField* task_data = new CThostFtdcExecCombineOrderField();
 		*task_data = *pExecCombineOrder;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspInternalTransfer(CThostFtdcInputInternalTransferField *pInputInternalTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspInternalTransfer(CThostFtdcInputInternalTransferField* pInputInternalTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPINTERNALTRANSFER;
 	if (pInputInternalTransfer)
 	{
-		CThostFtdcInputInternalTransferField *task_data = new CThostFtdcInputInternalTransferField();
+		CThostFtdcInputInternalTransferField* task_data = new CThostFtdcInputInternalTransferField();
 		*task_data = *pInputInternalTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2493,32 +2514,32 @@ void TdApi::OnRspInternalTransfer(CThostFtdcInputInternalTransferField *pInputIn
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRtnInternalTransfer(CThostFtdcRtnInternalTransferField *pRtnInternalTransfer) 
+void TdApi::OnRtnInternalTransfer(CThostFtdcRtnInternalTransferField* pRtnInternalTransfer)
 {
 	Task task = Task();
 	task.task_name = ONRTNINTERNALTRANSFER;
 	if (pRtnInternalTransfer)
 	{
-		CThostFtdcRtnInternalTransferField *task_data = new CThostFtdcRtnInternalTransferField();
+		CThostFtdcRtnInternalTransferField* task_data = new CThostFtdcRtnInternalTransferField();
 		*task_data = *pRtnInternalTransfer;
 		task.task_data = task_data;
 	}
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryInternalTransfer(CThostFtdcInternalTransferField *pInternalTransfer, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryInternalTransfer(CThostFtdcInternalTransferField* pInternalTransfer, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYINTERNALTRANSFER;
 	if (pInternalTransfer)
 	{
-		CThostFtdcInternalTransferField *task_data = new CThostFtdcInternalTransferField();
+		CThostFtdcInternalTransferField* task_data = new CThostFtdcInternalTransferField();
 		*task_data = *pInternalTransfer;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2527,19 +2548,19 @@ void TdApi::OnRspQryInternalTransfer(CThostFtdcInternalTransferField *pInternalT
 	this->task_queue.push(task);
 };
 
-void TdApi::OnRspQryFutureTradingAccount(CThostFtdcNtfQryFutureTradingAccountField *pNtfQryFutureTradingAccount, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void TdApi::OnRspQryFutureTradingAccount(CThostFtdcNtfQryFutureTradingAccountField* pNtfQryFutureTradingAccount, CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPQRYFUTURETRADINGACCOUNT;
 	if (pNtfQryFutureTradingAccount)
 	{
-		CThostFtdcNtfQryFutureTradingAccountField *task_data = new CThostFtdcNtfQryFutureTradingAccountField();
+		CThostFtdcNtfQryFutureTradingAccountField* task_data = new CThostFtdcNtfQryFutureTradingAccountField();
 		*task_data = *pNtfQryFutureTradingAccount;
 		task.task_data = task_data;
 	}
 	if (pRspInfo)
 	{
-		CThostFtdcRspInfoField *task_error = new CThostFtdcRspInfoField();
+		CThostFtdcRspInfoField* task_error = new CThostFtdcRspInfoField();
 		*task_error = *pRspInfo;
 		task.task_error = task_error;
 	}
@@ -2552,15 +2573,5791 @@ void TdApi::OnRspQryFutureTradingAccount(CThostFtdcNtfQryFutureTradingAccountFie
 ///工作线程从队列中取出数据，转化为python对象后，进行推送
 ///-------------------------------------------------------------------------------------
 
+void TdApi::processFrontConnected(Task* task)
+{
+	gil_scoped_acquire acquire;
+	this->onFrontConnected();
+};
+
+void TdApi::processFrontDisconnected(Task* task)
+{
+	gil_scoped_acquire acquire;
+	this->onFrontDisconnected(task->task_id);
+};
+
+void TdApi::processHeartBeatWarning(Task* task)
+{
+	gil_scoped_acquire acquire;
+	this->onHeartBeatWarning(task->task_id);
+};
+
+void TdApi::processRspAuthenticate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspAuthenticateField* task_data = (CThostFtdcRspAuthenticateField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["AppID"] = toUtf(task_data->AppID);
+		data["AppType"] = task_data->AppType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspAuthenticate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspUserLogin(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspUserLoginField* task_data = (CThostFtdcRspUserLoginField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["LoginTime"] = toUtf(task_data->LoginTime);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["SystemName"] = toUtf(task_data->SystemName);
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["MaxOrderRef"] = toUtf(task_data->MaxOrderRef);
+		data["SHFETime"] = toUtf(task_data->SHFETime);
+		data["DCETime"] = toUtf(task_data->DCETime);
+		data["CZCETime"] = toUtf(task_data->CZCETime);
+		data["FFEXTime"] = toUtf(task_data->FFEXTime);
+		data["INETime"] = toUtf(task_data->INETime);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspUserLogin(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspUserLogout(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcUserLogoutField* task_data = (CThostFtdcUserLogoutField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspUserLogout(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspUserPasswordUpdate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcUserPasswordUpdateField* task_data = (CThostFtdcUserPasswordUpdateField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OldPassword"] = toUtf(task_data->OldPassword);
+		data["NewPassword"] = toUtf(task_data->NewPassword);
+		data["EncryptType"] = task_data->EncryptType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspUserPasswordUpdate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspTradingAccountPasswordUpdate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradingAccountPasswordUpdateField* task_data = (CThostFtdcTradingAccountPasswordUpdateField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["OldPassword"] = toUtf(task_data->OldPassword);
+		data["NewPassword"] = toUtf(task_data->NewPassword);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspTradingAccountPasswordUpdate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputOrderField* task_data = (CThostFtdcInputOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspOrderInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspParkedOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcParkedOrderField* task_data = (CThostFtdcParkedOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
+		data["UserType"] = task_data->UserType;
+		data["Status"] = task_data->Status;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspParkedOrderInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspParkedOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcParkedOrderActionField* task_data = (CThostFtdcParkedOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeChange"] = task_data->VolumeChange;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
+		data["UserType"] = task_data->UserType;
+		data["Status"] = task_data->Status;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspParkedOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputOrderActionField* task_data = (CThostFtdcInputOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeChange"] = task_data->VolumeChange;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryMaxOrderVolume(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcQryMaxOrderVolumeField* task_data = (CThostFtdcQryMaxOrderVolumeField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["Direction"] = task_data->Direction;
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["MaxVolume"] = task_data->MaxVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryMaxOrderVolume(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspSettlementInfoConfirm(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcSettlementInfoConfirmField* task_data = (CThostFtdcSettlementInfoConfirmField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ConfirmDate"] = toUtf(task_data->ConfirmDate);
+		data["ConfirmTime"] = toUtf(task_data->ConfirmTime);
+		data["SettlementID"] = task_data->SettlementID;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspSettlementInfoConfirm(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspRemoveParkedOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRemoveParkedOrderField* task_data = (CThostFtdcRemoveParkedOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspRemoveParkedOrder(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspRemoveParkedOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRemoveParkedOrderActionField* task_data = (CThostFtdcRemoveParkedOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspRemoveParkedOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspExecOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecOrderField* task_data = (CThostFtdcInputExecOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionType"] = task_data->ActionType;
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
+		data["CloseFlag"] = task_data->CloseFlag;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspExecOrderInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspExecOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecOrderActionField* task_data = (CThostFtdcInputExecOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExecOrderActionRef"] = task_data->ExecOrderActionRef;
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspExecOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspForQuoteInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputForQuoteField* task_data = (CThostFtdcInputForQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspForQuoteInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQuoteInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputQuoteField* task_data = (CThostFtdcInputQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["AskPrice"] = task_data->AskPrice;
+		data["BidPrice"] = task_data->BidPrice;
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
+		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
+		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
+		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
+		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
+		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
+		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQuoteInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQuoteAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputQuoteActionField* task_data = (CThostFtdcInputQuoteActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["QuoteActionRef"] = task_data->QuoteActionRef;
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQuoteAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspLockInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputLockField* task_data = (CThostFtdcInputLockField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["LockRef"] = toUtf(task_data->LockRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["LockType"] = task_data->LockType;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspLockInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspBatchOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputBatchOrderActionField* task_data = (CThostFtdcInputBatchOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspBatchOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspCombActionInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputCombActionField* task_data = (CThostFtdcInputCombActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["CombActionRef"] = toUtf(task_data->CombActionRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Direction"] = task_data->Direction;
+		data["Volume"] = task_data->Volume;
+		data["CombDirection"] = task_data->CombDirection;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspCombActionInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOrderField* task_data = (CThostFtdcOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["OrderSource"] = task_data->OrderSource;
+		data["OrderStatus"] = task_data->OrderStatus;
+		data["OrderType"] = task_data->OrderType;
+		data["VolumeTraded"] = task_data->VolumeTraded;
+		data["VolumeTotal"] = task_data->VolumeTotal;
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["ActiveTime"] = toUtf(task_data->ActiveTime);
+		data["SuspendTime"] = toUtf(task_data->SuspendTime);
+		data["UpdateTime"] = toUtf(task_data->UpdateTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
+		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
+		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryOrder(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTrade(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradeField* task_data = (CThostFtdcTradeField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["TradeID"] = toUtf(task_data->TradeID);
+		data["Direction"] = task_data->Direction;
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["TradingRole"] = task_data->TradingRole;
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Price"] = task_data->Price;
+		data["Volume"] = task_data->Volume;
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["TradeType"] = task_data->TradeType;
+		data["PriceSource"] = task_data->PriceSource;
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
+		data["TradeSource"] = task_data->TradeSource;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTrade(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestorPosition(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorPositionField* task_data = (CThostFtdcInvestorPositionField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["PositionDate"] = task_data->PositionDate;
+		data["YdPosition"] = task_data->YdPosition;
+		data["Position"] = task_data->Position;
+		data["LongFrozen"] = task_data->LongFrozen;
+		data["ShortFrozen"] = task_data->ShortFrozen;
+		data["LongFrozenAmount"] = task_data->LongFrozenAmount;
+		data["ShortFrozenAmount"] = task_data->ShortFrozenAmount;
+		data["OpenVolume"] = task_data->OpenVolume;
+		data["CloseVolume"] = task_data->CloseVolume;
+		data["OpenAmount"] = task_data->OpenAmount;
+		data["CloseAmount"] = task_data->CloseAmount;
+		data["PositionCost"] = task_data->PositionCost;
+		data["PreMargin"] = task_data->PreMargin;
+		data["UseMargin"] = task_data->UseMargin;
+		data["FrozenMargin"] = task_data->FrozenMargin;
+		data["FrozenCash"] = task_data->FrozenCash;
+		data["FrozenCommission"] = task_data->FrozenCommission;
+		data["CashIn"] = task_data->CashIn;
+		data["Commission"] = task_data->Commission;
+		data["CloseProfit"] = task_data->CloseProfit;
+		data["PositionProfit"] = task_data->PositionProfit;
+		data["PreSettlementPrice"] = task_data->PreSettlementPrice;
+		data["SettlementPrice"] = task_data->SettlementPrice;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["OpenCost"] = task_data->OpenCost;
+		data["ExchangeMargin"] = task_data->ExchangeMargin;
+		data["CombPosition"] = task_data->CombPosition;
+		data["CombLongFrozen"] = task_data->CombLongFrozen;
+		data["CombShortFrozen"] = task_data->CombShortFrozen;
+		data["CloseProfitByDate"] = task_data->CloseProfitByDate;
+		data["CloseProfitByTrade"] = task_data->CloseProfitByTrade;
+		data["TodayPosition"] = task_data->TodayPosition;
+		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
+		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
+		data["StrikeFrozen"] = task_data->StrikeFrozen;
+		data["StrikeFrozenAmount"] = task_data->StrikeFrozenAmount;
+		data["AbandonFrozen"] = task_data->AbandonFrozen;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["YdStrikeFrozen"] = task_data->YdStrikeFrozen;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["OptionValue"] = task_data->OptionValue;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestorPosition(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTradingAccount(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradingAccountField* task_data = (CThostFtdcTradingAccountField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["PreMortgage"] = task_data->PreMortgage;
+		data["PreCredit"] = task_data->PreCredit;
+		data["PreDeposit"] = task_data->PreDeposit;
+		data["PreBalance"] = task_data->PreBalance;
+		data["PreMargin"] = task_data->PreMargin;
+		data["InterestBase"] = task_data->InterestBase;
+		data["Interest"] = task_data->Interest;
+		data["Deposit"] = task_data->Deposit;
+		data["Withdraw"] = task_data->Withdraw;
+		data["FrozenMargin"] = task_data->FrozenMargin;
+		data["FrozenCash"] = task_data->FrozenCash;
+		data["FrozenCommission"] = task_data->FrozenCommission;
+		data["CurrMargin"] = task_data->CurrMargin;
+		data["CashIn"] = task_data->CashIn;
+		data["Commission"] = task_data->Commission;
+		data["CloseProfit"] = task_data->CloseProfit;
+		data["PositionProfit"] = task_data->PositionProfit;
+		data["Balance"] = task_data->Balance;
+		data["Available"] = task_data->Available;
+		data["WithdrawQuota"] = task_data->WithdrawQuota;
+		data["Reserve"] = task_data->Reserve;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["Credit"] = task_data->Credit;
+		data["Mortgage"] = task_data->Mortgage;
+		data["ExchangeMargin"] = task_data->ExchangeMargin;
+		data["DeliveryMargin"] = task_data->DeliveryMargin;
+		data["ExchangeDeliveryMargin"] = task_data->ExchangeDeliveryMargin;
+		data["ReserveBalance"] = task_data->ReserveBalance;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["PreFundMortgageIn"] = task_data->PreFundMortgageIn;
+		data["PreFundMortgageOut"] = task_data->PreFundMortgageOut;
+		data["FundMortgageIn"] = task_data->FundMortgageIn;
+		data["FundMortgageOut"] = task_data->FundMortgageOut;
+		data["FundMortgageAvailable"] = task_data->FundMortgageAvailable;
+		data["MortgageableFund"] = task_data->MortgageableFund;
+		data["SpecProductMargin"] = task_data->SpecProductMargin;
+		data["SpecProductFrozenMargin"] = task_data->SpecProductFrozenMargin;
+		data["SpecProductCommission"] = task_data->SpecProductCommission;
+		data["SpecProductFrozenCommission"] = task_data->SpecProductFrozenCommission;
+		data["SpecProductPositionProfit"] = task_data->SpecProductPositionProfit;
+		data["SpecProductCloseProfit"] = task_data->SpecProductCloseProfit;
+		data["SpecProductPositionProfitByAlg"] = task_data->SpecProductPositionProfitByAlg;
+		data["SpecProductExchangeMargin"] = task_data->SpecProductExchangeMargin;
+		data["BizType"] = task_data->BizType;
+		data["FrozenSwap"] = task_data->FrozenSwap;
+		data["RemainSwap"] = task_data->RemainSwap;
+		data["OptionValue"] = task_data->OptionValue;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTradingAccount(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestor(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorField* task_data = (CThostFtdcInvestorField*)task->task_data;
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorGroupID"] = toUtf(task_data->InvestorGroupID);
+		data["InvestorName"] = toUtf(task_data->InvestorName);
+		data["IdentifiedCardType"] = task_data->IdentifiedCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["IsActive"] = task_data->IsActive;
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["Address"] = toUtf(task_data->Address);
+		data["OpenDate"] = toUtf(task_data->OpenDate);
+		data["Mobile"] = toUtf(task_data->Mobile);
+		data["CommModelID"] = toUtf(task_data->CommModelID);
+		data["MarginModelID"] = toUtf(task_data->MarginModelID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestor(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTradingCode(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradingCodeField* task_data = (CThostFtdcTradingCodeField*)task->task_data;
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["IsActive"] = task_data->IsActive;
+		data["ClientIDType"] = task_data->ClientIDType;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["BizType"] = task_data->BizType;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTradingCode(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInstrumentMarginRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInstrumentMarginRateField* task_data = (CThostFtdcInstrumentMarginRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
+		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
+		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
+		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
+		data["IsRelative"] = task_data->IsRelative;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInstrumentMarginRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInstrumentCommissionRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInstrumentCommissionRateField* task_data = (CThostFtdcInstrumentCommissionRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
+		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
+		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
+		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
+		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
+		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["BizType"] = task_data->BizType;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInstrumentCommissionRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExchange(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExchangeField* task_data = (CThostFtdcExchangeField*)task->task_data;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExchangeName"] = toUtf(task_data->ExchangeName);
+		data["ExchangeProperty"] = task_data->ExchangeProperty;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExchange(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryProduct(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcProductField* task_data = (CThostFtdcProductField*)task->task_data;
+		data["ProductID"] = toUtf(task_data->ProductID);
+		data["ProductName"] = toUtf(task_data->ProductName);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ProductClass"] = task_data->ProductClass;
+		data["VolumeMultiple"] = task_data->VolumeMultiple;
+		data["PriceTick"] = task_data->PriceTick;
+		data["MaxMarketOrderVolume"] = task_data->MaxMarketOrderVolume;
+		data["MinMarketOrderVolume"] = task_data->MinMarketOrderVolume;
+		data["MaxLimitOrderVolume"] = task_data->MaxLimitOrderVolume;
+		data["MinLimitOrderVolume"] = task_data->MinLimitOrderVolume;
+		data["PositionType"] = task_data->PositionType;
+		data["PositionDateType"] = task_data->PositionDateType;
+		data["CloseDealType"] = task_data->CloseDealType;
+		data["TradeCurrencyID"] = toUtf(task_data->TradeCurrencyID);
+		data["MortgageFundUseRange"] = task_data->MortgageFundUseRange;
+		data["ExchangeProductID"] = toUtf(task_data->ExchangeProductID);
+		data["UnderlyingMultiple"] = task_data->UnderlyingMultiple;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryProduct(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInstrument(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInstrumentField* task_data = (CThostFtdcInstrumentField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["OldInstrumentName"] = toUtf(task_data->OldInstrumentName);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["ProductID"] = toUtf(task_data->ProductID);
+		data["ProductClass"] = task_data->ProductClass;
+		data["DeliveryYear"] = task_data->DeliveryYear;
+		data["DeliveryMonth"] = task_data->DeliveryMonth;
+		data["MaxMarketOrderVolume"] = task_data->MaxMarketOrderVolume;
+		data["MinMarketOrderVolume"] = task_data->MinMarketOrderVolume;
+		data["MaxLimitOrderVolume"] = task_data->MaxLimitOrderVolume;
+		data["MinLimitOrderVolume"] = task_data->MinLimitOrderVolume;
+		data["VolumeMultiple"] = task_data->VolumeMultiple;
+		data["PriceTick"] = task_data->PriceTick;
+		data["CreateDate"] = toUtf(task_data->CreateDate);
+		data["OpenDate"] = toUtf(task_data->OpenDate);
+		data["ExpireDate"] = toUtf(task_data->ExpireDate);
+		data["StartDelivDate"] = toUtf(task_data->StartDelivDate);
+		data["EndDelivDate"] = toUtf(task_data->EndDelivDate);
+		data["InstLifePhase"] = task_data->InstLifePhase;
+		data["IsTrading"] = task_data->IsTrading;
+		data["PositionType"] = task_data->PositionType;
+		data["PositionDateType"] = task_data->PositionDateType;
+		data["LongMarginRatio"] = task_data->LongMarginRatio;
+		data["ShortMarginRatio"] = task_data->ShortMarginRatio;
+		data["MaxMarginSideAlgorithm"] = task_data->MaxMarginSideAlgorithm;
+		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
+		data["StrikePrice"] = task_data->StrikePrice;
+		data["OptionsType"] = task_data->OptionsType;
+		data["UnderlyingMultiple"] = task_data->UnderlyingMultiple;
+		data["CombinationType"] = task_data->CombinationType;
+		data["MinBuyVolume"] = task_data->MinBuyVolume;
+		data["MinSellVolume"] = task_data->MinSellVolume;
+		data["InstrumentCode"] = toUtf(task_data->InstrumentCode);
+		data["InstrumentName"] = toUtf(task_data->InstrumentName);
+		data["CloseFixTradeBuyUpLimit"] = task_data->CloseFixTradeBuyUpLimit;
+		data["CloseFixTradeSellUpLimit"] = task_data->CloseFixTradeSellUpLimit;
+		data["CloseFixTradeBuyUpUnit"] = task_data->CloseFixTradeBuyUpUnit;
+		data["CloseFixTradeSellUpUnit"] = task_data->CloseFixTradeSellUpUnit;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInstrument(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryDepthMarketData(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcDepthMarketDataField* task_data = (CThostFtdcDepthMarketDataField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["LastPrice"] = task_data->LastPrice;
+		data["PreSettlementPrice"] = task_data->PreSettlementPrice;
+		data["PreClosePrice"] = task_data->PreClosePrice;
+		data["PreOpenInterest"] = task_data->PreOpenInterest;
+		data["OpenPrice"] = task_data->OpenPrice;
+		data["HighestPrice"] = task_data->HighestPrice;
+		data["LowestPrice"] = task_data->LowestPrice;
+		data["Volume"] = task_data->Volume;
+		data["Turnover"] = task_data->Turnover;
+		data["OpenInterest"] = task_data->OpenInterest;
+		data["ClosePrice"] = task_data->ClosePrice;
+		data["SettlementPrice"] = task_data->SettlementPrice;
+		data["UpperLimitPrice"] = task_data->UpperLimitPrice;
+		data["LowerLimitPrice"] = task_data->LowerLimitPrice;
+		data["PreDelta"] = task_data->PreDelta;
+		data["CurrDelta"] = task_data->CurrDelta;
+		data["UpdateTime"] = toUtf(task_data->UpdateTime);
+		data["UpdateMillisec"] = task_data->UpdateMillisec;
+		data["BidPrice1"] = task_data->BidPrice1;
+		data["BidVolume1"] = task_data->BidVolume1;
+		data["AskPrice1"] = task_data->AskPrice1;
+		data["AskVolume1"] = task_data->AskVolume1;
+		data["BidPrice2"] = task_data->BidPrice2;
+		data["BidVolume2"] = task_data->BidVolume2;
+		data["AskPrice2"] = task_data->AskPrice2;
+		data["AskVolume2"] = task_data->AskVolume2;
+		data["BidPrice3"] = task_data->BidPrice3;
+		data["BidVolume3"] = task_data->BidVolume3;
+		data["AskPrice3"] = task_data->AskPrice3;
+		data["AskVolume3"] = task_data->AskVolume3;
+		data["BidPrice4"] = task_data->BidPrice4;
+		data["BidVolume4"] = task_data->BidVolume4;
+		data["AskPrice4"] = task_data->AskPrice4;
+		data["AskVolume4"] = task_data->AskVolume4;
+		data["BidPrice5"] = task_data->BidPrice5;
+		data["BidVolume5"] = task_data->BidVolume5;
+		data["AskPrice5"] = task_data->AskPrice5;
+		data["AskVolume5"] = task_data->AskVolume5;
+		data["AveragePrice"] = task_data->AveragePrice;
+		data["ActionDay"] = toUtf(task_data->ActionDay);
+		data["CircuitRefPrice"] = task_data->CircuitRefPrice;
+		data["SendingTime"] = toUtf(task_data->SendingTime);
+		data["BigVolume"] = task_data->BigVolume;
+		data["CloseFixTradeVolume"] = task_data->CloseFixTradeVolume;
+		data["CloseFixTradeTurnover"] = task_data->CloseFixTradeTurnover;
+		data["CloseFixTradePrice"] = task_data->CloseFixTradePrice;
+		data["CloseFixTradeBidVolume"] = task_data->CloseFixTradeBidVolume;
+		data["CloseFixTradeAskVolume"] = task_data->CloseFixTradeAskVolume;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryDepthMarketData(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQrySettlementInfo(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcSettlementInfoField* task_data = (CThostFtdcSettlementInfoField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["Content"] = toUtf(task_data->Content);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQrySettlementInfo(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTransferBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTransferBankField* task_data = (CThostFtdcTransferBankField*)task->task_data;
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBrchID"] = toUtf(task_data->BankBrchID);
+		data["BankName"] = toUtf(task_data->BankName);
+		data["IsActive"] = task_data->IsActive;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTransferBank(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestorPositionDetail(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorPositionDetailField* task_data = (CThostFtdcInvestorPositionDetailField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Direction"] = task_data->Direction;
+		data["OpenDate"] = toUtf(task_data->OpenDate);
+		data["TradeID"] = toUtf(task_data->TradeID);
+		data["Volume"] = task_data->Volume;
+		data["OpenPrice"] = task_data->OpenPrice;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["TradeType"] = task_data->TradeType;
+		data["CombInstrumentID"] = toUtf(task_data->CombInstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["CloseProfitByDate"] = task_data->CloseProfitByDate;
+		data["CloseProfitByTrade"] = task_data->CloseProfitByTrade;
+		data["PositionProfitByDate"] = task_data->PositionProfitByDate;
+		data["PositionProfitByTrade"] = task_data->PositionProfitByTrade;
+		data["Margin"] = task_data->Margin;
+		data["ExchMargin"] = task_data->ExchMargin;
+		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
+		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
+		data["LastSettlementPrice"] = task_data->LastSettlementPrice;
+		data["SettlementPrice"] = task_data->SettlementPrice;
+		data["CloseVolume"] = task_data->CloseVolume;
+		data["CloseAmount"] = task_data->CloseAmount;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestorPositionDetail(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryNotice(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcNoticeField* task_data = (CThostFtdcNoticeField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["Content"] = toUtf(task_data->Content);
+		data["SequenceLabel"] = toUtf(task_data->SequenceLabel);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryNotice(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQrySettlementInfoConfirm(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcSettlementInfoConfirmField* task_data = (CThostFtdcSettlementInfoConfirmField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ConfirmDate"] = toUtf(task_data->ConfirmDate);
+		data["ConfirmTime"] = toUtf(task_data->ConfirmTime);
+		data["SettlementID"] = task_data->SettlementID;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQrySettlementInfoConfirm(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestorPositionCombineDetail(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorPositionCombineDetailField* task_data = (CThostFtdcInvestorPositionCombineDetailField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["OpenDate"] = toUtf(task_data->OpenDate);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["SettlementID"] = task_data->SettlementID;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["TradeID"] = toUtf(task_data->TradeID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Direction"] = task_data->Direction;
+		data["TotalAmt"] = task_data->TotalAmt;
+		data["Margin"] = task_data->Margin;
+		data["ExchMargin"] = task_data->ExchMargin;
+		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
+		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
+		data["LegID"] = task_data->LegID;
+		data["LegMultiple"] = task_data->LegMultiple;
+		data["CombInstrumentID"] = toUtf(task_data->CombInstrumentID);
+		data["TradeGroupID"] = task_data->TradeGroupID;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["CombCloseFrozen"] = task_data->CombCloseFrozen;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestorPositionCombineDetail(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryCFMMCTradingAccountKey(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCFMMCTradingAccountKeyField* task_data = (CThostFtdcCFMMCTradingAccountKeyField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["KeyID"] = task_data->KeyID;
+		data["CurrentKey"] = toUtf(task_data->CurrentKey);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryCFMMCTradingAccountKey(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryEWarrantOffset(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcEWarrantOffsetField* task_data = (CThostFtdcEWarrantOffsetField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["Direction"] = task_data->Direction;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Volume"] = task_data->Volume;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryEWarrantOffset(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestorProductGroupMargin(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorProductGroupMarginField* task_data = (CThostFtdcInvestorProductGroupMarginField*)task->task_data;
+		data["ProductGroupID"] = toUtf(task_data->ProductGroupID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["FrozenMargin"] = task_data->FrozenMargin;
+		data["LongFrozenMargin"] = task_data->LongFrozenMargin;
+		data["ShortFrozenMargin"] = task_data->ShortFrozenMargin;
+		data["UseMargin"] = task_data->UseMargin;
+		data["LongUseMargin"] = task_data->LongUseMargin;
+		data["ShortUseMargin"] = task_data->ShortUseMargin;
+		data["ExchMargin"] = task_data->ExchMargin;
+		data["LongExchMargin"] = task_data->LongExchMargin;
+		data["ShortExchMargin"] = task_data->ShortExchMargin;
+		data["CloseProfit"] = task_data->CloseProfit;
+		data["FrozenCommission"] = task_data->FrozenCommission;
+		data["Commission"] = task_data->Commission;
+		data["FrozenCash"] = task_data->FrozenCash;
+		data["CashIn"] = task_data->CashIn;
+		data["PositionProfit"] = task_data->PositionProfit;
+		data["OffsetAmount"] = task_data->OffsetAmount;
+		data["LongOffsetAmount"] = task_data->LongOffsetAmount;
+		data["ShortOffsetAmount"] = task_data->ShortOffsetAmount;
+		data["ExchOffsetAmount"] = task_data->ExchOffsetAmount;
+		data["LongExchOffsetAmount"] = task_data->LongExchOffsetAmount;
+		data["ShortExchOffsetAmount"] = task_data->ShortExchOffsetAmount;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestorProductGroupMargin(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExchangeMarginRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExchangeMarginRateField* task_data = (CThostFtdcExchangeMarginRateField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
+		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
+		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
+		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExchangeMarginRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExchangeMarginRateAdjust(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExchangeMarginRateAdjustField* task_data = (CThostFtdcExchangeMarginRateAdjustField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
+		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
+		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
+		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
+		data["ExchLongMarginRatioByMoney"] = task_data->ExchLongMarginRatioByMoney;
+		data["ExchLongMarginRatioByVolume"] = task_data->ExchLongMarginRatioByVolume;
+		data["ExchShortMarginRatioByMoney"] = task_data->ExchShortMarginRatioByMoney;
+		data["ExchShortMarginRatioByVolume"] = task_data->ExchShortMarginRatioByVolume;
+		data["NoLongMarginRatioByMoney"] = task_data->NoLongMarginRatioByMoney;
+		data["NoLongMarginRatioByVolume"] = task_data->NoLongMarginRatioByVolume;
+		data["NoShortMarginRatioByMoney"] = task_data->NoShortMarginRatioByMoney;
+		data["NoShortMarginRatioByVolume"] = task_data->NoShortMarginRatioByVolume;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExchangeMarginRateAdjust(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExchangeRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExchangeRateField* task_data = (CThostFtdcExchangeRateField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["FromCurrencyID"] = toUtf(task_data->FromCurrencyID);
+		data["FromCurrencyUnit"] = task_data->FromCurrencyUnit;
+		data["ToCurrencyID"] = toUtf(task_data->ToCurrencyID);
+		data["ExchangeRate"] = task_data->ExchangeRate;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExchangeRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQrySecAgentACIDMap(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcSecAgentACIDMapField* task_data = (CThostFtdcSecAgentACIDMapField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["BrokerSecAgentID"] = toUtf(task_data->BrokerSecAgentID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQrySecAgentACIDMap(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryProductExchRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcProductExchRateField* task_data = (CThostFtdcProductExchRateField*)task->task_data;
+		data["ProductID"] = toUtf(task_data->ProductID);
+		data["QuoteCurrencyID"] = toUtf(task_data->QuoteCurrencyID);
+		data["ExchangeRate"] = task_data->ExchangeRate;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryProductExchRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryProductGroup(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcProductGroupField* task_data = (CThostFtdcProductGroupField*)task->task_data;
+		data["ProductID"] = toUtf(task_data->ProductID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ProductGroupID"] = toUtf(task_data->ProductGroupID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryProductGroup(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryMMInstrumentCommissionRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcMMInstrumentCommissionRateField* task_data = (CThostFtdcMMInstrumentCommissionRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
+		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
+		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
+		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
+		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
+		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryMMInstrumentCommissionRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryMMOptionInstrCommRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcMMOptionInstrCommRateField* task_data = (CThostFtdcMMOptionInstrCommRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
+		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
+		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
+		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
+		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
+		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
+		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
+		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryMMOptionInstrCommRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInstrumentOrderCommRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInstrumentOrderCommRateField* task_data = (CThostFtdcInstrumentOrderCommRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["OrderCommByVolume"] = task_data->OrderCommByVolume;
+		data["OrderActionCommByVolume"] = task_data->OrderActionCommByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInstrumentOrderCommRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryOptionInstrTradeCost(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOptionInstrTradeCostField* task_data = (CThostFtdcOptionInstrTradeCostField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["FixedMargin"] = task_data->FixedMargin;
+		data["MiniMargin"] = task_data->MiniMargin;
+		data["Royalty"] = task_data->Royalty;
+		data["ExchFixedMargin"] = task_data->ExchFixedMargin;
+		data["ExchMiniMargin"] = task_data->ExchMiniMargin;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryOptionInstrTradeCost(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryOptionInstrCommRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOptionInstrCommRateField* task_data = (CThostFtdcOptionInstrCommRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
+		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
+		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
+		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
+		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
+		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
+		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
+		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryOptionInstrCommRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExecOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecOrderField* task_data = (CThostFtdcExecOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionType"] = task_data->ActionType;
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
+		data["CloseFlag"] = task_data->CloseFlag;
+		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ExecResult"] = task_data->ExecResult;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerExecOrderSeq"] = task_data->BrokerExecOrderSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExecOrder(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryForQuote(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcForQuoteField* task_data = (CThostFtdcForQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ForQuoteLocalID"] = toUtf(task_data->ForQuoteLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["ForQuoteStatus"] = task_data->ForQuoteStatus;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerForQutoSeq"] = task_data->BrokerForQutoSeq;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryForQuote(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryQuote(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcQuoteField* task_data = (CThostFtdcQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["AskPrice"] = task_data->AskPrice;
+		data["BidPrice"] = task_data->BidPrice;
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
+		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
+		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
+		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
+		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["QuoteStatus"] = task_data->QuoteStatus;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["AskOrderSysID"] = toUtf(task_data->AskOrderSysID);
+		data["BidOrderSysID"] = toUtf(task_data->BidOrderSysID);
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerQuoteSeq"] = task_data->BrokerQuoteSeq;
+		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
+		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
+		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryQuote(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryLock(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcLockField* task_data = (CThostFtdcLockField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["LockRef"] = toUtf(task_data->LockRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["LockType"] = task_data->LockType;
+		data["LockLocalID"] = toUtf(task_data->LockLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["LockSysID"] = toUtf(task_data->LockSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["LockStatus"] = task_data->LockStatus;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerLockSeq"] = task_data->BrokerLockSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryLock(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryLockPosition(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcLockPositionField* task_data = (CThostFtdcLockPositionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["Volume"] = task_data->Volume;
+		data["FrozenVolume"] = task_data->FrozenVolume;
+		data["TodayVolume"] = task_data->TodayVolume;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryLockPosition(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryETFOptionInstrCommRate(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcETFOptionInstrCommRateField* task_data = (CThostFtdcETFOptionInstrCommRateField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
+		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
+		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
+		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
+		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
+		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
+		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
+		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Direction"] = task_data->Direction;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryETFOptionInstrCommRate(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryLimitPosi(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcLimitPosiField* task_data = (CThostFtdcLimitPosiField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["TotalVolume"] = task_data->TotalVolume;
+		data["LongVolume"] = task_data->LongVolume;
+		data["OpenVolume"] = task_data->OpenVolume;
+		data["LongAmount"] = task_data->LongAmount;
+		data["TotalVolumeFrozen"] = task_data->TotalVolumeFrozen;
+		data["LongVolumeFrozen"] = task_data->LongVolumeFrozen;
+		data["OpenVolumeFrozen"] = task_data->OpenVolumeFrozen;
+		data["LongAmountFrozen"] = task_data->LongAmountFrozen;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryLimitPosi(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryInvestorLevel(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInvestorLevelField* task_data = (CThostFtdcInvestorLevelField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["LevelType"] = task_data->LevelType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInvestorLevel(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExecFreeze(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecFreezeField* task_data = (CThostFtdcExecFreezeField*)task->task_data;
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["OptionsType"] = task_data->OptionsType;
+		data["Volume"] = task_data->Volume;
+		data["FrozenAmount"] = task_data->FrozenAmount;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExecFreeze(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryLimitAmount(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcLimitAmountField* task_data = (CThostFtdcLimitAmountField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["LongAmount"] = task_data->LongAmount;
+		data["LongAmountFrozen"] = task_data->LongAmountFrozen;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryLimitAmount(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQrySecInvestorPosition(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcSecInvestorPositionField* task_data = (CThostFtdcSecInvestorPositionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["SecInvestorID"] = toUtf(task_data->SecInvestorID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
+		data["Position"] = task_data->Position;
+		data["TodayPosition"] = task_data->TodayPosition;
+		data["BuyPendingOrder"] = task_data->BuyPendingOrder;
+		data["SellPendingOrder"] = task_data->SellPendingOrder;
+		data["TotalFrozen"] = task_data->TotalFrozen;
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExecFrozen"] = task_data->ExecFrozen;
+		data["TotalConvertFrozen"] = task_data->TotalConvertFrozen;
+		data["TodayConvertFrozen"] = task_data->TodayConvertFrozen;
+		data["LockFrozen"] = task_data->LockFrozen;
+		data["BrokerFrozen"] = task_data->BrokerFrozen;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQrySecInvestorPosition(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryCombInstrumentGuard(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCombInstrumentGuardField* task_data = (CThostFtdcCombInstrumentGuardField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["GuarantRatio"] = task_data->GuarantRatio;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryCombInstrumentGuard(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryCombAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCombActionField* task_data = (CThostFtdcCombActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["CombActionRef"] = toUtf(task_data->CombActionRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Direction"] = task_data->Direction;
+		data["Volume"] = task_data->Volume;
+		data["CombDirection"] = task_data->CombDirection;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["ActionStatus"] = task_data->ActionStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryCombAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTransferSerial(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTransferSerialField* task_data = (CThostFtdcTransferSerialField*)task->task_data;
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["SessionID"] = task_data->SessionID;
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BankAccType"] = task_data->BankAccType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["FutureAccType"] = task_data->FutureAccType;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["AvailabilityFlag"] = task_data->AvailabilityFlag;
+		data["OperatorCode"] = toUtf(task_data->OperatorCode);
+		data["BankNewAccount"] = toUtf(task_data->BankNewAccount);
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTransferSerial(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryAccountregister(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcAccountregisterField* task_data = (CThostFtdcAccountregisterField*)task->task_data;
+		data["TradeDay"] = toUtf(task_data->TradeDay);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["OpenOrDestroy"] = task_data->OpenOrDestroy;
+		data["RegDate"] = toUtf(task_data->RegDate);
+		data["OutDate"] = toUtf(task_data->OutDate);
+		data["TID"] = task_data->TID;
+		data["CustType"] = task_data->CustType;
+		data["BankAccType"] = task_data->BankAccType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryAccountregister(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspError(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspError(error, task->task_id, task->task_last);
+};
+
+void TdApi::processRtnOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOrderField* task_data = (CThostFtdcOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["OrderSource"] = task_data->OrderSource;
+		data["OrderStatus"] = task_data->OrderStatus;
+		data["OrderType"] = task_data->OrderType;
+		data["VolumeTraded"] = task_data->VolumeTraded;
+		data["VolumeTotal"] = task_data->VolumeTotal;
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["ActiveTime"] = toUtf(task_data->ActiveTime);
+		data["SuspendTime"] = toUtf(task_data->SuspendTime);
+		data["UpdateTime"] = toUtf(task_data->UpdateTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
+		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
+		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	this->onRtnOrder(data);
+};
+
+void TdApi::processRtnTrade(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradeField* task_data = (CThostFtdcTradeField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["TradeID"] = toUtf(task_data->TradeID);
+		data["Direction"] = task_data->Direction;
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["TradingRole"] = task_data->TradingRole;
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["Price"] = task_data->Price;
+		data["Volume"] = task_data->Volume;
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["TradeType"] = task_data->TradeType;
+		data["PriceSource"] = task_data->PriceSource;
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
+		data["TradeSource"] = task_data->TradeSource;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		delete task_data;
+	}
+	this->onRtnTrade(data);
+};
+
+void TdApi::processErrRtnOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputOrderField* task_data = (CThostFtdcInputOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnOrderInsert(data, error);
+};
+
+void TdApi::processErrRtnOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOrderActionField* task_data = (CThostFtdcOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeChange"] = task_data->VolumeChange;
+		data["ActionDate"] = toUtf(task_data->ActionDate);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OrderActionStatus"] = task_data->OrderActionStatus;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnOrderAction(data, error);
+};
+
+void TdApi::processRtnInstrumentStatus(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInstrumentStatusField* task_data = (CThostFtdcInstrumentStatusField*)task->task_data;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["SettlementGroupID"] = toUtf(task_data->SettlementGroupID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["InstrumentStatus"] = task_data->InstrumentStatus;
+		data["TradingSegmentSN"] = task_data->TradingSegmentSN;
+		data["EnterTime"] = toUtf(task_data->EnterTime);
+		data["EnterReason"] = task_data->EnterReason;
+		delete task_data;
+	}
+	this->onRtnInstrumentStatus(data);
+};
+
+void TdApi::processRtnBulletin(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcBulletinField* task_data = (CThostFtdcBulletinField*)task->task_data;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["BulletinID"] = task_data->BulletinID;
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["NewsType"] = toUtf(task_data->NewsType);
+		data["NewsUrgency"] = task_data->NewsUrgency;
+		data["SendTime"] = toUtf(task_data->SendTime);
+		data["Abstract"] = toUtf(task_data->Abstract);
+		data["ComeFrom"] = toUtf(task_data->ComeFrom);
+		data["Content"] = toUtf(task_data->Content);
+		data["URLLink"] = toUtf(task_data->URLLink);
+		data["MarketID"] = toUtf(task_data->MarketID);
+		delete task_data;
+	}
+	this->onRtnBulletin(data);
+};
+
+void TdApi::processRtnTradingNotice(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradingNoticeInfoField* task_data = (CThostFtdcTradingNoticeInfoField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["SendTime"] = toUtf(task_data->SendTime);
+		data["FieldContent"] = toUtf(task_data->FieldContent);
+		data["SequenceSeries"] = task_data->SequenceSeries;
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	this->onRtnTradingNotice(data);
+};
+
+void TdApi::processRtnErrorConditionalOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcErrorConditionalOrderField* task_data = (CThostFtdcErrorConditionalOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["OrderSource"] = task_data->OrderSource;
+		data["OrderStatus"] = task_data->OrderStatus;
+		data["OrderType"] = task_data->OrderType;
+		data["VolumeTraded"] = task_data->VolumeTraded;
+		data["VolumeTotal"] = task_data->VolumeTotal;
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["ActiveTime"] = toUtf(task_data->ActiveTime);
+		data["SuspendTime"] = toUtf(task_data->SuspendTime);
+		data["UpdateTime"] = toUtf(task_data->UpdateTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
+		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
+		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	this->onRtnErrorConditionalOrder(data);
+};
+
+void TdApi::processRtnExecOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecOrderField* task_data = (CThostFtdcExecOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionType"] = task_data->ActionType;
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
+		data["CloseFlag"] = task_data->CloseFlag;
+		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ExecResult"] = task_data->ExecResult;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerExecOrderSeq"] = task_data->BrokerExecOrderSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	this->onRtnExecOrder(data);
+};
+
+void TdApi::processErrRtnExecOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecOrderField* task_data = (CThostFtdcInputExecOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OffsetFlag"] = task_data->OffsetFlag;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionType"] = task_data->ActionType;
+		data["PosiDirection"] = task_data->PosiDirection;
+		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
+		data["CloseFlag"] = task_data->CloseFlag;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnExecOrderInsert(data, error);
+};
+
+void TdApi::processErrRtnExecOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecOrderActionField* task_data = (CThostFtdcExecOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExecOrderActionRef"] = task_data->ExecOrderActionRef;
+		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["ActionDate"] = toUtf(task_data->ActionDate);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OrderActionStatus"] = task_data->OrderActionStatus;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ActionType"] = task_data->ActionType;
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnExecOrderAction(data, error);
+};
+
+void TdApi::processErrRtnForQuoteInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputForQuoteField* task_data = (CThostFtdcInputForQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnForQuoteInsert(data, error);
+};
+
+void TdApi::processRtnQuote(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcQuoteField* task_data = (CThostFtdcQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["AskPrice"] = task_data->AskPrice;
+		data["BidPrice"] = task_data->BidPrice;
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
+		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
+		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
+		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
+		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["QuoteStatus"] = task_data->QuoteStatus;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["AskOrderSysID"] = toUtf(task_data->AskOrderSysID);
+		data["BidOrderSysID"] = toUtf(task_data->BidOrderSysID);
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerQuoteSeq"] = task_data->BrokerQuoteSeq;
+		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
+		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
+		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	this->onRtnQuote(data);
+};
+
+void TdApi::processErrRtnQuoteInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputQuoteField* task_data = (CThostFtdcInputQuoteField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["AskPrice"] = task_data->AskPrice;
+		data["BidPrice"] = task_data->BidPrice;
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
+		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
+		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
+		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
+		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
+		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
+		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnQuoteInsert(data, error);
+};
+
+void TdApi::processErrRtnQuoteAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcQuoteActionField* task_data = (CThostFtdcQuoteActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["QuoteActionRef"] = task_data->QuoteActionRef;
+		data["QuoteRef"] = toUtf(task_data->QuoteRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["ActionDate"] = toUtf(task_data->ActionDate);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OrderActionStatus"] = task_data->OrderActionStatus;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["AskVolume"] = task_data->AskVolume;
+		data["BidVolume"] = task_data->BidVolume;
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnQuoteAction(data, error);
+};
+
+void TdApi::processRtnForQuoteRsp(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcForQuoteRspField* task_data = (CThostFtdcForQuoteRspField*)task->task_data;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
+		data["ForQuoteTime"] = toUtf(task_data->ForQuoteTime);
+		data["ActionDay"] = toUtf(task_data->ActionDay);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		delete task_data;
+	}
+	this->onRtnForQuoteRsp(data);
+};
+
+void TdApi::processRtnCFMMCTradingAccountToken(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCFMMCTradingAccountTokenField* task_data = (CThostFtdcCFMMCTradingAccountTokenField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["KeyID"] = task_data->KeyID;
+		data["Token"] = toUtf(task_data->Token);
+		delete task_data;
+	}
+	this->onRtnCFMMCTradingAccountToken(data);
+};
+
+void TdApi::processRtnLock(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcLockField* task_data = (CThostFtdcLockField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["LockRef"] = toUtf(task_data->LockRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["LockType"] = task_data->LockType;
+		data["LockLocalID"] = toUtf(task_data->LockLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["LockSysID"] = toUtf(task_data->LockSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["LockStatus"] = task_data->LockStatus;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerLockSeq"] = task_data->BrokerLockSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	this->onRtnLock(data);
+};
+
+void TdApi::processErrRtnLockInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputLockField* task_data = (CThostFtdcInputLockField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["LockRef"] = toUtf(task_data->LockRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["LockType"] = task_data->LockType;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnLockInsert(data, error);
+};
+
+void TdApi::processErrRtnBatchOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcBatchOrderActionField* task_data = (CThostFtdcBatchOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ActionDate"] = toUtf(task_data->ActionDate);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OrderActionStatus"] = task_data->OrderActionStatus;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnBatchOrderAction(data, error);
+};
+
+void TdApi::processRtnCombAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCombActionField* task_data = (CThostFtdcCombActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["CombActionRef"] = toUtf(task_data->CombActionRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Direction"] = task_data->Direction;
+		data["Volume"] = task_data->Volume;
+		data["CombDirection"] = task_data->CombDirection;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["ActionStatus"] = task_data->ActionStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	this->onRtnCombAction(data);
+};
+
+void TdApi::processErrRtnCombActionInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputCombActionField* task_data = (CThostFtdcInputCombActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["CombActionRef"] = toUtf(task_data->CombActionRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Direction"] = task_data->Direction;
+		data["Volume"] = task_data->Volume;
+		data["CombDirection"] = task_data->CombDirection;
+		data["HedgeFlag"] = task_data->HedgeFlag;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnCombActionInsert(data, error);
+};
+
+void TdApi::processRspQryContractBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcContractBankField* task_data = (CThostFtdcContractBankField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBrchID"] = toUtf(task_data->BankBrchID);
+		data["BankName"] = toUtf(task_data->BankName);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryContractBank(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryParkedOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcParkedOrderField* task_data = (CThostFtdcParkedOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["OrderPriceType"] = task_data->OrderPriceType;
+		data["Direction"] = task_data->Direction;
+		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
+		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
+		data["TimeCondition"] = task_data->TimeCondition;
+		data["GTDDate"] = toUtf(task_data->GTDDate);
+		data["VolumeCondition"] = task_data->VolumeCondition;
+		data["MinVolume"] = task_data->MinVolume;
+		data["ContingentCondition"] = task_data->ContingentCondition;
+		data["StopPrice"] = task_data->StopPrice;
+		data["ForceCloseReason"] = task_data->ForceCloseReason;
+		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["RequestID"] = task_data->RequestID;
+		data["UserForceClose"] = task_data->UserForceClose;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
+		data["UserType"] = task_data->UserType;
+		data["Status"] = task_data->Status;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["IsSwapOrder"] = task_data->IsSwapOrder;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["ComTradeID"] = toUtf(task_data->ComTradeID);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		data["SpecialOrderType"] = task_data->SpecialOrderType;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryParkedOrder(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryParkedOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcParkedOrderActionField* task_data = (CThostFtdcParkedOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OrderActionRef"] = task_data->OrderActionRef;
+		data["OrderRef"] = toUtf(task_data->OrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["OrderSysID"] = toUtf(task_data->OrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["LimitPrice"] = task_data->LimitPrice;
+		data["VolumeChange"] = task_data->VolumeChange;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
+		data["UserType"] = task_data->UserType;
+		data["Status"] = task_data->Status;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryParkedOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryTradingNotice(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcTradingNoticeField* task_data = (CThostFtdcTradingNoticeField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorRange"] = task_data->InvestorRange;
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["SequenceSeries"] = task_data->SequenceSeries;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["SendTime"] = toUtf(task_data->SendTime);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FieldContent"] = toUtf(task_data->FieldContent);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryTradingNotice(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryBrokerTradingParams(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcBrokerTradingParamsField* task_data = (CThostFtdcBrokerTradingParamsField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["MarginPriceType"] = task_data->MarginPriceType;
+		data["Algorithm"] = task_data->Algorithm;
+		data["AvailIncludeCloseProfit"] = task_data->AvailIncludeCloseProfit;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["OptionRoyaltyPriceType"] = task_data->OptionRoyaltyPriceType;
+		data["AccountID"] = toUtf(task_data->AccountID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryBrokerTradingParams(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryBrokerTradingAlgos(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcBrokerTradingAlgosField* task_data = (CThostFtdcBrokerTradingAlgosField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InstrumentID"] = toUtf(task_data->InstrumentID);
+		data["HandlePositionAlgoID"] = task_data->HandlePositionAlgoID;
+		data["FindMarginRateAlgoID"] = task_data->FindMarginRateAlgoID;
+		data["HandleTradingAccountAlgoID"] = task_data->HandleTradingAccountAlgoID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryBrokerTradingAlgos(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQueryCFMMCTradingAccountToken(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcQueryCFMMCTradingAccountTokenField* task_data = (CThostFtdcQueryCFMMCTradingAccountTokenField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQueryCFMMCTradingAccountToken(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRtnFromBankToFutureByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspTransferField* task_data = (CThostFtdcRspTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnFromBankToFutureByBank(data);
+};
+
+void TdApi::processRtnFromFutureToBankByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspTransferField* task_data = (CThostFtdcRspTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnFromFutureToBankByBank(data);
+};
+
+void TdApi::processRtnRepealFromBankToFutureByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromBankToFutureByBank(data);
+};
+
+void TdApi::processRtnRepealFromFutureToBankByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromFutureToBankByBank(data);
+};
+
+void TdApi::processRtnFromBankToFutureByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspTransferField* task_data = (CThostFtdcRspTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnFromBankToFutureByFuture(data);
+};
+
+void TdApi::processRtnFromFutureToBankByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspTransferField* task_data = (CThostFtdcRspTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnFromFutureToBankByFuture(data);
+};
+
+void TdApi::processRtnRepealFromBankToFutureByFutureManual(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromBankToFutureByFutureManual(data);
+};
+
+void TdApi::processRtnRepealFromFutureToBankByFutureManual(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromFutureToBankByFutureManual(data);
+};
+
+void TdApi::processRtnQueryBankBalanceByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcNotifyQueryAccountField* task_data = (CThostFtdcNotifyQueryAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["InstallID"] = task_data->InstallID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["BankUseAmount"] = task_data->BankUseAmount;
+		data["BankFetchAmount"] = task_data->BankFetchAmount;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnQueryBankBalanceByFuture(data);
+};
+
+void TdApi::processErrRtnBankToFutureByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqTransferField* task_data = (CThostFtdcReqTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnBankToFutureByFuture(data, error);
+};
+
+void TdApi::processErrRtnFutureToBankByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqTransferField* task_data = (CThostFtdcReqTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnFutureToBankByFuture(data, error);
+};
+
+void TdApi::processErrRtnRepealBankToFutureByFutureManual(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqRepealField* task_data = (CThostFtdcReqRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnRepealBankToFutureByFutureManual(data, error);
+};
+
+void TdApi::processErrRtnRepealFutureToBankByFutureManual(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqRepealField* task_data = (CThostFtdcReqRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnRepealFutureToBankByFutureManual(data, error);
+};
+
+void TdApi::processErrRtnQueryBankBalanceByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqQueryAccountField* task_data = (CThostFtdcReqQueryAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["InstallID"] = task_data->InstallID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnQueryBankBalanceByFuture(data, error);
+};
+
+void TdApi::processRtnRepealFromBankToFutureByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromBankToFutureByFuture(data);
+};
+
+void TdApi::processRtnRepealFromFutureToBankByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRspRepealField* task_data = (CThostFtdcRspRepealField*)task->task_data;
+		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
+		data["RepealedTimes"] = task_data->RepealedTimes;
+		data["BankRepealFlag"] = task_data->BankRepealFlag;
+		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
+		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
+		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
+		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnRepealFromFutureToBankByFuture(data);
+};
+
+void TdApi::processRspFromBankToFutureByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqTransferField* task_data = (CThostFtdcReqTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspFromBankToFutureByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspFromFutureToBankByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqTransferField* task_data = (CThostFtdcReqTransferField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["TradeAmount"] = task_data->TradeAmount;
+		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
+		data["FeePayFlag"] = task_data->FeePayFlag;
+		data["CustFee"] = task_data->CustFee;
+		data["BrokerFee"] = task_data->BrokerFee;
+		data["Message"] = toUtf(task_data->Message);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		data["TransferStatus"] = task_data->TransferStatus;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspFromFutureToBankByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQueryBankAccountMoneyByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqQueryAccountField* task_data = (CThostFtdcReqQueryAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["CustType"] = task_data->CustType;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["InstallID"] = task_data->InstallID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQueryBankAccountMoneyByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRtnOpenAccountByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcOpenAccountField* task_data = (CThostFtdcOpenAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["CashExchangeCode"] = task_data->CashExchangeCode;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["TID"] = task_data->TID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["SecDaBeBl"] = task_data->SecDaBeBl;
+		data["BankChal"] = task_data->BankChal;
+		delete task_data;
+	}
+	this->onRtnOpenAccountByBank(data);
+};
+
+void TdApi::processRtnCancelAccountByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcCancelAccountField* task_data = (CThostFtdcCancelAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["CashExchangeCode"] = task_data->CashExchangeCode;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["TID"] = task_data->TID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["SecDaBeBl"] = task_data->SecDaBeBl;
+		data["BankChal"] = task_data->BankChal;
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnCancelAccountByBank(data);
+};
+
+void TdApi::processRtnChangeAccountByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcChangeAccountField* task_data = (CThostFtdcChangeAccountField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["NewBankAccount"] = toUtf(task_data->NewBankAccount);
+		data["NewBankPassWord"] = toUtf(task_data->NewBankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["BankAccType"] = task_data->BankAccType;
+		data["InstallID"] = task_data->InstallID;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["TID"] = task_data->TID;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnChangeAccountByBank(data);
+};
+
+void TdApi::processRtnResOpenAccConfirmTpdByBank(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcResOpenAccConfirmTpdField* task_data = (CThostFtdcResOpenAccConfirmTpdField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["BankAccType"] = task_data->BankAccType;
+		data["InstallID"] = task_data->InstallID;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["CashExchangeCode"] = task_data->CashExchangeCode;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["TID"] = task_data->TID;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		delete task_data;
+	}
+	this->onRtnResOpenAccConfirmTpdByBank(data);
+};
+
+void TdApi::processRspReserveOpenAccountTpdByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqReserveOpenAccountTpdField* task_data = (CThostFtdcReqReserveOpenAccountTpdField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["CashExchangeCode"] = task_data->CashExchangeCode;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["TID"] = task_data->TID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["SecDaBeBl"] = task_data->SecDaBeBl;
+		data["BankChal"] = task_data->BankChal;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspReserveOpenAccountTpdByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspSecuritiesDepositInterestByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqSecuritiesDepositInterestField* task_data = (CThostFtdcReqSecuritiesDepositInterestField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["CustomerName"] = toUtf(task_data->CustomerName);
+		data["IdCardType"] = task_data->IdCardType;
+		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
+		data["Gender"] = task_data->Gender;
+		data["CountryCode"] = toUtf(task_data->CountryCode);
+		data["CustType"] = task_data->CustType;
+		data["Address"] = toUtf(task_data->Address);
+		data["ZipCode"] = toUtf(task_data->ZipCode);
+		data["Telephone"] = toUtf(task_data->Telephone);
+		data["MobilePhone"] = toUtf(task_data->MobilePhone);
+		data["Fax"] = toUtf(task_data->Fax);
+		data["EMail"] = toUtf(task_data->EMail);
+		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
+		data["BankAccount"] = toUtf(task_data->BankAccount);
+		data["BankPassWord"] = toUtf(task_data->BankPassWord);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["Password"] = toUtf(task_data->Password);
+		data["InstallID"] = task_data->InstallID;
+		data["FutureSerial"] = task_data->FutureSerial;
+		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["CashExchangeCode"] = task_data->CashExchangeCode;
+		data["Digest"] = toUtf(task_data->Digest);
+		data["BankAccType"] = task_data->BankAccType;
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BankSecuAccType"] = task_data->BankSecuAccType;
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
+		data["BankPwdFlag"] = task_data->BankPwdFlag;
+		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["TID"] = task_data->TID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["DepositInterest"] = task_data->DepositInterest;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspSecuritiesDepositInterestByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspDayEndFileReadyByFuture(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcReqDayEndFileReadyField* task_data = (CThostFtdcReqDayEndFileReadyField*)task->task_data;
+		data["TradeCode"] = toUtf(task_data->TradeCode);
+		data["BankID"] = toUtf(task_data->BankID);
+		data["BankBranchID"] = toUtf(task_data->BankBranchID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
+		data["TradeDate"] = toUtf(task_data->TradeDate);
+		data["TradeTime"] = toUtf(task_data->TradeTime);
+		data["BankSerial"] = toUtf(task_data->BankSerial);
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["PlateSerial"] = task_data->PlateSerial;
+		data["LastFragment"] = task_data->LastFragment;
+		data["SessionID"] = task_data->SessionID;
+		data["FileBusinessCode"] = task_data->FileBusinessCode;
+		data["InstallID"] = task_data->InstallID;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Digest"] = toUtf(task_data->Digest);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["DeviceID"] = toUtf(task_data->DeviceID);
+		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
+		data["OperNo"] = toUtf(task_data->OperNo);
+		data["RequestID"] = task_data->RequestID;
+		data["TID"] = task_data->TID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspDayEndFileReadyByFuture(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspExecCombineOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecCombineOrderField* task_data = (CThostFtdcInputExecCombineOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
+		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["ActionType"] = task_data->ActionType;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspExecCombineOrderInsert(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspExecCombineOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecCombineOrderActionField* task_data = (CThostFtdcInputExecCombineOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExecCombineOrderActionRef"] = task_data->ExecCombineOrderActionRef;
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspExecCombineOrderAction(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryExecCombineOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecCombineOrderField* task_data = (CThostFtdcExecCombineOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
+		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["ActionType"] = task_data->ActionType;
+		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
+		data["ExchangeCallInstID"] = toUtf(task_data->ExchangeCallInstID);
+		data["ExchangePutInstID"] = toUtf(task_data->ExchangePutInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ExecResult"] = task_data->ExecResult;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerExecCombineOrderSeq"] = task_data->BrokerExecCombineOrderSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryExecCombineOrder(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processErrRtnExecCombineOrderAction(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecCombineOrderActionField* task_data = (CThostFtdcExecCombineOrderActionField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ExecCombineOrderActionRef"] = task_data->ExecCombineOrderActionRef;
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["RequestID"] = task_data->RequestID;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
+		data["ActionFlag"] = task_data->ActionFlag;
+		data["ActionDate"] = toUtf(task_data->ActionDate);
+		data["ActionTime"] = toUtf(task_data->ActionTime);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
+		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["OrderActionStatus"] = task_data->OrderActionStatus;
+		data["UserID"] = toUtf(task_data->UserID);
+		data["ActionType"] = task_data->ActionType;
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
+		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnExecCombineOrderAction(data, error);
+};
+
+void TdApi::processErrRtnExecCombineOrderInsert(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputExecCombineOrderField* task_data = (CThostFtdcInputExecCombineOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
+		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["ActionType"] = task_data->ActionType;
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onErrRtnExecCombineOrderInsert(data, error);
+};
+
+void TdApi::processRtnExecCombineOrder(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcExecCombineOrderField* task_data = (CThostFtdcExecCombineOrderField*)task->task_data;
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
+		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
+		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["Volume"] = task_data->Volume;
+		data["RequestID"] = task_data->RequestID;
+		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
+		data["ActionType"] = task_data->ActionType;
+		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
+		data["ExchangeID"] = toUtf(task_data->ExchangeID);
+		data["ParticipantID"] = toUtf(task_data->ParticipantID);
+		data["ClientID"] = toUtf(task_data->ClientID);
+		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
+		data["ExchangeCallInstID"] = toUtf(task_data->ExchangeCallInstID);
+		data["ExchangePutInstID"] = toUtf(task_data->ExchangePutInstID);
+		data["TraderID"] = toUtf(task_data->TraderID);
+		data["InstallID"] = task_data->InstallID;
+		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
+		data["NotifySequence"] = task_data->NotifySequence;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
+		data["InsertDate"] = toUtf(task_data->InsertDate);
+		data["InsertTime"] = toUtf(task_data->InsertTime);
+		data["CancelTime"] = toUtf(task_data->CancelTime);
+		data["ExecResult"] = task_data->ExecResult;
+		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
+		data["SequenceNo"] = task_data->SequenceNo;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
+		data["BrokerExecCombineOrderSeq"] = task_data->BrokerExecCombineOrderSeq;
+		data["BranchID"] = toUtf(task_data->BranchID);
+		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
+		data["AccountID"] = toUtf(task_data->AccountID);
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["reserve1"] = toUtf(task_data->reserve1);
+		data["MacAddress"] = toUtf(task_data->MacAddress);
+		data["OwnerType"] = toUtf(task_data->OwnerType);
+		data["LoginPBU"] = toUtf(task_data->LoginPBU);
+		data["IPAddress"] = toUtf(task_data->IPAddress);
+		delete task_data;
+	}
+	this->onRtnExecCombineOrder(data);
+};
+
+void TdApi::processRspInternalTransfer(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInputInternalTransferField* task_data = (CThostFtdcInputInternalTransferField*)task->task_data;
+		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpPassWord"] = toUtf(task_data->OpPassWord);
+		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
+		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
+		data["FuPassWord"] = toUtf(task_data->FuPassWord);
+		data["Amount"] = task_data->Amount;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Direction"] = task_data->Direction;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspInternalTransfer(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRtnInternalTransfer(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcRtnInternalTransferField* task_data = (CThostFtdcRtnInternalTransferField*)task->task_data;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpPassWord"] = toUtf(task_data->OpPassWord);
+		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
+		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
+		data["FuPassWord"] = toUtf(task_data->FuPassWord);
+		data["Amount"] = task_data->Amount;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Direction"] = task_data->Direction;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["DepositSeqNo"] = toUtf(task_data->DepositSeqNo);
+		data["TransferReqTime"] = toUtf(task_data->TransferReqTime);
+		data["TransferRspTime"] = toUtf(task_data->TransferRspTime);
+		data["FundServerRedoFlag"] = task_data->FundServerRedoFlag;
+		data["Status"] = task_data->Status;
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["FuStatus"] = task_data->FuStatus;
+		data["FuStatusMsg"] = toUtf(task_data->FuStatusMsg);
+		data["InstallID"] = task_data->InstallID;
+		delete task_data;
+	}
+	this->onRtnInternalTransfer(data);
+};
+
+void TdApi::processRspQryInternalTransfer(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcInternalTransferField* task_data = (CThostFtdcInternalTransferField*)task->task_data;
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["OpPassWord"] = toUtf(task_data->OpPassWord);
+		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
+		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
+		data["FuPassWord"] = toUtf(task_data->FuPassWord);
+		data["Amount"] = task_data->Amount;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["Direction"] = task_data->Direction;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["DepositSeqNo"] = toUtf(task_data->DepositSeqNo);
+		data["TransferReqTime"] = toUtf(task_data->TransferReqTime);
+		data["TransferRspTime"] = toUtf(task_data->TransferRspTime);
+		data["FundServerRedoFlag"] = task_data->FundServerRedoFlag;
+		data["Status"] = task_data->Status;
+		data["StatusMsg"] = toUtf(task_data->StatusMsg);
+		data["FuStatus"] = task_data->FuStatus;
+		data["FuStatusMsg"] = toUtf(task_data->FuStatusMsg);
+		data["InstallID"] = task_data->InstallID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryInternalTransfer(data, error, task->task_id, task->task_last);
+};
+
+void TdApi::processRspQryFutureTradingAccount(Task* task)
+{
+	gil_scoped_acquire acquire;
+	dict data;
+	if (task->task_data)
+	{
+		CThostFtdcNtfQryFutureTradingAccountField* task_data = (CThostFtdcNtfQryFutureTradingAccountField*)task->task_data;
+		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
+		data["FuAccountID"] = toUtf(task_data->FuAccountID);
+		data["Deposit"] = task_data->Deposit;
+		data["Withdraw"] = task_data->Withdraw;
+		data["Available"] = task_data->Available;
+		data["WithdrawQuota"] = task_data->WithdrawQuota;
+		data["Reserve"] = task_data->Reserve;
+		data["TradingDay"] = toUtf(task_data->TradingDay);
+		data["SettlementID"] = task_data->SettlementID;
+		data["CurrencyID"] = toUtf(task_data->CurrencyID);
+		data["BrokerID"] = toUtf(task_data->BrokerID);
+		data["UserID"] = toUtf(task_data->UserID);
+		data["InvestorID"] = toUtf(task_data->InvestorID);
+		data["ErrorID"] = task_data->ErrorID;
+		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
+		data["FrontID"] = task_data->FrontID;
+		data["SessionID"] = task_data->SessionID;
+		data["RequestID"] = task_data->RequestID;
+		delete task_data;
+	}
+	dict error;
+	if (task->task_error)
+	{
+		CThostFtdcRspInfoField* task_error = (CThostFtdcRspInfoField*)task->task_error;
+		error["ErrorID"] = task_error->ErrorID;
+		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
+		delete task_error;
+	}
+	this->onRspQryFutureTradingAccount(data, error, task->task_id, task->task_last);
+};
+
 void TdApi::processTask()
 {
 	try
 	{
 		while (this->active) {
 			Task task = this->task_queue.pop();
-
-			switch (task.task_name) 
-			{
+			switch (task.task_name) {
 			case ONFRONTCONNECTED:
 			{
 				this->processFrontConnected(&task);
@@ -2633,9 +8430,9 @@ void TdApi::processTask()
 				break;
 			}
 
-			case ONRSPQUERYMAXORDERVOLUME:
+			case ONRSPQRYMAXORDERVOLUME:
 			{
-				this->processRspQueryMaxOrderVolume(&task);
+				this->processRspQryMaxOrderVolume(&task);
 				break;
 			}
 
@@ -2954,6 +8751,12 @@ void TdApi::processTask()
 			case ONRSPQRYLIMITAMOUNT:
 			{
 				this->processRspQryLimitAmount(&task);
+				break;
+			}
+
+			case ONRSPQRYSECINVESTORPOSITION:
+			{
+				this->processRspQrySecInvestorPosition(&task);
 				break;
 			}
 
@@ -3383,5729 +9186,6 @@ void TdApi::processTask()
 	}
 };
 
-void TdApi::processFrontConnected(Task *task)
-{
-	gil_scoped_acquire acquire;
-	this->onFrontConnected();
-};
-
-void TdApi::processFrontDisconnected(Task *task)
-{
-	gil_scoped_acquire acquire;
-	this->onFrontDisconnected(task->task_id);
-};
-
-void TdApi::processHeartBeatWarning(Task *task)
-{
-	gil_scoped_acquire acquire;
-	this->onHeartBeatWarning(task->task_id);
-};
-
-void TdApi::processRspAuthenticate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspAuthenticateField *task_data = (CThostFtdcRspAuthenticateField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["AppID"] = toUtf(task_data->AppID);
-		data["AppType"] = task_data->AppType;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspAuthenticate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspUserLogin(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspUserLoginField *task_data = (CThostFtdcRspUserLoginField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["LoginTime"] = toUtf(task_data->LoginTime);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["SystemName"] = toUtf(task_data->SystemName);
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["MaxOrderRef"] = toUtf(task_data->MaxOrderRef);
-		data["SHFETime"] = toUtf(task_data->SHFETime);
-		data["DCETime"] = toUtf(task_data->DCETime);
-		data["CZCETime"] = toUtf(task_data->CZCETime);
-		data["FFEXTime"] = toUtf(task_data->FFEXTime);
-		data["INETime"] = toUtf(task_data->INETime);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspUserLogin(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspUserLogout(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcUserLogoutField *task_data = (CThostFtdcUserLogoutField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspUserLogout(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspUserPasswordUpdate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcUserPasswordUpdateField *task_data = (CThostFtdcUserPasswordUpdateField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OldPassword"] = toUtf(task_data->OldPassword);
-		data["NewPassword"] = toUtf(task_data->NewPassword);
-		data["EncryptType"] = task_data->EncryptType;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspUserPasswordUpdate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspTradingAccountPasswordUpdate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradingAccountPasswordUpdateField *task_data = (CThostFtdcTradingAccountPasswordUpdateField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["OldPassword"] = toUtf(task_data->OldPassword);
-		data["NewPassword"] = toUtf(task_data->NewPassword);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspTradingAccountPasswordUpdate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputOrderField *task_data = (CThostFtdcInputOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspOrderInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspParkedOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcParkedOrderField *task_data = (CThostFtdcParkedOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
-		data["UserType"] = task_data->UserType;
-		data["Status"] = task_data->Status;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspParkedOrderInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspParkedOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcParkedOrderActionField *task_data = (CThostFtdcParkedOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeChange"] = task_data->VolumeChange;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
-		data["UserType"] = task_data->UserType;
-		data["Status"] = task_data->Status;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspParkedOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputOrderActionField *task_data = (CThostFtdcInputOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeChange"] = task_data->VolumeChange;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQueryMaxOrderVolume(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcQueryMaxOrderVolumeField *task_data = (CThostFtdcQueryMaxOrderVolumeField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["Direction"] = task_data->Direction;
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["MaxVolume"] = task_data->MaxVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQueryMaxOrderVolume(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspSettlementInfoConfirm(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcSettlementInfoConfirmField *task_data = (CThostFtdcSettlementInfoConfirmField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ConfirmDate"] = toUtf(task_data->ConfirmDate);
-		data["ConfirmTime"] = toUtf(task_data->ConfirmTime);
-		data["SettlementID"] = task_data->SettlementID;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspSettlementInfoConfirm(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspRemoveParkedOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRemoveParkedOrderField *task_data = (CThostFtdcRemoveParkedOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspRemoveParkedOrder(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspRemoveParkedOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRemoveParkedOrderActionField *task_data = (CThostFtdcRemoveParkedOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspRemoveParkedOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspExecOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecOrderField *task_data = (CThostFtdcInputExecOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionType"] = task_data->ActionType;
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
-		data["CloseFlag"] = task_data->CloseFlag;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspExecOrderInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspExecOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecOrderActionField *task_data = (CThostFtdcInputExecOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExecOrderActionRef"] = task_data->ExecOrderActionRef;
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspExecOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspForQuoteInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputForQuoteField *task_data = (CThostFtdcInputForQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspForQuoteInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQuoteInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputQuoteField *task_data = (CThostFtdcInputQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["AskPrice"] = task_data->AskPrice;
-		data["BidPrice"] = task_data->BidPrice;
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
-		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
-		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
-		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
-		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
-		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
-		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQuoteInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQuoteAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputQuoteActionField *task_data = (CThostFtdcInputQuoteActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["QuoteActionRef"] = task_data->QuoteActionRef;
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQuoteAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspLockInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputLockField *task_data = (CThostFtdcInputLockField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["LockRef"] = toUtf(task_data->LockRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["LockType"] = task_data->LockType;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspLockInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspBatchOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputBatchOrderActionField *task_data = (CThostFtdcInputBatchOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspBatchOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspCombActionInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputCombActionField *task_data = (CThostFtdcInputCombActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["CombActionRef"] = toUtf(task_data->CombActionRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Direction"] = task_data->Direction;
-		data["Volume"] = task_data->Volume;
-		data["CombDirection"] = task_data->CombDirection;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspCombActionInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOrderField *task_data = (CThostFtdcOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["OrderSource"] = task_data->OrderSource;
-		data["OrderStatus"] = task_data->OrderStatus;
-		data["OrderType"] = task_data->OrderType;
-		data["VolumeTraded"] = task_data->VolumeTraded;
-		data["VolumeTotal"] = task_data->VolumeTotal;
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["ActiveTime"] = toUtf(task_data->ActiveTime);
-		data["SuspendTime"] = toUtf(task_data->SuspendTime);
-		data["UpdateTime"] = toUtf(task_data->UpdateTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
-		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
-		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryOrder(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTrade(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradeField *task_data = (CThostFtdcTradeField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["TradeID"] = toUtf(task_data->TradeID);
-		data["Direction"] = task_data->Direction;
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["TradingRole"] = task_data->TradingRole;
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["Price"] = task_data->Price;
-		data["Volume"] = task_data->Volume;
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["TradeType"] = task_data->TradeType;
-		data["PriceSource"] = task_data->PriceSource;
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
-		data["TradeSource"] = task_data->TradeSource;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTrade(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestorPosition(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorPositionField *task_data = (CThostFtdcInvestorPositionField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["PositionDate"] = task_data->PositionDate;
-		data["YdPosition"] = task_data->YdPosition;
-		data["Position"] = task_data->Position;
-		data["LongFrozen"] = task_data->LongFrozen;
-		data["ShortFrozen"] = task_data->ShortFrozen;
-		data["LongFrozenAmount"] = task_data->LongFrozenAmount;
-		data["ShortFrozenAmount"] = task_data->ShortFrozenAmount;
-		data["OpenVolume"] = task_data->OpenVolume;
-		data["CloseVolume"] = task_data->CloseVolume;
-		data["OpenAmount"] = task_data->OpenAmount;
-		data["CloseAmount"] = task_data->CloseAmount;
-		data["PositionCost"] = task_data->PositionCost;
-		data["PreMargin"] = task_data->PreMargin;
-		data["UseMargin"] = task_data->UseMargin;
-		data["FrozenMargin"] = task_data->FrozenMargin;
-		data["FrozenCash"] = task_data->FrozenCash;
-		data["FrozenCommission"] = task_data->FrozenCommission;
-		data["CashIn"] = task_data->CashIn;
-		data["Commission"] = task_data->Commission;
-		data["CloseProfit"] = task_data->CloseProfit;
-		data["PositionProfit"] = task_data->PositionProfit;
-		data["PreSettlementPrice"] = task_data->PreSettlementPrice;
-		data["SettlementPrice"] = task_data->SettlementPrice;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["OpenCost"] = task_data->OpenCost;
-		data["ExchangeMargin"] = task_data->ExchangeMargin;
-		data["CombPosition"] = task_data->CombPosition;
-		data["CombLongFrozen"] = task_data->CombLongFrozen;
-		data["CombShortFrozen"] = task_data->CombShortFrozen;
-		data["CloseProfitByDate"] = task_data->CloseProfitByDate;
-		data["CloseProfitByTrade"] = task_data->CloseProfitByTrade;
-		data["TodayPosition"] = task_data->TodayPosition;
-		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
-		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
-		data["StrikeFrozen"] = task_data->StrikeFrozen;
-		data["StrikeFrozenAmount"] = task_data->StrikeFrozenAmount;
-		data["AbandonFrozen"] = task_data->AbandonFrozen;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["YdStrikeFrozen"] = task_data->YdStrikeFrozen;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["OptionValue"] = task_data->OptionValue;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestorPosition(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTradingAccount(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradingAccountField *task_data = (CThostFtdcTradingAccountField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["PreMortgage"] = task_data->PreMortgage;
-		data["PreCredit"] = task_data->PreCredit;
-		data["PreDeposit"] = task_data->PreDeposit;
-		data["PreBalance"] = task_data->PreBalance;
-		data["PreMargin"] = task_data->PreMargin;
-		data["InterestBase"] = task_data->InterestBase;
-		data["Interest"] = task_data->Interest;
-		data["Deposit"] = task_data->Deposit;
-		data["Withdraw"] = task_data->Withdraw;
-		data["FrozenMargin"] = task_data->FrozenMargin;
-		data["FrozenCash"] = task_data->FrozenCash;
-		data["FrozenCommission"] = task_data->FrozenCommission;
-		data["CurrMargin"] = task_data->CurrMargin;
-		data["CashIn"] = task_data->CashIn;
-		data["Commission"] = task_data->Commission;
-		data["CloseProfit"] = task_data->CloseProfit;
-		data["PositionProfit"] = task_data->PositionProfit;
-		data["Balance"] = task_data->Balance;
-		data["Available"] = task_data->Available;
-		data["WithdrawQuota"] = task_data->WithdrawQuota;
-		data["Reserve"] = task_data->Reserve;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["Credit"] = task_data->Credit;
-		data["Mortgage"] = task_data->Mortgage;
-		data["ExchangeMargin"] = task_data->ExchangeMargin;
-		data["DeliveryMargin"] = task_data->DeliveryMargin;
-		data["ExchangeDeliveryMargin"] = task_data->ExchangeDeliveryMargin;
-		data["ReserveBalance"] = task_data->ReserveBalance;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["PreFundMortgageIn"] = task_data->PreFundMortgageIn;
-		data["PreFundMortgageOut"] = task_data->PreFundMortgageOut;
-		data["FundMortgageIn"] = task_data->FundMortgageIn;
-		data["FundMortgageOut"] = task_data->FundMortgageOut;
-		data["FundMortgageAvailable"] = task_data->FundMortgageAvailable;
-		data["MortgageableFund"] = task_data->MortgageableFund;
-		data["SpecProductMargin"] = task_data->SpecProductMargin;
-		data["SpecProductFrozenMargin"] = task_data->SpecProductFrozenMargin;
-		data["SpecProductCommission"] = task_data->SpecProductCommission;
-		data["SpecProductFrozenCommission"] = task_data->SpecProductFrozenCommission;
-		data["SpecProductPositionProfit"] = task_data->SpecProductPositionProfit;
-		data["SpecProductCloseProfit"] = task_data->SpecProductCloseProfit;
-		data["SpecProductPositionProfitByAlg"] = task_data->SpecProductPositionProfitByAlg;
-		data["SpecProductExchangeMargin"] = task_data->SpecProductExchangeMargin;
-		data["BizType"] = task_data->BizType;
-		data["FrozenSwap"] = task_data->FrozenSwap;
-		data["RemainSwap"] = task_data->RemainSwap;
-		data["OptionValue"] = task_data->OptionValue;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTradingAccount(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestor(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorField *task_data = (CThostFtdcInvestorField*)task->task_data;
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorGroupID"] = toUtf(task_data->InvestorGroupID);
-		data["InvestorName"] = toUtf(task_data->InvestorName);
-		data["IdentifiedCardType"] = task_data->IdentifiedCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["IsActive"] = task_data->IsActive;
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["Address"] = toUtf(task_data->Address);
-		data["OpenDate"] = toUtf(task_data->OpenDate);
-		data["Mobile"] = toUtf(task_data->Mobile);
-		data["CommModelID"] = toUtf(task_data->CommModelID);
-		data["MarginModelID"] = toUtf(task_data->MarginModelID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestor(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTradingCode(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradingCodeField *task_data = (CThostFtdcTradingCodeField*)task->task_data;
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["IsActive"] = task_data->IsActive;
-		data["ClientIDType"] = task_data->ClientIDType;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["BizType"] = task_data->BizType;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTradingCode(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInstrumentMarginRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInstrumentMarginRateField *task_data = (CThostFtdcInstrumentMarginRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
-		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
-		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
-		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
-		data["IsRelative"] = task_data->IsRelative;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInstrumentMarginRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInstrumentCommissionRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInstrumentCommissionRateField *task_data = (CThostFtdcInstrumentCommissionRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
-		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
-		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
-		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
-		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
-		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["BizType"] = task_data->BizType;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInstrumentCommissionRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExchange(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExchangeField *task_data = (CThostFtdcExchangeField*)task->task_data;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExchangeName"] = toUtf(task_data->ExchangeName);
-		data["ExchangeProperty"] = task_data->ExchangeProperty;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExchange(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryProduct(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcProductField *task_data = (CThostFtdcProductField*)task->task_data;
-		data["ProductID"] = toUtf(task_data->ProductID);
-		data["ProductName"] = toUtf(task_data->ProductName);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ProductClass"] = task_data->ProductClass;
-		data["VolumeMultiple"] = task_data->VolumeMultiple;
-		data["PriceTick"] = task_data->PriceTick;
-		data["MaxMarketOrderVolume"] = task_data->MaxMarketOrderVolume;
-		data["MinMarketOrderVolume"] = task_data->MinMarketOrderVolume;
-		data["MaxLimitOrderVolume"] = task_data->MaxLimitOrderVolume;
-		data["MinLimitOrderVolume"] = task_data->MinLimitOrderVolume;
-		data["PositionType"] = task_data->PositionType;
-		data["PositionDateType"] = task_data->PositionDateType;
-		data["CloseDealType"] = task_data->CloseDealType;
-		data["TradeCurrencyID"] = toUtf(task_data->TradeCurrencyID);
-		data["MortgageFundUseRange"] = task_data->MortgageFundUseRange;
-		data["ExchangeProductID"] = toUtf(task_data->ExchangeProductID);
-		data["UnderlyingMultiple"] = task_data->UnderlyingMultiple;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryProduct(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInstrument(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInstrumentField *task_data = (CThostFtdcInstrumentField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["OldInstrumentName"] = toUtf(task_data->OldInstrumentName);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["ProductID"] = toUtf(task_data->ProductID);
-		data["ProductClass"] = task_data->ProductClass;
-		data["DeliveryYear"] = task_data->DeliveryYear;
-		data["DeliveryMonth"] = task_data->DeliveryMonth;
-		data["MaxMarketOrderVolume"] = task_data->MaxMarketOrderVolume;
-		data["MinMarketOrderVolume"] = task_data->MinMarketOrderVolume;
-		data["MaxLimitOrderVolume"] = task_data->MaxLimitOrderVolume;
-		data["MinLimitOrderVolume"] = task_data->MinLimitOrderVolume;
-		data["VolumeMultiple"] = task_data->VolumeMultiple;
-		data["PriceTick"] = task_data->PriceTick;
-		data["CreateDate"] = toUtf(task_data->CreateDate);
-		data["OpenDate"] = toUtf(task_data->OpenDate);
-		data["ExpireDate"] = toUtf(task_data->ExpireDate);
-		data["StartDelivDate"] = toUtf(task_data->StartDelivDate);
-		data["EndDelivDate"] = toUtf(task_data->EndDelivDate);
-		data["InstLifePhase"] = task_data->InstLifePhase;
-		data["IsTrading"] = task_data->IsTrading;
-		data["PositionType"] = task_data->PositionType;
-		data["PositionDateType"] = task_data->PositionDateType;
-		data["LongMarginRatio"] = task_data->LongMarginRatio;
-		data["ShortMarginRatio"] = task_data->ShortMarginRatio;
-		data["MaxMarginSideAlgorithm"] = task_data->MaxMarginSideAlgorithm;
-		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
-		data["StrikePrice"] = task_data->StrikePrice;
-		data["OptionsType"] = task_data->OptionsType;
-		data["UnderlyingMultiple"] = task_data->UnderlyingMultiple;
-		data["CombinationType"] = task_data->CombinationType;
-		data["MinBuyVolume"] = task_data->MinBuyVolume;
-		data["MinSellVolume"] = task_data->MinSellVolume;
-		data["InstrumentCode"] = toUtf(task_data->InstrumentCode);
-		data["InstrumentName"] = toUtf(task_data->InstrumentName);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInstrument(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryDepthMarketData(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcDepthMarketDataField *task_data = (CThostFtdcDepthMarketDataField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["LastPrice"] = task_data->LastPrice;
-		data["PreSettlementPrice"] = task_data->PreSettlementPrice;
-		data["PreClosePrice"] = task_data->PreClosePrice;
-		data["PreOpenInterest"] = task_data->PreOpenInterest;
-		data["OpenPrice"] = task_data->OpenPrice;
-		data["HighestPrice"] = task_data->HighestPrice;
-		data["LowestPrice"] = task_data->LowestPrice;
-		data["Volume"] = task_data->Volume;
-		data["Turnover"] = task_data->Turnover;
-		data["OpenInterest"] = task_data->OpenInterest;
-		data["ClosePrice"] = task_data->ClosePrice;
-		data["SettlementPrice"] = task_data->SettlementPrice;
-		data["UpperLimitPrice"] = task_data->UpperLimitPrice;
-		data["LowerLimitPrice"] = task_data->LowerLimitPrice;
-		data["PreDelta"] = task_data->PreDelta;
-		data["CurrDelta"] = task_data->CurrDelta;
-		data["UpdateTime"] = toUtf(task_data->UpdateTime);
-		data["UpdateMillisec"] = task_data->UpdateMillisec;
-		data["BidPrice1"] = task_data->BidPrice1;
-		data["BidVolume1"] = task_data->BidVolume1;
-		data["AskPrice1"] = task_data->AskPrice1;
-		data["AskVolume1"] = task_data->AskVolume1;
-		data["BidPrice2"] = task_data->BidPrice2;
-		data["BidVolume2"] = task_data->BidVolume2;
-		data["AskPrice2"] = task_data->AskPrice2;
-		data["AskVolume2"] = task_data->AskVolume2;
-		data["BidPrice3"] = task_data->BidPrice3;
-		data["BidVolume3"] = task_data->BidVolume3;
-		data["AskPrice3"] = task_data->AskPrice3;
-		data["AskVolume3"] = task_data->AskVolume3;
-		data["BidPrice4"] = task_data->BidPrice4;
-		data["BidVolume4"] = task_data->BidVolume4;
-		data["AskPrice4"] = task_data->AskPrice4;
-		data["AskVolume4"] = task_data->AskVolume4;
-		data["BidPrice5"] = task_data->BidPrice5;
-		data["BidVolume5"] = task_data->BidVolume5;
-		data["AskPrice5"] = task_data->AskPrice5;
-		data["AskVolume5"] = task_data->AskVolume5;
-		data["AveragePrice"] = task_data->AveragePrice;
-		data["ActionDay"] = toUtf(task_data->ActionDay);
-		data["CircuitRefPrice"] = task_data->CircuitRefPrice;
-		data["SendingTime"] = toUtf(task_data->SendingTime);
-		data["BigVolume"] = task_data->BigVolume;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryDepthMarketData(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQrySettlementInfo(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcSettlementInfoField *task_data = (CThostFtdcSettlementInfoField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["Content"] = pybind11::bytes(task_data->Content);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQrySettlementInfo(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTransferBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTransferBankField *task_data = (CThostFtdcTransferBankField*)task->task_data;
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBrchID"] = toUtf(task_data->BankBrchID);
-		data["BankName"] = toUtf(task_data->BankName);
-		data["IsActive"] = task_data->IsActive;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTransferBank(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestorPositionDetail(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorPositionDetailField *task_data = (CThostFtdcInvestorPositionDetailField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["Direction"] = task_data->Direction;
-		data["OpenDate"] = toUtf(task_data->OpenDate);
-		data["TradeID"] = toUtf(task_data->TradeID);
-		data["Volume"] = task_data->Volume;
-		data["OpenPrice"] = task_data->OpenPrice;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["TradeType"] = task_data->TradeType;
-		data["CombInstrumentID"] = toUtf(task_data->CombInstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["CloseProfitByDate"] = task_data->CloseProfitByDate;
-		data["CloseProfitByTrade"] = task_data->CloseProfitByTrade;
-		data["PositionProfitByDate"] = task_data->PositionProfitByDate;
-		data["PositionProfitByTrade"] = task_data->PositionProfitByTrade;
-		data["Margin"] = task_data->Margin;
-		data["ExchMargin"] = task_data->ExchMargin;
-		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
-		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
-		data["LastSettlementPrice"] = task_data->LastSettlementPrice;
-		data["SettlementPrice"] = task_data->SettlementPrice;
-		data["CloseVolume"] = task_data->CloseVolume;
-		data["CloseAmount"] = task_data->CloseAmount;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestorPositionDetail(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryNotice(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcNoticeField *task_data = (CThostFtdcNoticeField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["Content"] = toUtf(task_data->Content);
-		data["SequenceLabel"] = toUtf(task_data->SequenceLabel);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryNotice(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQrySettlementInfoConfirm(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcSettlementInfoConfirmField *task_data = (CThostFtdcSettlementInfoConfirmField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ConfirmDate"] = toUtf(task_data->ConfirmDate);
-		data["ConfirmTime"] = toUtf(task_data->ConfirmTime);
-		data["SettlementID"] = task_data->SettlementID;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQrySettlementInfoConfirm(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestorPositionCombineDetail(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorPositionCombineDetailField *task_data = (CThostFtdcInvestorPositionCombineDetailField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["OpenDate"] = toUtf(task_data->OpenDate);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["SettlementID"] = task_data->SettlementID;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["TradeID"] = toUtf(task_data->TradeID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["Direction"] = task_data->Direction;
-		data["TotalAmt"] = task_data->TotalAmt;
-		data["Margin"] = task_data->Margin;
-		data["ExchMargin"] = task_data->ExchMargin;
-		data["MarginRateByMoney"] = task_data->MarginRateByMoney;
-		data["MarginRateByVolume"] = task_data->MarginRateByVolume;
-		data["LegID"] = task_data->LegID;
-		data["LegMultiple"] = task_data->LegMultiple;
-		data["CombInstrumentID"] = toUtf(task_data->CombInstrumentID);
-		data["TradeGroupID"] = task_data->TradeGroupID;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["CombCloseFrozen"] = task_data->CombCloseFrozen;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestorPositionCombineDetail(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryCFMMCTradingAccountKey(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCFMMCTradingAccountKeyField *task_data = (CThostFtdcCFMMCTradingAccountKeyField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["KeyID"] = task_data->KeyID;
-		data["CurrentKey"] = toUtf(task_data->CurrentKey);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryCFMMCTradingAccountKey(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryEWarrantOffset(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcEWarrantOffsetField *task_data = (CThostFtdcEWarrantOffsetField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["Direction"] = task_data->Direction;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["Volume"] = task_data->Volume;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryEWarrantOffset(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestorProductGroupMargin(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorProductGroupMarginField *task_data = (CThostFtdcInvestorProductGroupMarginField*)task->task_data;
-		data["ProductGroupID"] = toUtf(task_data->ProductGroupID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["FrozenMargin"] = task_data->FrozenMargin;
-		data["LongFrozenMargin"] = task_data->LongFrozenMargin;
-		data["ShortFrozenMargin"] = task_data->ShortFrozenMargin;
-		data["UseMargin"] = task_data->UseMargin;
-		data["LongUseMargin"] = task_data->LongUseMargin;
-		data["ShortUseMargin"] = task_data->ShortUseMargin;
-		data["ExchMargin"] = task_data->ExchMargin;
-		data["LongExchMargin"] = task_data->LongExchMargin;
-		data["ShortExchMargin"] = task_data->ShortExchMargin;
-		data["CloseProfit"] = task_data->CloseProfit;
-		data["FrozenCommission"] = task_data->FrozenCommission;
-		data["Commission"] = task_data->Commission;
-		data["FrozenCash"] = task_data->FrozenCash;
-		data["CashIn"] = task_data->CashIn;
-		data["PositionProfit"] = task_data->PositionProfit;
-		data["OffsetAmount"] = task_data->OffsetAmount;
-		data["LongOffsetAmount"] = task_data->LongOffsetAmount;
-		data["ShortOffsetAmount"] = task_data->ShortOffsetAmount;
-		data["ExchOffsetAmount"] = task_data->ExchOffsetAmount;
-		data["LongExchOffsetAmount"] = task_data->LongExchOffsetAmount;
-		data["ShortExchOffsetAmount"] = task_data->ShortExchOffsetAmount;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestorProductGroupMargin(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExchangeMarginRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExchangeMarginRateField *task_data = (CThostFtdcExchangeMarginRateField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
-		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
-		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
-		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExchangeMarginRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExchangeMarginRateAdjust(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExchangeMarginRateAdjustField *task_data = (CThostFtdcExchangeMarginRateAdjustField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["LongMarginRatioByMoney"] = task_data->LongMarginRatioByMoney;
-		data["LongMarginRatioByVolume"] = task_data->LongMarginRatioByVolume;
-		data["ShortMarginRatioByMoney"] = task_data->ShortMarginRatioByMoney;
-		data["ShortMarginRatioByVolume"] = task_data->ShortMarginRatioByVolume;
-		data["ExchLongMarginRatioByMoney"] = task_data->ExchLongMarginRatioByMoney;
-		data["ExchLongMarginRatioByVolume"] = task_data->ExchLongMarginRatioByVolume;
-		data["ExchShortMarginRatioByMoney"] = task_data->ExchShortMarginRatioByMoney;
-		data["ExchShortMarginRatioByVolume"] = task_data->ExchShortMarginRatioByVolume;
-		data["NoLongMarginRatioByMoney"] = task_data->NoLongMarginRatioByMoney;
-		data["NoLongMarginRatioByVolume"] = task_data->NoLongMarginRatioByVolume;
-		data["NoShortMarginRatioByMoney"] = task_data->NoShortMarginRatioByMoney;
-		data["NoShortMarginRatioByVolume"] = task_data->NoShortMarginRatioByVolume;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExchangeMarginRateAdjust(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExchangeRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExchangeRateField *task_data = (CThostFtdcExchangeRateField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["FromCurrencyID"] = toUtf(task_data->FromCurrencyID);
-		data["FromCurrencyUnit"] = task_data->FromCurrencyUnit;
-		data["ToCurrencyID"] = toUtf(task_data->ToCurrencyID);
-		data["ExchangeRate"] = task_data->ExchangeRate;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExchangeRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQrySecAgentACIDMap(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcSecAgentACIDMapField *task_data = (CThostFtdcSecAgentACIDMapField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["BrokerSecAgentID"] = toUtf(task_data->BrokerSecAgentID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQrySecAgentACIDMap(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryProductExchRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcProductExchRateField *task_data = (CThostFtdcProductExchRateField*)task->task_data;
-		data["ProductID"] = toUtf(task_data->ProductID);
-		data["QuoteCurrencyID"] = toUtf(task_data->QuoteCurrencyID);
-		data["ExchangeRate"] = task_data->ExchangeRate;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryProductExchRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryProductGroup(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcProductGroupField *task_data = (CThostFtdcProductGroupField*)task->task_data;
-		data["ProductID"] = toUtf(task_data->ProductID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ProductGroupID"] = toUtf(task_data->ProductGroupID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryProductGroup(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryMMInstrumentCommissionRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcMMInstrumentCommissionRateField *task_data = (CThostFtdcMMInstrumentCommissionRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
-		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
-		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
-		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
-		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
-		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryMMInstrumentCommissionRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryMMOptionInstrCommRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcMMOptionInstrCommRateField *task_data = (CThostFtdcMMOptionInstrCommRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
-		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
-		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
-		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
-		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
-		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
-		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
-		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryMMOptionInstrCommRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInstrumentOrderCommRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInstrumentOrderCommRateField *task_data = (CThostFtdcInstrumentOrderCommRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["OrderCommByVolume"] = task_data->OrderCommByVolume;
-		data["OrderActionCommByVolume"] = task_data->OrderActionCommByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInstrumentOrderCommRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryOptionInstrTradeCost(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOptionInstrTradeCostField *task_data = (CThostFtdcOptionInstrTradeCostField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["FixedMargin"] = task_data->FixedMargin;
-		data["MiniMargin"] = task_data->MiniMargin;
-		data["Royalty"] = task_data->Royalty;
-		data["ExchFixedMargin"] = task_data->ExchFixedMargin;
-		data["ExchMiniMargin"] = task_data->ExchMiniMargin;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryOptionInstrTradeCost(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryOptionInstrCommRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOptionInstrCommRateField *task_data = (CThostFtdcOptionInstrCommRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
-		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
-		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
-		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
-		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
-		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
-		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
-		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryOptionInstrCommRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExecOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecOrderField *task_data = (CThostFtdcExecOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionType"] = task_data->ActionType;
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
-		data["CloseFlag"] = task_data->CloseFlag;
-		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ExecResult"] = task_data->ExecResult;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerExecOrderSeq"] = task_data->BrokerExecOrderSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExecOrder(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryForQuote(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcForQuoteField *task_data = (CThostFtdcForQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ForQuoteLocalID"] = toUtf(task_data->ForQuoteLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["ForQuoteStatus"] = task_data->ForQuoteStatus;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerForQutoSeq"] = task_data->BrokerForQutoSeq;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryForQuote(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryQuote(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcQuoteField *task_data = (CThostFtdcQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["AskPrice"] = task_data->AskPrice;
-		data["BidPrice"] = task_data->BidPrice;
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
-		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
-		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
-		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
-		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["QuoteStatus"] = task_data->QuoteStatus;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["AskOrderSysID"] = toUtf(task_data->AskOrderSysID);
-		data["BidOrderSysID"] = toUtf(task_data->BidOrderSysID);
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerQuoteSeq"] = task_data->BrokerQuoteSeq;
-		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
-		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
-		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryQuote(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryLock(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcLockField *task_data = (CThostFtdcLockField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["LockRef"] = toUtf(task_data->LockRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["LockType"] = task_data->LockType;
-		data["LockLocalID"] = toUtf(task_data->LockLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["LockSysID"] = toUtf(task_data->LockSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["LockStatus"] = task_data->LockStatus;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerLockSeq"] = task_data->BrokerLockSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryLock(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryLockPosition(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcLockPositionField *task_data = (CThostFtdcLockPositionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["Volume"] = task_data->Volume;
-		data["FrozenVolume"] = task_data->FrozenVolume;
-		data["TodayVolume"] = task_data->TodayVolume;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryLockPosition(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryETFOptionInstrCommRate(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcETFOptionInstrCommRateField *task_data = (CThostFtdcETFOptionInstrCommRateField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpenRatioByMoney"] = task_data->OpenRatioByMoney;
-		data["OpenRatioByVolume"] = task_data->OpenRatioByVolume;
-		data["CloseRatioByMoney"] = task_data->CloseRatioByMoney;
-		data["CloseRatioByVolume"] = task_data->CloseRatioByVolume;
-		data["CloseTodayRatioByMoney"] = task_data->CloseTodayRatioByMoney;
-		data["CloseTodayRatioByVolume"] = task_data->CloseTodayRatioByVolume;
-		data["StrikeRatioByMoney"] = task_data->StrikeRatioByMoney;
-		data["StrikeRatioByVolume"] = task_data->StrikeRatioByVolume;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["PosiDirection"] = task_data->PosiDirection;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryETFOptionInstrCommRate(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryLimitPosi(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcLimitPosiField *task_data = (CThostFtdcLimitPosiField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["TotalVolume"] = task_data->TotalVolume;
-		data["LongVolume"] = task_data->LongVolume;
-		data["OpenVolume"] = task_data->OpenVolume;
-		data["LongAmount"] = task_data->LongAmount;
-		data["TotalVolumeFrozen"] = task_data->TotalVolumeFrozen;
-		data["LongVolumeFrozen"] = task_data->LongVolumeFrozen;
-		data["OpenVolumeFrozen"] = task_data->OpenVolumeFrozen;
-		data["LongAmountFrozen"] = task_data->LongAmountFrozen;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryLimitPosi(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryInvestorLevel(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInvestorLevelField *task_data = (CThostFtdcInvestorLevelField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["LevelType"] = task_data->LevelType;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInvestorLevel(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExecFreeze(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecFreezeField *task_data = (CThostFtdcExecFreezeField*)task->task_data;
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["OptionsType"] = task_data->OptionsType;
-		data["Volume"] = task_data->Volume;
-		data["FrozenAmount"] = task_data->FrozenAmount;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExecFreeze(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryLimitAmount(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcLimitAmountField *task_data = (CThostFtdcLimitAmountField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["LongAmount"] = task_data->LongAmount;
-		data["LongAmountFrozen"] = task_data->LongAmountFrozen;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryLimitAmount(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryCombInstrumentGuard(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCombInstrumentGuardField *task_data = (CThostFtdcCombInstrumentGuardField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["GuarantRatio"] = task_data->GuarantRatio;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryCombInstrumentGuard(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryCombAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCombActionField *task_data = (CThostFtdcCombActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["CombActionRef"] = toUtf(task_data->CombActionRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Direction"] = task_data->Direction;
-		data["Volume"] = task_data->Volume;
-		data["CombDirection"] = task_data->CombDirection;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["ActionStatus"] = task_data->ActionStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryCombAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTransferSerial(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTransferSerialField *task_data = (CThostFtdcTransferSerialField*)task->task_data;
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["SessionID"] = task_data->SessionID;
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BankAccType"] = task_data->BankAccType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["FutureAccType"] = task_data->FutureAccType;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["AvailabilityFlag"] = task_data->AvailabilityFlag;
-		data["OperatorCode"] = toUtf(task_data->OperatorCode);
-		data["BankNewAccount"] = toUtf(task_data->BankNewAccount);
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTransferSerial(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryAccountregister(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcAccountregisterField *task_data = (CThostFtdcAccountregisterField*)task->task_data;
-		data["TradeDay"] = toUtf(task_data->TradeDay);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["OpenOrDestroy"] = task_data->OpenOrDestroy;
-		data["RegDate"] = toUtf(task_data->RegDate);
-		data["OutDate"] = toUtf(task_data->OutDate);
-		data["TID"] = task_data->TID;
-		data["CustType"] = task_data->CustType;
-		data["BankAccType"] = task_data->BankAccType;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryAccountregister(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspError(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspError(error, task->task_id, task->task_last);
-};
-
-void TdApi::processRtnOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOrderField *task_data = (CThostFtdcOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["OrderSource"] = task_data->OrderSource;
-		data["OrderStatus"] = task_data->OrderStatus;
-		data["OrderType"] = task_data->OrderType;
-		data["VolumeTraded"] = task_data->VolumeTraded;
-		data["VolumeTotal"] = task_data->VolumeTotal;
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["ActiveTime"] = toUtf(task_data->ActiveTime);
-		data["SuspendTime"] = toUtf(task_data->SuspendTime);
-		data["UpdateTime"] = toUtf(task_data->UpdateTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
-		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
-		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnOrder(data);
-};
-
-void TdApi::processRtnTrade(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradeField *task_data = (CThostFtdcTradeField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["TradeID"] = toUtf(task_data->TradeID);
-		data["Direction"] = task_data->Direction;
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["TradingRole"] = task_data->TradingRole;
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["Price"] = task_data->Price;
-		data["Volume"] = task_data->Volume;
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["TradeType"] = task_data->TradeType;
-		data["PriceSource"] = task_data->PriceSource;
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
-		data["TradeSource"] = task_data->TradeSource;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		delete task_data;
-	}
-	this->onRtnTrade(data);
-};
-
-void TdApi::processErrRtnOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputOrderField *task_data = (CThostFtdcInputOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnOrderInsert(data, error);
-};
-
-void TdApi::processErrRtnOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOrderActionField *task_data = (CThostFtdcOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeChange"] = task_data->VolumeChange;
-		data["ActionDate"] = toUtf(task_data->ActionDate);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OrderActionStatus"] = task_data->OrderActionStatus;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnOrderAction(data, error);
-};
-
-void TdApi::processRtnInstrumentStatus(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInstrumentStatusField *task_data = (CThostFtdcInstrumentStatusField*)task->task_data;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["SettlementGroupID"] = toUtf(task_data->SettlementGroupID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["InstrumentStatus"] = task_data->InstrumentStatus;
-		data["TradingSegmentSN"] = task_data->TradingSegmentSN;
-		data["EnterTime"] = toUtf(task_data->EnterTime);
-		data["EnterReason"] = task_data->EnterReason;
-		delete task_data;
-	}
-	this->onRtnInstrumentStatus(data);
-};
-
-void TdApi::processRtnBulletin(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcBulletinField *task_data = (CThostFtdcBulletinField*)task->task_data;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["BulletinID"] = task_data->BulletinID;
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["NewsType"] = toUtf(task_data->NewsType);
-		data["NewsUrgency"] = task_data->NewsUrgency;
-		data["SendTime"] = toUtf(task_data->SendTime);
-		data["Abstract"] = toUtf(task_data->Abstract);
-		data["ComeFrom"] = toUtf(task_data->ComeFrom);
-		data["Content"] = toUtf(task_data->Content);
-		data["URLLink"] = toUtf(task_data->URLLink);
-		data["MarketID"] = toUtf(task_data->MarketID);
-		delete task_data;
-	}
-	this->onRtnBulletin(data);
-};
-
-void TdApi::processRtnTradingNotice(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradingNoticeInfoField *task_data = (CThostFtdcTradingNoticeInfoField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["SendTime"] = toUtf(task_data->SendTime);
-		data["FieldContent"] = toUtf(task_data->FieldContent);
-		data["SequenceSeries"] = task_data->SequenceSeries;
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	this->onRtnTradingNotice(data);
-};
-
-void TdApi::processRtnErrorConditionalOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcErrorConditionalOrderField *task_data = (CThostFtdcErrorConditionalOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["OrderLocalID"] = toUtf(task_data->OrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["OrderSource"] = task_data->OrderSource;
-		data["OrderStatus"] = task_data->OrderStatus;
-		data["OrderType"] = task_data->OrderType;
-		data["VolumeTraded"] = task_data->VolumeTraded;
-		data["VolumeTotal"] = task_data->VolumeTotal;
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["ActiveTime"] = toUtf(task_data->ActiveTime);
-		data["SuspendTime"] = toUtf(task_data->SuspendTime);
-		data["UpdateTime"] = toUtf(task_data->UpdateTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ActiveTraderID"] = toUtf(task_data->ActiveTraderID);
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerOrderSeq"] = task_data->BrokerOrderSeq;
-		data["RelativeOrderSysID"] = toUtf(task_data->RelativeOrderSysID);
-		data["ZCETotalTradedVolume"] = task_data->ZCETotalTradedVolume;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnErrorConditionalOrder(data);
-};
-
-void TdApi::processRtnExecOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecOrderField *task_data = (CThostFtdcExecOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionType"] = task_data->ActionType;
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
-		data["CloseFlag"] = task_data->CloseFlag;
-		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ExecResult"] = task_data->ExecResult;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerExecOrderSeq"] = task_data->BrokerExecOrderSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnExecOrder(data);
-};
-
-void TdApi::processErrRtnExecOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecOrderField *task_data = (CThostFtdcInputExecOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OffsetFlag"] = task_data->OffsetFlag;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionType"] = task_data->ActionType;
-		data["PosiDirection"] = task_data->PosiDirection;
-		data["ReservePositionFlag"] = task_data->ReservePositionFlag;
-		data["CloseFlag"] = task_data->CloseFlag;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnExecOrderInsert(data, error);
-};
-
-void TdApi::processErrRtnExecOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecOrderActionField *task_data = (CThostFtdcExecOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExecOrderActionRef"] = task_data->ExecOrderActionRef;
-		data["ExecOrderRef"] = toUtf(task_data->ExecOrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExecOrderSysID"] = toUtf(task_data->ExecOrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["ActionDate"] = toUtf(task_data->ActionDate);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["ExecOrderLocalID"] = toUtf(task_data->ExecOrderLocalID);
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OrderActionStatus"] = task_data->OrderActionStatus;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ActionType"] = task_data->ActionType;
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnExecOrderAction(data, error);
-};
-
-void TdApi::processErrRtnForQuoteInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputForQuoteField *task_data = (CThostFtdcInputForQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ForQuoteRef"] = toUtf(task_data->ForQuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnForQuoteInsert(data, error);
-};
-
-void TdApi::processRtnQuote(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcQuoteField *task_data = (CThostFtdcQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["AskPrice"] = task_data->AskPrice;
-		data["BidPrice"] = task_data->BidPrice;
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
-		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
-		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
-		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
-		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["QuoteStatus"] = task_data->QuoteStatus;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["AskOrderSysID"] = toUtf(task_data->AskOrderSysID);
-		data["BidOrderSysID"] = toUtf(task_data->BidOrderSysID);
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerQuoteSeq"] = task_data->BrokerQuoteSeq;
-		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
-		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
-		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnQuote(data);
-};
-
-void TdApi::processErrRtnQuoteInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputQuoteField *task_data = (CThostFtdcInputQuoteField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["AskPrice"] = task_data->AskPrice;
-		data["BidPrice"] = task_data->BidPrice;
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["AskOffsetFlag"] = task_data->AskOffsetFlag;
-		data["BidOffsetFlag"] = task_data->BidOffsetFlag;
-		data["AskHedgeFlag"] = task_data->AskHedgeFlag;
-		data["BidHedgeFlag"] = task_data->BidHedgeFlag;
-		data["AskOrderRef"] = toUtf(task_data->AskOrderRef);
-		data["BidOrderRef"] = toUtf(task_data->BidOrderRef);
-		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnQuoteInsert(data, error);
-};
-
-void TdApi::processErrRtnQuoteAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcQuoteActionField *task_data = (CThostFtdcQuoteActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["QuoteActionRef"] = task_data->QuoteActionRef;
-		data["QuoteRef"] = toUtf(task_data->QuoteRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["QuoteSysID"] = toUtf(task_data->QuoteSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["ActionDate"] = toUtf(task_data->ActionDate);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["QuoteLocalID"] = toUtf(task_data->QuoteLocalID);
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OrderActionStatus"] = task_data->OrderActionStatus;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["AskVolume"] = task_data->AskVolume;
-		data["BidVolume"] = task_data->BidVolume;
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnQuoteAction(data, error);
-};
-
-void TdApi::processRtnForQuoteRsp(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcForQuoteRspField *task_data = (CThostFtdcForQuoteRspField*)task->task_data;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ForQuoteSysID"] = toUtf(task_data->ForQuoteSysID);
-		data["ForQuoteTime"] = toUtf(task_data->ForQuoteTime);
-		data["ActionDay"] = toUtf(task_data->ActionDay);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		delete task_data;
-	}
-	this->onRtnForQuoteRsp(data);
-};
-
-void TdApi::processRtnCFMMCTradingAccountToken(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCFMMCTradingAccountTokenField *task_data = (CThostFtdcCFMMCTradingAccountTokenField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["KeyID"] = task_data->KeyID;
-		data["Token"] = toUtf(task_data->Token);
-		delete task_data;
-	}
-	this->onRtnCFMMCTradingAccountToken(data);
-};
-
-void TdApi::processRtnLock(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcLockField *task_data = (CThostFtdcLockField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["LockRef"] = toUtf(task_data->LockRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["LockType"] = task_data->LockType;
-		data["LockLocalID"] = toUtf(task_data->LockLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["LockSysID"] = toUtf(task_data->LockSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["LockStatus"] = task_data->LockStatus;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerLockSeq"] = task_data->BrokerLockSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnLock(data);
-};
-
-void TdApi::processErrRtnLockInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputLockField *task_data = (CThostFtdcInputLockField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["LockRef"] = toUtf(task_data->LockRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["LockType"] = task_data->LockType;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnLockInsert(data, error);
-};
-
-void TdApi::processErrRtnBatchOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcBatchOrderActionField *task_data = (CThostFtdcBatchOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ActionDate"] = toUtf(task_data->ActionDate);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OrderActionStatus"] = task_data->OrderActionStatus;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnBatchOrderAction(data, error);
-};
-
-void TdApi::processRtnCombAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCombActionField *task_data = (CThostFtdcCombActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["CombActionRef"] = toUtf(task_data->CombActionRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Direction"] = task_data->Direction;
-		data["Volume"] = task_data->Volume;
-		data["CombDirection"] = task_data->CombDirection;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["ExchangeInstID"] = toUtf(task_data->ExchangeInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["ActionStatus"] = task_data->ActionStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnCombAction(data);
-};
-
-void TdApi::processErrRtnCombActionInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputCombActionField *task_data = (CThostFtdcInputCombActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["CombActionRef"] = toUtf(task_data->CombActionRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Direction"] = task_data->Direction;
-		data["Volume"] = task_data->Volume;
-		data["CombDirection"] = task_data->CombDirection;
-		data["HedgeFlag"] = task_data->HedgeFlag;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnCombActionInsert(data, error);
-};
-
-void TdApi::processRspQryContractBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcContractBankField *task_data = (CThostFtdcContractBankField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBrchID"] = toUtf(task_data->BankBrchID);
-		data["BankName"] = toUtf(task_data->BankName);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryContractBank(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryParkedOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcParkedOrderField *task_data = (CThostFtdcParkedOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["OrderPriceType"] = task_data->OrderPriceType;
-		data["Direction"] = task_data->Direction;
-		data["CombOffsetFlag"] = toUtf(task_data->CombOffsetFlag);
-		data["CombHedgeFlag"] = toUtf(task_data->CombHedgeFlag);
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeTotalOriginal"] = task_data->VolumeTotalOriginal;
-		data["TimeCondition"] = task_data->TimeCondition;
-		data["GTDDate"] = toUtf(task_data->GTDDate);
-		data["VolumeCondition"] = task_data->VolumeCondition;
-		data["MinVolume"] = task_data->MinVolume;
-		data["ContingentCondition"] = task_data->ContingentCondition;
-		data["StopPrice"] = task_data->StopPrice;
-		data["ForceCloseReason"] = task_data->ForceCloseReason;
-		data["IsAutoSuspend"] = task_data->IsAutoSuspend;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["RequestID"] = task_data->RequestID;
-		data["UserForceClose"] = task_data->UserForceClose;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParkedOrderID"] = toUtf(task_data->ParkedOrderID);
-		data["UserType"] = task_data->UserType;
-		data["Status"] = task_data->Status;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["IsSwapOrder"] = task_data->IsSwapOrder;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["ComTradeID"] = toUtf(task_data->ComTradeID);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryParkedOrder(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryParkedOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcParkedOrderActionField *task_data = (CThostFtdcParkedOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OrderActionRef"] = task_data->OrderActionRef;
-		data["OrderRef"] = toUtf(task_data->OrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["OrderSysID"] = toUtf(task_data->OrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["LimitPrice"] = task_data->LimitPrice;
-		data["VolumeChange"] = task_data->VolumeChange;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["ParkedOrderActionID"] = toUtf(task_data->ParkedOrderActionID);
-		data["UserType"] = task_data->UserType;
-		data["Status"] = task_data->Status;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryParkedOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryTradingNotice(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcTradingNoticeField *task_data = (CThostFtdcTradingNoticeField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorRange"] = task_data->InvestorRange;
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["SequenceSeries"] = task_data->SequenceSeries;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["SendTime"] = toUtf(task_data->SendTime);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FieldContent"] = toUtf(task_data->FieldContent);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryTradingNotice(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryBrokerTradingParams(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcBrokerTradingParamsField *task_data = (CThostFtdcBrokerTradingParamsField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["MarginPriceType"] = task_data->MarginPriceType;
-		data["Algorithm"] = task_data->Algorithm;
-		data["AvailIncludeCloseProfit"] = task_data->AvailIncludeCloseProfit;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["OptionRoyaltyPriceType"] = task_data->OptionRoyaltyPriceType;
-		data["AccountID"] = toUtf(task_data->AccountID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryBrokerTradingParams(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryBrokerTradingAlgos(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcBrokerTradingAlgosField *task_data = (CThostFtdcBrokerTradingAlgosField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InstrumentID"] = toUtf(task_data->InstrumentID);
-		data["HandlePositionAlgoID"] = task_data->HandlePositionAlgoID;
-		data["FindMarginRateAlgoID"] = task_data->FindMarginRateAlgoID;
-		data["HandleTradingAccountAlgoID"] = task_data->HandleTradingAccountAlgoID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryBrokerTradingAlgos(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQueryCFMMCTradingAccountToken(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcQueryCFMMCTradingAccountTokenField *task_data = (CThostFtdcQueryCFMMCTradingAccountTokenField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQueryCFMMCTradingAccountToken(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRtnFromBankToFutureByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspTransferField *task_data = (CThostFtdcRspTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnFromBankToFutureByBank(data);
-};
-
-void TdApi::processRtnFromFutureToBankByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspTransferField *task_data = (CThostFtdcRspTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnFromFutureToBankByBank(data);
-};
-
-void TdApi::processRtnRepealFromBankToFutureByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromBankToFutureByBank(data);
-};
-
-void TdApi::processRtnRepealFromFutureToBankByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromFutureToBankByBank(data);
-};
-
-void TdApi::processRtnFromBankToFutureByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspTransferField *task_data = (CThostFtdcRspTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnFromBankToFutureByFuture(data);
-};
-
-void TdApi::processRtnFromFutureToBankByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspTransferField *task_data = (CThostFtdcRspTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnFromFutureToBankByFuture(data);
-};
-
-void TdApi::processRtnRepealFromBankToFutureByFutureManual(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromBankToFutureByFutureManual(data);
-};
-
-void TdApi::processRtnRepealFromFutureToBankByFutureManual(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromFutureToBankByFutureManual(data);
-};
-
-void TdApi::processRtnQueryBankBalanceByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcNotifyQueryAccountField *task_data = (CThostFtdcNotifyQueryAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["InstallID"] = task_data->InstallID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["BankUseAmount"] = task_data->BankUseAmount;
-		data["BankFetchAmount"] = task_data->BankFetchAmount;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnQueryBankBalanceByFuture(data);
-};
-
-void TdApi::processErrRtnBankToFutureByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqTransferField *task_data = (CThostFtdcReqTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnBankToFutureByFuture(data, error);
-};
-
-void TdApi::processErrRtnFutureToBankByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqTransferField *task_data = (CThostFtdcReqTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnFutureToBankByFuture(data, error);
-};
-
-void TdApi::processErrRtnRepealBankToFutureByFutureManual(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqRepealField *task_data = (CThostFtdcReqRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnRepealBankToFutureByFutureManual(data, error);
-};
-
-void TdApi::processErrRtnRepealFutureToBankByFutureManual(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqRepealField *task_data = (CThostFtdcReqRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnRepealFutureToBankByFutureManual(data, error);
-};
-
-void TdApi::processErrRtnQueryBankBalanceByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqQueryAccountField *task_data = (CThostFtdcReqQueryAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["InstallID"] = task_data->InstallID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnQueryBankBalanceByFuture(data, error);
-};
-
-void TdApi::processRtnRepealFromBankToFutureByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromBankToFutureByFuture(data);
-};
-
-void TdApi::processRtnRepealFromFutureToBankByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRspRepealField *task_data = (CThostFtdcRspRepealField*)task->task_data;
-		data["RepealTimeInterval"] = task_data->RepealTimeInterval;
-		data["RepealedTimes"] = task_data->RepealedTimes;
-		data["BankRepealFlag"] = task_data->BankRepealFlag;
-		data["BrokerRepealFlag"] = task_data->BrokerRepealFlag;
-		data["PlateRepealSerial"] = task_data->PlateRepealSerial;
-		data["BankRepealSerial"] = toUtf(task_data->BankRepealSerial);
-		data["FutureRepealSerial"] = task_data->FutureRepealSerial;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnRepealFromFutureToBankByFuture(data);
-};
-
-void TdApi::processRspFromBankToFutureByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqTransferField *task_data = (CThostFtdcReqTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspFromBankToFutureByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspFromFutureToBankByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqTransferField *task_data = (CThostFtdcReqTransferField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["TradeAmount"] = task_data->TradeAmount;
-		data["FutureFetchAmount"] = task_data->FutureFetchAmount;
-		data["FeePayFlag"] = task_data->FeePayFlag;
-		data["CustFee"] = task_data->CustFee;
-		data["BrokerFee"] = task_data->BrokerFee;
-		data["Message"] = toUtf(task_data->Message);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		data["TransferStatus"] = task_data->TransferStatus;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspFromFutureToBankByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQueryBankAccountMoneyByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqQueryAccountField *task_data = (CThostFtdcReqQueryAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["CustType"] = task_data->CustType;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["InstallID"] = task_data->InstallID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQueryBankAccountMoneyByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRtnOpenAccountByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcOpenAccountField *task_data = (CThostFtdcOpenAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["CashExchangeCode"] = task_data->CashExchangeCode;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["TID"] = task_data->TID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["SecDaBeBl"] = task_data->SecDaBeBl;
-		data["BankChal"] = task_data->BankChal;
-		delete task_data;
-	}
-	this->onRtnOpenAccountByBank(data);
-};
-
-void TdApi::processRtnCancelAccountByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcCancelAccountField *task_data = (CThostFtdcCancelAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["CashExchangeCode"] = task_data->CashExchangeCode;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["TID"] = task_data->TID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["SecDaBeBl"] = task_data->SecDaBeBl;
-		data["BankChal"] = task_data->BankChal;
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnCancelAccountByBank(data);
-};
-
-void TdApi::processRtnChangeAccountByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcChangeAccountField *task_data = (CThostFtdcChangeAccountField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["NewBankAccount"] = toUtf(task_data->NewBankAccount);
-		data["NewBankPassWord"] = toUtf(task_data->NewBankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["BankAccType"] = task_data->BankAccType;
-		data["InstallID"] = task_data->InstallID;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["TID"] = task_data->TID;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnChangeAccountByBank(data);
-};
-
-void TdApi::processRtnResOpenAccConfirmTpdByBank(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcResOpenAccConfirmTpdField *task_data = (CThostFtdcResOpenAccConfirmTpdField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["BankAccType"] = task_data->BankAccType;
-		data["InstallID"] = task_data->InstallID;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["CashExchangeCode"] = task_data->CashExchangeCode;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["TID"] = task_data->TID;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		delete task_data;
-	}
-	this->onRtnResOpenAccConfirmTpdByBank(data);
-};
-
-void TdApi::processRspReserveOpenAccountTpdByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqReserveOpenAccountTpdField *task_data = (CThostFtdcReqReserveOpenAccountTpdField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["CashExchangeCode"] = task_data->CashExchangeCode;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["TID"] = task_data->TID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["SecDaBeBl"] = task_data->SecDaBeBl;
-		data["BankChal"] = task_data->BankChal;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspReserveOpenAccountTpdByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspSecuritiesDepositInterestByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqSecuritiesDepositInterestField *task_data = (CThostFtdcReqSecuritiesDepositInterestField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["CustomerName"] = toUtf(task_data->CustomerName);
-		data["IdCardType"] = task_data->IdCardType;
-		data["IdentifiedCardNo"] = toUtf(task_data->IdentifiedCardNo);
-		data["Gender"] = task_data->Gender;
-		data["CountryCode"] = toUtf(task_data->CountryCode);
-		data["CustType"] = task_data->CustType;
-		data["Address"] = toUtf(task_data->Address);
-		data["ZipCode"] = toUtf(task_data->ZipCode);
-		data["Telephone"] = toUtf(task_data->Telephone);
-		data["MobilePhone"] = toUtf(task_data->MobilePhone);
-		data["Fax"] = toUtf(task_data->Fax);
-		data["EMail"] = toUtf(task_data->EMail);
-		data["MoneyAccountStatus"] = task_data->MoneyAccountStatus;
-		data["BankAccount"] = toUtf(task_data->BankAccount);
-		data["BankPassWord"] = toUtf(task_data->BankPassWord);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["Password"] = toUtf(task_data->Password);
-		data["InstallID"] = task_data->InstallID;
-		data["FutureSerial"] = task_data->FutureSerial;
-		data["VerifyCertNoFlag"] = task_data->VerifyCertNoFlag;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["CashExchangeCode"] = task_data->CashExchangeCode;
-		data["Digest"] = toUtf(task_data->Digest);
-		data["BankAccType"] = task_data->BankAccType;
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BankSecuAccType"] = task_data->BankSecuAccType;
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["BankSecuAcc"] = toUtf(task_data->BankSecuAcc);
-		data["BankPwdFlag"] = task_data->BankPwdFlag;
-		data["SecuPwdFlag"] = task_data->SecuPwdFlag;
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["TID"] = task_data->TID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["DepositInterest"] = task_data->DepositInterest;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspSecuritiesDepositInterestByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspDayEndFileReadyByFuture(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcReqDayEndFileReadyField *task_data = (CThostFtdcReqDayEndFileReadyField*)task->task_data;
-		data["TradeCode"] = toUtf(task_data->TradeCode);
-		data["BankID"] = toUtf(task_data->BankID);
-		data["BankBranchID"] = toUtf(task_data->BankBranchID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["BrokerBranchID"] = toUtf(task_data->BrokerBranchID);
-		data["TradeDate"] = toUtf(task_data->TradeDate);
-		data["TradeTime"] = toUtf(task_data->TradeTime);
-		data["BankSerial"] = toUtf(task_data->BankSerial);
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["PlateSerial"] = task_data->PlateSerial;
-		data["LastFragment"] = task_data->LastFragment;
-		data["SessionID"] = task_data->SessionID;
-		data["FileBusinessCode"] = task_data->FileBusinessCode;
-		data["InstallID"] = task_data->InstallID;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Digest"] = toUtf(task_data->Digest);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["DeviceID"] = toUtf(task_data->DeviceID);
-		data["BrokerIDByBank"] = toUtf(task_data->BrokerIDByBank);
-		data["OperNo"] = toUtf(task_data->OperNo);
-		data["RequestID"] = task_data->RequestID;
-		data["TID"] = task_data->TID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspDayEndFileReadyByFuture(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspExecCombineOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecCombineOrderField *task_data = (CThostFtdcInputExecCombineOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
-		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["ActionType"] = task_data->ActionType;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspExecCombineOrderInsert(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspExecCombineOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecCombineOrderActionField *task_data = (CThostFtdcInputExecCombineOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExecCombineOrderActionRef"] = task_data->ExecCombineOrderActionRef;
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspExecCombineOrderAction(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryExecCombineOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecCombineOrderField *task_data = (CThostFtdcExecCombineOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
-		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["ActionType"] = task_data->ActionType;
-		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
-		data["ExchangeCallInstID"] = toUtf(task_data->ExchangeCallInstID);
-		data["ExchangePutInstID"] = toUtf(task_data->ExchangePutInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ExecResult"] = task_data->ExecResult;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerExecCombineOrderSeq"] = task_data->BrokerExecCombineOrderSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryExecCombineOrder(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processErrRtnExecCombineOrderAction(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecCombineOrderActionField *task_data = (CThostFtdcExecCombineOrderActionField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ExecCombineOrderActionRef"] = task_data->ExecCombineOrderActionRef;
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["RequestID"] = task_data->RequestID;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
-		data["ActionFlag"] = task_data->ActionFlag;
-		data["ActionDate"] = toUtf(task_data->ActionDate);
-		data["ActionTime"] = toUtf(task_data->ActionTime);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
-		data["ActionLocalID"] = toUtf(task_data->ActionLocalID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["OrderActionStatus"] = task_data->OrderActionStatus;
-		data["UserID"] = toUtf(task_data->UserID);
-		data["ActionType"] = task_data->ActionType;
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
-		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnExecCombineOrderAction(data, error);
-};
-
-void TdApi::processErrRtnExecCombineOrderInsert(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputExecCombineOrderField *task_data = (CThostFtdcInputExecCombineOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
-		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["ActionType"] = task_data->ActionType;
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onErrRtnExecCombineOrderInsert(data, error);
-};
-
-void TdApi::processRtnExecCombineOrder(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcExecCombineOrderField *task_data = (CThostFtdcExecCombineOrderField*)task->task_data;
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["CallInstrumentID"] = toUtf(task_data->CallInstrumentID);
-		data["PutInstrumentID"] = toUtf(task_data->PutInstrumentID);
-		data["ExecCombineOrderRef"] = toUtf(task_data->ExecCombineOrderRef);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["Volume"] = task_data->Volume;
-		data["RequestID"] = task_data->RequestID;
-		data["BusinessUnit"] = toUtf(task_data->BusinessUnit);
-		data["ActionType"] = task_data->ActionType;
-		data["ExecCombineOrderLocalID"] = toUtf(task_data->ExecCombineOrderLocalID);
-		data["ExchangeID"] = toUtf(task_data->ExchangeID);
-		data["ParticipantID"] = toUtf(task_data->ParticipantID);
-		data["ClientID"] = toUtf(task_data->ClientID);
-		data["UnderlyingInstrID"] = toUtf(task_data->UnderlyingInstrID);
-		data["ExchangeCallInstID"] = toUtf(task_data->ExchangeCallInstID);
-		data["ExchangePutInstID"] = toUtf(task_data->ExchangePutInstID);
-		data["TraderID"] = toUtf(task_data->TraderID);
-		data["InstallID"] = task_data->InstallID;
-		data["OrderSubmitStatus"] = task_data->OrderSubmitStatus;
-		data["NotifySequence"] = task_data->NotifySequence;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["ExecCombineOrderSysID"] = toUtf(task_data->ExecCombineOrderSysID);
-		data["InsertDate"] = toUtf(task_data->InsertDate);
-		data["InsertTime"] = toUtf(task_data->InsertTime);
-		data["CancelTime"] = toUtf(task_data->CancelTime);
-		data["ExecResult"] = task_data->ExecResult;
-		data["ClearingPartID"] = toUtf(task_data->ClearingPartID);
-		data["SequenceNo"] = task_data->SequenceNo;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["UserProductInfo"] = toUtf(task_data->UserProductInfo);
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["ActiveUserID"] = toUtf(task_data->ActiveUserID);
-		data["BrokerExecCombineOrderSeq"] = task_data->BrokerExecCombineOrderSeq;
-		data["BranchID"] = toUtf(task_data->BranchID);
-		data["InvestUnitID"] = toUtf(task_data->InvestUnitID);
-		data["AccountID"] = toUtf(task_data->AccountID);
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["reserve1"] = toUtf(task_data->reserve1);
-		data["MacAddress"] = toUtf(task_data->MacAddress);
-		data["OwnerType"] = toUtf(task_data->OwnerType);
-		data["LoginPBU"] = toUtf(task_data->LoginPBU);
-		data["IPAddress"] = toUtf(task_data->IPAddress);
-		delete task_data;
-	}
-	this->onRtnExecCombineOrder(data);
-};
-
-void TdApi::processRspInternalTransfer(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInputInternalTransferField *task_data = (CThostFtdcInputInternalTransferField*)task->task_data;
-		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpPassWord"] = toUtf(task_data->OpPassWord);
-		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
-		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
-		data["FuPassWord"] = toUtf(task_data->FuPassWord);
-		data["Amount"] = task_data->Amount;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Direction"] = task_data->Direction;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspInternalTransfer(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRtnInternalTransfer(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcRtnInternalTransferField *task_data = (CThostFtdcRtnInternalTransferField*)task->task_data;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpPassWord"] = toUtf(task_data->OpPassWord);
-		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
-		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
-		data["FuPassWord"] = toUtf(task_data->FuPassWord);
-		data["Amount"] = task_data->Amount;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Direction"] = task_data->Direction;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["DepositSeqNo"] = toUtf(task_data->DepositSeqNo);
-		data["TransferReqTime"] = toUtf(task_data->TransferReqTime);
-		data["TransferRspTime"] = toUtf(task_data->TransferRspTime);
-		data["FundServerRedoFlag"] = task_data->FundServerRedoFlag;
-		data["Status"] = task_data->Status;
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["FuStatus"] = task_data->FuStatus;
-		data["FuStatusMsg"] = toUtf(task_data->FuStatusMsg);
-		data["InstallID"] = task_data->InstallID;
-		delete task_data;
-	}
-	this->onRtnInternalTransfer(data);
-};
-
-void TdApi::processRspQryInternalTransfer(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcInternalTransferField *task_data = (CThostFtdcInternalTransferField*)task->task_data;
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["InternalTransferRef"] = toUtf(task_data->InternalTransferRef);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["OpPassWord"] = toUtf(task_data->OpPassWord);
-		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
-		data["FuInvestorID"] = toUtf(task_data->FuInvestorID);
-		data["FuPassWord"] = toUtf(task_data->FuPassWord);
-		data["Amount"] = task_data->Amount;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["Direction"] = task_data->Direction;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["DepositSeqNo"] = toUtf(task_data->DepositSeqNo);
-		data["TransferReqTime"] = toUtf(task_data->TransferReqTime);
-		data["TransferRspTime"] = toUtf(task_data->TransferRspTime);
-		data["FundServerRedoFlag"] = task_data->FundServerRedoFlag;
-		data["Status"] = task_data->Status;
-		data["StatusMsg"] = toUtf(task_data->StatusMsg);
-		data["FuStatus"] = task_data->FuStatus;
-		data["FuStatusMsg"] = toUtf(task_data->FuStatusMsg);
-		data["InstallID"] = task_data->InstallID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryInternalTransfer(data, error, task->task_id, task->task_last);
-};
-
-void TdApi::processRspQryFutureTradingAccount(Task *task)
-{
-	gil_scoped_acquire acquire;
-	dict data;
-	if (task->task_data)
-	{
-		CThostFtdcNtfQryFutureTradingAccountField *task_data = (CThostFtdcNtfQryFutureTradingAccountField*)task->task_data;
-		data["FuBrokerID"] = toUtf(task_data->FuBrokerID);
-		data["FuAccountID"] = toUtf(task_data->FuAccountID);
-		data["Deposit"] = task_data->Deposit;
-		data["Withdraw"] = task_data->Withdraw;
-		data["Available"] = task_data->Available;
-		data["WithdrawQuota"] = task_data->WithdrawQuota;
-		data["Reserve"] = task_data->Reserve;
-		data["TradingDay"] = toUtf(task_data->TradingDay);
-		data["SettlementID"] = task_data->SettlementID;
-		data["CurrencyID"] = toUtf(task_data->CurrencyID);
-		data["BrokerID"] = toUtf(task_data->BrokerID);
-		data["UserID"] = toUtf(task_data->UserID);
-		data["InvestorID"] = toUtf(task_data->InvestorID);
-		data["ErrorID"] = task_data->ErrorID;
-		data["ErrorMsg"] = toUtf(task_data->ErrorMsg);
-		data["FrontID"] = task_data->FrontID;
-		data["SessionID"] = task_data->SessionID;
-		data["RequestID"] = task_data->RequestID;
-		delete task_data;
-	}
-	dict error;
-	if (task->task_error)
-	{
-		CThostFtdcRspInfoField *task_error = (CThostFtdcRspInfoField*)task->task_error;
-		error["ErrorID"] = task_error->ErrorID;
-		error["ErrorMsg"] = toUtf(task_error->ErrorMsg);
-		delete task_error;
-	}
-	this->onRspQryFutureTradingAccount(data, error, task->task_id, task->task_last);
-};
-
-
 ///-------------------------------------------------------------------------------------
 ///主动函数
 ///-------------------------------------------------------------------------------------
@@ -9114,6 +9194,12 @@ void TdApi::createFtdcTraderApi(string pszFlowPath)
 {
 	this->api = CThostFtdcTraderApi::CreateFtdcTraderApi(pszFlowPath.c_str());
 	this->api->RegisterSpi(this);
+};
+
+string TdApi::getApiVersion()
+{
+	string version = this->api->GetApiVersion();
+	return version;
 };
 
 void TdApi::release()
@@ -9163,13 +9249,27 @@ string TdApi::getTradingDay()
 	return day;
 };
 
-
 void TdApi::registerFront(string pszFrontAddress)
 {
 	this->api->RegisterFront((char*)pszFrontAddress.c_str());
 };
 
-int TdApi::reqAuthenticate(const dict &req, int reqid)
+void TdApi::registerNameServer(string pszNsAddress)
+{
+	this->api->RegisterNameServer((char*)pszNsAddress.c_str());
+};
+
+void TdApi::registerFensUserInfo(const dict& req)
+{
+	CThostFtdcFensUserInfoField myreq = CThostFtdcFensUserInfoField();
+	memset(&myreq, 0, sizeof(myreq));
+	getString(req, "BrokerID", myreq.BrokerID);
+	getString(req, "UserID", myreq.UserID);
+	getChar(req, "LoginMode", &myreq.LoginMode);
+	this->api->RegisterFensUserInfo(&myreq);
+};
+
+int TdApi::reqAuthenticate(const dict& req, int reqid)
 {
 	CThostFtdcReqAuthenticateField myreq = CThostFtdcReqAuthenticateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9182,7 +9282,7 @@ int TdApi::reqAuthenticate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqUserLogin(const dict &req, int reqid)
+int TdApi::reqUserLogin(const dict& req, int reqid)
 {
 	CThostFtdcReqUserLoginField myreq = CThostFtdcReqUserLoginField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9203,7 +9303,7 @@ int TdApi::reqUserLogin(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqUserLogout(const dict &req, int reqid)
+int TdApi::reqUserLogout(const dict& req, int reqid)
 {
 	CThostFtdcUserLogoutField myreq = CThostFtdcUserLogoutField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9213,7 +9313,7 @@ int TdApi::reqUserLogout(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqUserPasswordUpdate(const dict &req, int reqid)
+int TdApi::reqUserPasswordUpdate(const dict& req, int reqid)
 {
 	CThostFtdcUserPasswordUpdateField myreq = CThostFtdcUserPasswordUpdateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9226,7 +9326,7 @@ int TdApi::reqUserPasswordUpdate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqTradingAccountPasswordUpdate(const dict &req, int reqid)
+int TdApi::reqTradingAccountPasswordUpdate(const dict& req, int reqid)
 {
 	CThostFtdcTradingAccountPasswordUpdateField myreq = CThostFtdcTradingAccountPasswordUpdateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9239,10 +9339,12 @@ int TdApi::reqTradingAccountPasswordUpdate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqOrderInsert(const dict &req, int reqid)
+int TdApi::reqOrderInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputOrderField myreq = CThostFtdcInputOrderField();
 	memset(&myreq, 0, sizeof(myreq));
+	myreq.SpecialOrderType = THOST_FTDC_SPOT_NormalTradeOrder;
+	getChar(req, "SpecialOrderType", &myreq.SpecialOrderType);
 	getString(req, "BrokerID", myreq.BrokerID);
 	getString(req, "InvestorID", myreq.InvestorID);
 	getString(req, "InstrumentID", myreq.InstrumentID);
@@ -9279,10 +9381,12 @@ int TdApi::reqOrderInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqParkedOrderInsert(const dict &req, int reqid)
+int TdApi::reqParkedOrderInsert(const dict& req, int reqid)
 {
 	CThostFtdcParkedOrderField myreq = CThostFtdcParkedOrderField();
 	memset(&myreq, 0, sizeof(myreq));
+	myreq.SpecialOrderType = THOST_FTDC_SPOT_NormalTradeOrder;
+	getChar(req, "SpecialOrderType", &myreq.SpecialOrderType);
 	getString(req, "BrokerID", myreq.BrokerID);
 	getString(req, "InvestorID", myreq.InvestorID);
 	getString(req, "InstrumentID", myreq.InstrumentID);
@@ -9326,7 +9430,7 @@ int TdApi::reqParkedOrderInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqParkedOrderAction(const dict &req, int reqid)
+int TdApi::reqParkedOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcParkedOrderActionField myreq = CThostFtdcParkedOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9357,7 +9461,7 @@ int TdApi::reqParkedOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqOrderAction(const dict &req, int reqid)
+int TdApi::reqOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcInputOrderActionField myreq = CThostFtdcInputOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9385,9 +9489,9 @@ int TdApi::reqOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQueryMaxOrderVolume(const dict &req, int reqid)
+int TdApi::reqQryMaxOrderVolume(const dict& req, int reqid)
 {
-	CThostFtdcQueryMaxOrderVolumeField myreq = CThostFtdcQueryMaxOrderVolumeField();
+	CThostFtdcQryMaxOrderVolumeField myreq = CThostFtdcQryMaxOrderVolumeField();
 	memset(&myreq, 0, sizeof(myreq));
 	getString(req, "BrokerID", myreq.BrokerID);
 	getString(req, "InvestorID", myreq.InvestorID);
@@ -9398,11 +9502,11 @@ int TdApi::reqQueryMaxOrderVolume(const dict &req, int reqid)
 	getInt(req, "MaxVolume", &myreq.MaxVolume);
 	getString(req, "ExchangeID", myreq.ExchangeID);
 	getString(req, "InvestUnitID", myreq.InvestUnitID);
-	int i = this->api->ReqQueryMaxOrderVolume(&myreq, reqid);
+	int i = this->api->ReqQryMaxOrderVolume(&myreq, reqid);
 	return i;
 };
 
-int TdApi::reqSettlementInfoConfirm(const dict &req, int reqid)
+int TdApi::reqSettlementInfoConfirm(const dict& req, int reqid)
 {
 	CThostFtdcSettlementInfoConfirmField myreq = CThostFtdcSettlementInfoConfirmField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9417,7 +9521,7 @@ int TdApi::reqSettlementInfoConfirm(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqRemoveParkedOrder(const dict &req, int reqid)
+int TdApi::reqRemoveParkedOrder(const dict& req, int reqid)
 {
 	CThostFtdcRemoveParkedOrderField myreq = CThostFtdcRemoveParkedOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9429,7 +9533,7 @@ int TdApi::reqRemoveParkedOrder(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqRemoveParkedOrderAction(const dict &req, int reqid)
+int TdApi::reqRemoveParkedOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcRemoveParkedOrderActionField myreq = CThostFtdcRemoveParkedOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9441,7 +9545,7 @@ int TdApi::reqRemoveParkedOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqExecOrderInsert(const dict &req, int reqid)
+int TdApi::reqExecOrderInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputExecOrderField myreq = CThostFtdcInputExecOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9471,7 +9575,7 @@ int TdApi::reqExecOrderInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqExecOrderAction(const dict &req, int reqid)
+int TdApi::reqExecOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcInputExecOrderActionField myreq = CThostFtdcInputExecOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9497,7 +9601,7 @@ int TdApi::reqExecOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqForQuoteInsert(const dict &req, int reqid)
+int TdApi::reqForQuoteInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputForQuoteField myreq = CThostFtdcInputForQuoteField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9517,7 +9621,7 @@ int TdApi::reqForQuoteInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQuoteInsert(const dict &req, int reqid)
+int TdApi::reqQuoteInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputQuoteField myreq = CThostFtdcInputQuoteField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9549,7 +9653,7 @@ int TdApi::reqQuoteInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQuoteAction(const dict &req, int reqid)
+int TdApi::reqQuoteAction(const dict& req, int reqid)
 {
 	CThostFtdcInputQuoteActionField myreq = CThostFtdcInputQuoteActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9576,7 +9680,7 @@ int TdApi::reqQuoteAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqLockInsert(const dict &req, int reqid)
+int TdApi::reqLockInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputLockField myreq = CThostFtdcInputLockField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9597,7 +9701,7 @@ int TdApi::reqLockInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqBatchOrderAction(const dict &req, int reqid)
+int TdApi::reqBatchOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcInputBatchOrderActionField myreq = CThostFtdcInputBatchOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9617,7 +9721,7 @@ int TdApi::reqBatchOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqCombActionInsert(const dict &req, int reqid)
+int TdApi::reqCombActionInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputCombActionField myreq = CThostFtdcInputCombActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9636,11 +9740,13 @@ int TdApi::reqCombActionInsert(const dict &req, int reqid)
 	getString(req, "InvestUnitID", myreq.InvestUnitID);
 	getString(req, "ComTradeID", myreq.ComTradeID);
 	getString(req, "IPAddress", myreq.IPAddress);
+	getString(req, "TraderID", myreq.TraderID);
+	getString(req, "ActionLocalID", myreq.ActionLocalID);
 	int i = this->api->ReqCombActionInsert(&myreq, reqid);
 	return i;
 };
 
-int TdApi::reqQryOrder(const dict &req, int reqid)
+int TdApi::reqQryOrder(const dict& req, int reqid)
 {
 	CThostFtdcQryOrderField myreq = CThostFtdcQryOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9656,7 +9762,7 @@ int TdApi::reqQryOrder(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTrade(const dict &req, int reqid)
+int TdApi::reqQryTrade(const dict& req, int reqid)
 {
 	CThostFtdcQryTradeField myreq = CThostFtdcQryTradeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9672,7 +9778,7 @@ int TdApi::reqQryTrade(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestorPosition(const dict &req, int reqid)
+int TdApi::reqQryInvestorPosition(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorPositionField myreq = CThostFtdcQryInvestorPositionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9685,7 +9791,7 @@ int TdApi::reqQryInvestorPosition(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTradingAccount(const dict &req, int reqid)
+int TdApi::reqQryTradingAccount(const dict& req, int reqid)
 {
 	CThostFtdcQryTradingAccountField myreq = CThostFtdcQryTradingAccountField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9698,7 +9804,7 @@ int TdApi::reqQryTradingAccount(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestor(const dict &req, int reqid)
+int TdApi::reqQryInvestor(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorField myreq = CThostFtdcQryInvestorField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9708,7 +9814,7 @@ int TdApi::reqQryInvestor(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTradingCode(const dict &req, int reqid)
+int TdApi::reqQryTradingCode(const dict& req, int reqid)
 {
 	CThostFtdcQryTradingCodeField myreq = CThostFtdcQryTradingCodeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9722,7 +9828,7 @@ int TdApi::reqQryTradingCode(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInstrumentMarginRate(const dict &req, int reqid)
+int TdApi::reqQryInstrumentMarginRate(const dict& req, int reqid)
 {
 	CThostFtdcQryInstrumentMarginRateField myreq = CThostFtdcQryInstrumentMarginRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9736,7 +9842,7 @@ int TdApi::reqQryInstrumentMarginRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInstrumentCommissionRate(const dict &req, int reqid)
+int TdApi::reqQryInstrumentCommissionRate(const dict& req, int reqid)
 {
 	CThostFtdcQryInstrumentCommissionRateField myreq = CThostFtdcQryInstrumentCommissionRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9749,7 +9855,7 @@ int TdApi::reqQryInstrumentCommissionRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExchange(const dict &req, int reqid)
+int TdApi::reqQryExchange(const dict& req, int reqid)
 {
 	CThostFtdcQryExchangeField myreq = CThostFtdcQryExchangeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9758,7 +9864,7 @@ int TdApi::reqQryExchange(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryProduct(const dict &req, int reqid)
+int TdApi::reqQryProduct(const dict& req, int reqid)
 {
 	CThostFtdcQryProductField myreq = CThostFtdcQryProductField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9769,7 +9875,7 @@ int TdApi::reqQryProduct(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInstrument(const dict &req, int reqid)
+int TdApi::reqQryInstrument(const dict& req, int reqid)
 {
 	CThostFtdcQryInstrumentField myreq = CThostFtdcQryInstrumentField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9781,7 +9887,7 @@ int TdApi::reqQryInstrument(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryDepthMarketData(const dict &req, int reqid)
+int TdApi::reqQryDepthMarketData(const dict& req, int reqid)
 {
 	CThostFtdcQryDepthMarketDataField myreq = CThostFtdcQryDepthMarketDataField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9791,7 +9897,7 @@ int TdApi::reqQryDepthMarketData(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQrySettlementInfo(const dict &req, int reqid)
+int TdApi::reqQrySettlementInfo(const dict& req, int reqid)
 {
 	CThostFtdcQrySettlementInfoField myreq = CThostFtdcQrySettlementInfoField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9804,7 +9910,7 @@ int TdApi::reqQrySettlementInfo(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTransferBank(const dict &req, int reqid)
+int TdApi::reqQryTransferBank(const dict& req, int reqid)
 {
 	CThostFtdcQryTransferBankField myreq = CThostFtdcQryTransferBankField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9814,7 +9920,7 @@ int TdApi::reqQryTransferBank(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestorPositionDetail(const dict &req, int reqid)
+int TdApi::reqQryInvestorPositionDetail(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorPositionDetailField myreq = CThostFtdcQryInvestorPositionDetailField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9827,7 +9933,7 @@ int TdApi::reqQryInvestorPositionDetail(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryNotice(const dict &req, int reqid)
+int TdApi::reqQryNotice(const dict& req, int reqid)
 {
 	CThostFtdcQryNoticeField myreq = CThostFtdcQryNoticeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9836,7 +9942,7 @@ int TdApi::reqQryNotice(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQrySettlementInfoConfirm(const dict &req, int reqid)
+int TdApi::reqQrySettlementInfoConfirm(const dict& req, int reqid)
 {
 	CThostFtdcQrySettlementInfoConfirmField myreq = CThostFtdcQrySettlementInfoConfirmField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9848,7 +9954,7 @@ int TdApi::reqQrySettlementInfoConfirm(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestorPositionCombineDetail(const dict &req, int reqid)
+int TdApi::reqQryInvestorPositionCombineDetail(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorPositionCombineDetailField myreq = CThostFtdcQryInvestorPositionCombineDetailField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9861,7 +9967,7 @@ int TdApi::reqQryInvestorPositionCombineDetail(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryCFMMCTradingAccountKey(const dict &req, int reqid)
+int TdApi::reqQryCFMMCTradingAccountKey(const dict& req, int reqid)
 {
 	CThostFtdcQryCFMMCTradingAccountKeyField myreq = CThostFtdcQryCFMMCTradingAccountKeyField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9871,7 +9977,7 @@ int TdApi::reqQryCFMMCTradingAccountKey(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryEWarrantOffset(const dict &req, int reqid)
+int TdApi::reqQryEWarrantOffset(const dict& req, int reqid)
 {
 	CThostFtdcQryEWarrantOffsetField myreq = CThostFtdcQryEWarrantOffsetField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9884,7 +9990,7 @@ int TdApi::reqQryEWarrantOffset(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestorProductGroupMargin(const dict &req, int reqid)
+int TdApi::reqQryInvestorProductGroupMargin(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorProductGroupMarginField myreq = CThostFtdcQryInvestorProductGroupMarginField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9898,7 +10004,7 @@ int TdApi::reqQryInvestorProductGroupMargin(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExchangeMarginRate(const dict &req, int reqid)
+int TdApi::reqQryExchangeMarginRate(const dict& req, int reqid)
 {
 	CThostFtdcQryExchangeMarginRateField myreq = CThostFtdcQryExchangeMarginRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9910,7 +10016,7 @@ int TdApi::reqQryExchangeMarginRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExchangeMarginRateAdjust(const dict &req, int reqid)
+int TdApi::reqQryExchangeMarginRateAdjust(const dict& req, int reqid)
 {
 	CThostFtdcQryExchangeMarginRateAdjustField myreq = CThostFtdcQryExchangeMarginRateAdjustField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9921,7 +10027,7 @@ int TdApi::reqQryExchangeMarginRateAdjust(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExchangeRate(const dict &req, int reqid)
+int TdApi::reqQryExchangeRate(const dict& req, int reqid)
 {
 	CThostFtdcQryExchangeRateField myreq = CThostFtdcQryExchangeRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9932,7 +10038,7 @@ int TdApi::reqQryExchangeRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQrySecAgentACIDMap(const dict &req, int reqid)
+int TdApi::reqQrySecAgentACIDMap(const dict& req, int reqid)
 {
 	CThostFtdcQrySecAgentACIDMapField myreq = CThostFtdcQrySecAgentACIDMapField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9944,7 +10050,7 @@ int TdApi::reqQrySecAgentACIDMap(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryProductExchRate(const dict &req, int reqid)
+int TdApi::reqQryProductExchRate(const dict& req, int reqid)
 {
 	CThostFtdcQryProductExchRateField myreq = CThostFtdcQryProductExchRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9954,7 +10060,7 @@ int TdApi::reqQryProductExchRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryProductGroup(const dict &req, int reqid)
+int TdApi::reqQryProductGroup(const dict& req, int reqid)
 {
 	CThostFtdcQryProductGroupField myreq = CThostFtdcQryProductGroupField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9964,7 +10070,7 @@ int TdApi::reqQryProductGroup(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryMMInstrumentCommissionRate(const dict &req, int reqid)
+int TdApi::reqQryMMInstrumentCommissionRate(const dict& req, int reqid)
 {
 	CThostFtdcQryMMInstrumentCommissionRateField myreq = CThostFtdcQryMMInstrumentCommissionRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9976,7 +10082,7 @@ int TdApi::reqQryMMInstrumentCommissionRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryMMOptionInstrCommRate(const dict &req, int reqid)
+int TdApi::reqQryMMOptionInstrCommRate(const dict& req, int reqid)
 {
 	CThostFtdcQryMMOptionInstrCommRateField myreq = CThostFtdcQryMMOptionInstrCommRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -9988,7 +10094,7 @@ int TdApi::reqQryMMOptionInstrCommRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInstrumentOrderCommRate(const dict &req, int reqid)
+int TdApi::reqQryInstrumentOrderCommRate(const dict& req, int reqid)
 {
 	CThostFtdcQryInstrumentOrderCommRateField myreq = CThostFtdcQryInstrumentOrderCommRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10000,7 +10106,7 @@ int TdApi::reqQryInstrumentOrderCommRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryOptionInstrTradeCost(const dict &req, int reqid)
+int TdApi::reqQryOptionInstrTradeCost(const dict& req, int reqid)
 {
 	CThostFtdcQryOptionInstrTradeCostField myreq = CThostFtdcQryOptionInstrTradeCostField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10016,7 +10122,7 @@ int TdApi::reqQryOptionInstrTradeCost(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryOptionInstrCommRate(const dict &req, int reqid)
+int TdApi::reqQryOptionInstrCommRate(const dict& req, int reqid)
 {
 	CThostFtdcQryOptionInstrCommRateField myreq = CThostFtdcQryOptionInstrCommRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10029,7 +10135,7 @@ int TdApi::reqQryOptionInstrCommRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExecOrder(const dict &req, int reqid)
+int TdApi::reqQryExecOrder(const dict& req, int reqid)
 {
 	CThostFtdcQryExecOrderField myreq = CThostFtdcQryExecOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10044,7 +10150,7 @@ int TdApi::reqQryExecOrder(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryForQuote(const dict &req, int reqid)
+int TdApi::reqQryForQuote(const dict& req, int reqid)
 {
 	CThostFtdcQryForQuoteField myreq = CThostFtdcQryForQuoteField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10059,7 +10165,7 @@ int TdApi::reqQryForQuote(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryQuote(const dict &req, int reqid)
+int TdApi::reqQryQuote(const dict& req, int reqid)
 {
 	CThostFtdcQryQuoteField myreq = CThostFtdcQryQuoteField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10075,7 +10181,7 @@ int TdApi::reqQryQuote(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryLock(const dict &req, int reqid)
+int TdApi::reqQryLock(const dict& req, int reqid)
 {
 	CThostFtdcQryLockField myreq = CThostFtdcQryLockField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10090,7 +10196,7 @@ int TdApi::reqQryLock(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryLockPosition(const dict &req, int reqid)
+int TdApi::reqQryLockPosition(const dict& req, int reqid)
 {
 	CThostFtdcQryLockPositionField myreq = CThostFtdcQryLockPositionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10102,7 +10208,7 @@ int TdApi::reqQryLockPosition(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryETFOptionInstrCommRate(const dict &req, int reqid)
+int TdApi::reqQryETFOptionInstrCommRate(const dict& req, int reqid)
 {
 	CThostFtdcQryETFOptionInstrCommRateField myreq = CThostFtdcQryETFOptionInstrCommRateField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10114,7 +10220,7 @@ int TdApi::reqQryETFOptionInstrCommRate(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryLimitPosi(const dict &req, int reqid)
+int TdApi::reqQryLimitPosi(const dict& req, int reqid)
 {
 	CThostFtdcQryLimitPosiField myreq = CThostFtdcQryLimitPosiField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10126,7 +10232,7 @@ int TdApi::reqQryLimitPosi(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInvestorLevel(const dict &req, int reqid)
+int TdApi::reqQryInvestorLevel(const dict& req, int reqid)
 {
 	CThostFtdcQryInvestorLevelField myreq = CThostFtdcQryInvestorLevelField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10137,7 +10243,7 @@ int TdApi::reqQryInvestorLevel(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExecFreeze(const dict &req, int reqid)
+int TdApi::reqQryExecFreeze(const dict& req, int reqid)
 {
 	CThostFtdcQryExecFreezeField myreq = CThostFtdcQryExecFreezeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10149,7 +10255,7 @@ int TdApi::reqQryExecFreeze(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryLimitAmount(const dict &req, int reqid)
+int TdApi::reqQryLimitAmount(const dict& req, int reqid)
 {
 	CThostFtdcQryLimitAmountField myreq = CThostFtdcQryLimitAmountField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10160,7 +10266,19 @@ int TdApi::reqQryLimitAmount(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryCombInstrumentGuard(const dict &req, int reqid)
+int TdApi::reqQrySecInvestorPosition(const dict& req, int reqid)
+{
+	CThostFtdcQrySecInvestorPositionField myreq = CThostFtdcQrySecInvestorPositionField();
+	memset(&myreq, 0, sizeof(myreq));
+	getString(req, "BrokerID", myreq.BrokerID);
+	getString(req, "InvestorID", myreq.InvestorID);
+	getString(req, "ExchangeID", myreq.ExchangeID);
+	getString(req, "UnderlyingInstrID", myreq.UnderlyingInstrID);
+	int i = this->api->ReqQrySecInvestorPosition(&myreq, reqid);
+	return i;
+};
+
+int TdApi::reqQryCombInstrumentGuard(const dict& req, int reqid)
 {
 	CThostFtdcQryCombInstrumentGuardField myreq = CThostFtdcQryCombInstrumentGuardField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10171,7 +10289,7 @@ int TdApi::reqQryCombInstrumentGuard(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryCombAction(const dict &req, int reqid)
+int TdApi::reqQryCombAction(const dict& req, int reqid)
 {
 	CThostFtdcQryCombActionField myreq = CThostFtdcQryCombActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10184,7 +10302,7 @@ int TdApi::reqQryCombAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTransferSerial(const dict &req, int reqid)
+int TdApi::reqQryTransferSerial(const dict& req, int reqid)
 {
 	CThostFtdcQryTransferSerialField myreq = CThostFtdcQryTransferSerialField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10196,7 +10314,7 @@ int TdApi::reqQryTransferSerial(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryAccountregister(const dict &req, int reqid)
+int TdApi::reqQryAccountregister(const dict& req, int reqid)
 {
 	CThostFtdcQryAccountregisterField myreq = CThostFtdcQryAccountregisterField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10209,7 +10327,7 @@ int TdApi::reqQryAccountregister(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryContractBank(const dict &req, int reqid)
+int TdApi::reqQryContractBank(const dict& req, int reqid)
 {
 	CThostFtdcQryContractBankField myreq = CThostFtdcQryContractBankField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10220,7 +10338,7 @@ int TdApi::reqQryContractBank(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryParkedOrder(const dict &req, int reqid)
+int TdApi::reqQryParkedOrder(const dict& req, int reqid)
 {
 	CThostFtdcQryParkedOrderField myreq = CThostFtdcQryParkedOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10233,7 +10351,7 @@ int TdApi::reqQryParkedOrder(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryParkedOrderAction(const dict &req, int reqid)
+int TdApi::reqQryParkedOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcQryParkedOrderActionField myreq = CThostFtdcQryParkedOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10246,7 +10364,7 @@ int TdApi::reqQryParkedOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryTradingNotice(const dict &req, int reqid)
+int TdApi::reqQryTradingNotice(const dict& req, int reqid)
 {
 	CThostFtdcQryTradingNoticeField myreq = CThostFtdcQryTradingNoticeField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10257,7 +10375,7 @@ int TdApi::reqQryTradingNotice(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryBrokerTradingParams(const dict &req, int reqid)
+int TdApi::reqQryBrokerTradingParams(const dict& req, int reqid)
 {
 	CThostFtdcQryBrokerTradingParamsField myreq = CThostFtdcQryBrokerTradingParamsField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10269,7 +10387,7 @@ int TdApi::reqQryBrokerTradingParams(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryBrokerTradingAlgos(const dict &req, int reqid)
+int TdApi::reqQryBrokerTradingAlgos(const dict& req, int reqid)
 {
 	CThostFtdcQryBrokerTradingAlgosField myreq = CThostFtdcQryBrokerTradingAlgosField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10280,7 +10398,7 @@ int TdApi::reqQryBrokerTradingAlgos(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQueryCFMMCTradingAccountToken(const dict &req, int reqid)
+int TdApi::reqQueryCFMMCTradingAccountToken(const dict& req, int reqid)
 {
 	CThostFtdcQueryCFMMCTradingAccountTokenField myreq = CThostFtdcQueryCFMMCTradingAccountTokenField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10291,7 +10409,7 @@ int TdApi::reqQueryCFMMCTradingAccountToken(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqFromBankToFutureByFuture(const dict &req, int reqid)
+int TdApi::reqFromBankToFutureByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqTransferField myreq = CThostFtdcReqTransferField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10342,7 +10460,7 @@ int TdApi::reqFromBankToFutureByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqFromFutureToBankByFuture(const dict &req, int reqid)
+int TdApi::reqFromFutureToBankByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqTransferField myreq = CThostFtdcReqTransferField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10393,7 +10511,7 @@ int TdApi::reqFromFutureToBankByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQueryBankAccountMoneyByFuture(const dict &req, int reqid)
+int TdApi::reqQueryBankAccountMoneyByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqQueryAccountField myreq = CThostFtdcReqQueryAccountField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10437,7 +10555,7 @@ int TdApi::reqQueryBankAccountMoneyByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqReserveOpenAccountTpdByFuture(const dict &req, int reqid)
+int TdApi::reqReserveOpenAccountTpdByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqReserveOpenAccountTpdField myreq = CThostFtdcReqReserveOpenAccountTpdField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10491,7 +10609,7 @@ int TdApi::reqReserveOpenAccountTpdByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqSecuritiesDepositInterestByFuture(const dict &req, int reqid)
+int TdApi::reqSecuritiesDepositInterestByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqSecuritiesDepositInterestField myreq = CThostFtdcReqSecuritiesDepositInterestField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10545,7 +10663,7 @@ int TdApi::reqSecuritiesDepositInterestByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqDayEndFileReadyByFuture(const dict &req, int reqid)
+int TdApi::reqDayEndFileReadyByFuture(const dict& req, int reqid)
 {
 	CThostFtdcReqDayEndFileReadyField myreq = CThostFtdcReqDayEndFileReadyField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10575,7 +10693,7 @@ int TdApi::reqDayEndFileReadyByFuture(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqExecCombineOrderInsert(const dict &req, int reqid)
+int TdApi::reqExecCombineOrderInsert(const dict& req, int reqid)
 {
 	CThostFtdcInputExecCombineOrderField myreq = CThostFtdcInputExecCombineOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10599,7 +10717,7 @@ int TdApi::reqExecCombineOrderInsert(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqExecCombineOrderAction(const dict &req, int reqid)
+int TdApi::reqExecCombineOrderAction(const dict& req, int reqid)
 {
 	CThostFtdcInputExecCombineOrderActionField myreq = CThostFtdcInputExecCombineOrderActionField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10622,7 +10740,7 @@ int TdApi::reqExecCombineOrderAction(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryExecCombineOrder(const dict &req, int reqid)
+int TdApi::reqQryExecCombineOrder(const dict& req, int reqid)
 {
 	CThostFtdcQryExecCombineOrderField myreq = CThostFtdcQryExecCombineOrderField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10638,7 +10756,7 @@ int TdApi::reqQryExecCombineOrder(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqInternalTransfer(const dict &req, int reqid)
+int TdApi::reqInternalTransfer(const dict& req, int reqid)
 {
 	CThostFtdcInputInternalTransferField myreq = CThostFtdcInputInternalTransferField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10657,7 +10775,7 @@ int TdApi::reqInternalTransfer(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryInternalTransfer(const dict &req, int reqid)
+int TdApi::reqQryInternalTransfer(const dict& req, int reqid)
 {
 	CThostFtdcQryInternalTransferField myreq = CThostFtdcQryInternalTransferField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10670,7 +10788,7 @@ int TdApi::reqQryInternalTransfer(const dict &req, int reqid)
 	return i;
 };
 
-int TdApi::reqQryFutureTradingAccount(const dict &req, int reqid)
+int TdApi::reqQryFutureTradingAccount(const dict& req, int reqid)
 {
 	CThostFtdcQryFutureTradingAccountField myreq = CThostFtdcQryFutureTradingAccountField();
 	memset(&myreq, 0, sizeof(myreq));
@@ -10685,23 +10803,21 @@ int TdApi::reqQryFutureTradingAccount(const dict &req, int reqid)
 	return i;
 };
 
-
 ///-------------------------------------------------------------------------------------
-///Pybind11封装
+///pybind11封装
 ///-------------------------------------------------------------------------------------
 
 class PyTdApi :public TdApi
 {
 public:
 	using TdApi::TdApi;
-
 	void onFrontConnected() override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onFrontConnected);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
@@ -10713,7 +10829,7 @@ public:
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onFrontDisconnected, reqid);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
@@ -10725,1603 +10841,1620 @@ public:
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onHeartBeatWarning, reqid);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspAuthenticate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspAuthenticate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspAuthenticate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspUserLogin(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspUserLogin(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspUserLogin, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspUserLogout(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspUserLogout(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspUserLogout, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspUserPasswordUpdate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspUserPasswordUpdate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspUserPasswordUpdate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspTradingAccountPasswordUpdate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspTradingAccountPasswordUpdate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspTradingAccountPasswordUpdate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspOrderInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspOrderInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspOrderInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspParkedOrderInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspParkedOrderInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspParkedOrderInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspParkedOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspParkedOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspParkedOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQueryMaxOrderVolume(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryMaxOrderVolume(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
-			PYBIND11_OVERLOAD(void, TdApi, onRspQueryMaxOrderVolume, data, error, reqid, last);
+			// Prefer the P2 spelling, then dispatch to existing PRO subclasses.
+			auto callback = get_override(static_cast<TdApi*>(this), "onRspQryMaxOrderVolume");
+			if (!callback)
+				callback = get_override(static_cast<TdApi*>(this), "onRspQueryMaxOrderVolume");
+			if (callback)
+				callback(data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspSettlementInfoConfirm(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspSettlementInfoConfirm(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspSettlementInfoConfirm, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspRemoveParkedOrder(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspRemoveParkedOrder(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspRemoveParkedOrder, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspRemoveParkedOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspRemoveParkedOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspRemoveParkedOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspExecOrderInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspExecOrderInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspExecOrderInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspExecOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspExecOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspExecOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspForQuoteInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspForQuoteInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspForQuoteInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQuoteInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQuoteInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQuoteInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQuoteAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQuoteAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQuoteAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspLockInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspLockInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspLockInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspBatchOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspBatchOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspBatchOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspCombActionInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspCombActionInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspCombActionInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryOrder(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryOrder(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryOrder, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTrade(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTrade(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTrade, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestorPosition(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestorPosition(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestorPosition, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTradingAccount(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTradingAccount(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTradingAccount, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestor(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestor(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestor, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTradingCode(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTradingCode(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTradingCode, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInstrumentMarginRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInstrumentMarginRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInstrumentMarginRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInstrumentCommissionRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInstrumentCommissionRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInstrumentCommissionRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExchange(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExchange(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExchange, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryProduct(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryProduct(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryProduct, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInstrument(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInstrument(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInstrument, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryDepthMarketData(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryDepthMarketData(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryDepthMarketData, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQrySettlementInfo(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQrySettlementInfo(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQrySettlementInfo, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTransferBank(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTransferBank(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTransferBank, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestorPositionDetail(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestorPositionDetail(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestorPositionDetail, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryNotice(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryNotice(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryNotice, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQrySettlementInfoConfirm(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQrySettlementInfoConfirm(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQrySettlementInfoConfirm, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestorPositionCombineDetail(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestorPositionCombineDetail(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestorPositionCombineDetail, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryCFMMCTradingAccountKey(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryCFMMCTradingAccountKey(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryCFMMCTradingAccountKey, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryEWarrantOffset(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryEWarrantOffset(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryEWarrantOffset, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestorProductGroupMargin(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestorProductGroupMargin(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestorProductGroupMargin, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExchangeMarginRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExchangeMarginRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExchangeMarginRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExchangeMarginRateAdjust(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExchangeMarginRateAdjust(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExchangeMarginRateAdjust, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExchangeRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExchangeRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExchangeRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQrySecAgentACIDMap(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQrySecAgentACIDMap(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQrySecAgentACIDMap, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryProductExchRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryProductExchRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryProductExchRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryProductGroup(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryProductGroup(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryProductGroup, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryMMInstrumentCommissionRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryMMInstrumentCommissionRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryMMInstrumentCommissionRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryMMOptionInstrCommRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryMMOptionInstrCommRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryMMOptionInstrCommRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInstrumentOrderCommRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInstrumentOrderCommRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInstrumentOrderCommRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryOptionInstrTradeCost(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryOptionInstrTradeCost(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryOptionInstrTradeCost, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryOptionInstrCommRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryOptionInstrCommRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryOptionInstrCommRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExecOrder(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExecOrder(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExecOrder, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryForQuote(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryForQuote(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryForQuote, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryQuote(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryQuote(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryQuote, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryLock(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryLock(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryLock, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryLockPosition(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryLockPosition(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryLockPosition, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryETFOptionInstrCommRate(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryETFOptionInstrCommRate(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryETFOptionInstrCommRate, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryLimitPosi(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryLimitPosi(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryLimitPosi, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInvestorLevel(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInvestorLevel(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInvestorLevel, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExecFreeze(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExecFreeze(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExecFreeze, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryLimitAmount(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryLimitAmount(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryLimitAmount, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryCombInstrumentGuard(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQrySecInvestorPosition(const dict& data, const dict& error, int reqid, bool last) override
+	{
+		try
+		{
+			PYBIND11_OVERLOAD(void, TdApi, onRspQrySecInvestorPosition, data, error, reqid, last);
+		}
+		catch (const error_already_set& e)
+		{
+			cout << e.what() << endl;
+		}
+	};
+
+	void onRspQryCombInstrumentGuard(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryCombInstrumentGuard, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryCombAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryCombAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryCombAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTransferSerial(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTransferSerial(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTransferSerial, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryAccountregister(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryAccountregister(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryAccountregister, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspError(const dict &error, int reqid, bool last) override
+	void onRspError(const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspError, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnOrder(const dict &data) override
+	void onRtnOrder(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnOrder, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnTrade(const dict &data) override
+	void onRtnTrade(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnTrade, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnOrderInsert(const dict &data, const dict &error) override
+	void onErrRtnOrderInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnOrderInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnOrderAction(const dict &data, const dict &error) override
+	void onErrRtnOrderAction(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnOrderAction, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnInstrumentStatus(const dict &data) override
+	void onRtnInstrumentStatus(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnInstrumentStatus, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnBulletin(const dict &data) override
+	void onRtnBulletin(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnBulletin, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnTradingNotice(const dict &data) override
+	void onRtnTradingNotice(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnTradingNotice, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnErrorConditionalOrder(const dict &data) override
+	void onRtnErrorConditionalOrder(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnErrorConditionalOrder, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnExecOrder(const dict &data) override
+	void onRtnExecOrder(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnExecOrder, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnExecOrderInsert(const dict &data, const dict &error) override
+	void onErrRtnExecOrderInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnExecOrderInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnExecOrderAction(const dict &data, const dict &error) override
+	void onErrRtnExecOrderAction(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnExecOrderAction, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnForQuoteInsert(const dict &data, const dict &error) override
+	void onErrRtnForQuoteInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnForQuoteInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnQuote(const dict &data) override
+	void onRtnQuote(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnQuote, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnQuoteInsert(const dict &data, const dict &error) override
+	void onErrRtnQuoteInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnQuoteInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnQuoteAction(const dict &data, const dict &error) override
+	void onErrRtnQuoteAction(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnQuoteAction, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnForQuoteRsp(const dict &data) override
+	void onRtnForQuoteRsp(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnForQuoteRsp, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnCFMMCTradingAccountToken(const dict &data) override
+	void onRtnCFMMCTradingAccountToken(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnCFMMCTradingAccountToken, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnLock(const dict &data) override
+	void onRtnLock(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnLock, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnLockInsert(const dict &data, const dict &error) override
+	void onErrRtnLockInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnLockInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnBatchOrderAction(const dict &data, const dict &error) override
+	void onErrRtnBatchOrderAction(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnBatchOrderAction, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnCombAction(const dict &data) override
+	void onRtnCombAction(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnCombAction, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnCombActionInsert(const dict &data, const dict &error) override
+	void onErrRtnCombActionInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnCombActionInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryContractBank(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryContractBank(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryContractBank, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryParkedOrder(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryParkedOrder(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryParkedOrder, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryParkedOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryParkedOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryParkedOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryTradingNotice(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryTradingNotice(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryTradingNotice, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryBrokerTradingParams(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryBrokerTradingParams(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryBrokerTradingParams, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryBrokerTradingAlgos(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryBrokerTradingAlgos(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryBrokerTradingAlgos, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQueryCFMMCTradingAccountToken(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQueryCFMMCTradingAccountToken(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQueryCFMMCTradingAccountToken, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnFromBankToFutureByBank(const dict &data) override
+	void onRtnFromBankToFutureByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnFromBankToFutureByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnFromFutureToBankByBank(const dict &data) override
+	void onRtnFromFutureToBankByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnFromFutureToBankByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromBankToFutureByBank(const dict &data) override
+	void onRtnRepealFromBankToFutureByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromBankToFutureByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromFutureToBankByBank(const dict &data) override
+	void onRtnRepealFromFutureToBankByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromFutureToBankByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnFromBankToFutureByFuture(const dict &data) override
+	void onRtnFromBankToFutureByFuture(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnFromBankToFutureByFuture, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnFromFutureToBankByFuture(const dict &data) override
+	void onRtnFromFutureToBankByFuture(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnFromFutureToBankByFuture, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromBankToFutureByFutureManual(const dict &data) override
+	void onRtnRepealFromBankToFutureByFutureManual(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromBankToFutureByFutureManual, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromFutureToBankByFutureManual(const dict &data) override
+	void onRtnRepealFromFutureToBankByFutureManual(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromFutureToBankByFutureManual, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnQueryBankBalanceByFuture(const dict &data) override
+	void onRtnQueryBankBalanceByFuture(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnQueryBankBalanceByFuture, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnBankToFutureByFuture(const dict &data, const dict &error) override
+	void onErrRtnBankToFutureByFuture(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnBankToFutureByFuture, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnFutureToBankByFuture(const dict &data, const dict &error) override
+	void onErrRtnFutureToBankByFuture(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnFutureToBankByFuture, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnRepealBankToFutureByFutureManual(const dict &data, const dict &error) override
+	void onErrRtnRepealBankToFutureByFutureManual(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnRepealBankToFutureByFutureManual, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnRepealFutureToBankByFutureManual(const dict &data, const dict &error) override
+	void onErrRtnRepealFutureToBankByFutureManual(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnRepealFutureToBankByFutureManual, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnQueryBankBalanceByFuture(const dict &data, const dict &error) override
+	void onErrRtnQueryBankBalanceByFuture(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnQueryBankBalanceByFuture, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromBankToFutureByFuture(const dict &data) override
+	void onRtnRepealFromBankToFutureByFuture(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromBankToFutureByFuture, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnRepealFromFutureToBankByFuture(const dict &data) override
+	void onRtnRepealFromFutureToBankByFuture(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnRepealFromFutureToBankByFuture, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspFromBankToFutureByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspFromBankToFutureByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspFromBankToFutureByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspFromFutureToBankByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspFromFutureToBankByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspFromFutureToBankByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQueryBankAccountMoneyByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQueryBankAccountMoneyByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQueryBankAccountMoneyByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnOpenAccountByBank(const dict &data) override
+	void onRtnOpenAccountByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnOpenAccountByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnCancelAccountByBank(const dict &data) override
+	void onRtnCancelAccountByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnCancelAccountByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnChangeAccountByBank(const dict &data) override
+	void onRtnChangeAccountByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnChangeAccountByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnResOpenAccConfirmTpdByBank(const dict &data) override
+	void onRtnResOpenAccConfirmTpdByBank(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnResOpenAccConfirmTpdByBank, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspReserveOpenAccountTpdByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspReserveOpenAccountTpdByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspReserveOpenAccountTpdByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspSecuritiesDepositInterestByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspSecuritiesDepositInterestByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspSecuritiesDepositInterestByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspDayEndFileReadyByFuture(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspDayEndFileReadyByFuture(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspDayEndFileReadyByFuture, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspExecCombineOrderInsert(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspExecCombineOrderInsert(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspExecCombineOrderInsert, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspExecCombineOrderAction(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspExecCombineOrderAction(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspExecCombineOrderAction, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryExecCombineOrder(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryExecCombineOrder(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryExecCombineOrder, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnExecCombineOrderAction(const dict &data, const dict &error) override
+	void onErrRtnExecCombineOrderAction(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnExecCombineOrderAction, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onErrRtnExecCombineOrderInsert(const dict &data, const dict &error) override
+	void onErrRtnExecCombineOrderInsert(const dict& data, const dict& error) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onErrRtnExecCombineOrderInsert, data, error);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnExecCombineOrder(const dict &data) override
+	void onRtnExecCombineOrder(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnExecCombineOrder, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspInternalTransfer(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspInternalTransfer(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspInternalTransfer, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRtnInternalTransfer(const dict &data) override
+	void onRtnInternalTransfer(const dict& data) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRtnInternalTransfer, data);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryInternalTransfer(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryInternalTransfer(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryInternalTransfer, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
 	};
 
-	void onRspQryFutureTradingAccount(const dict &data, const dict &error, int reqid, bool last) override
+	void onRspQryFutureTradingAccount(const dict& data, const dict& error, int reqid, bool last) override
 	{
 		try
 		{
 			PYBIND11_OVERLOAD(void, TdApi, onRspQryFutureTradingAccount, data, error, reqid, last);
 		}
-		catch (const error_already_set &e)
+		catch (const error_already_set& e)
 		{
 			cout << e.what() << endl;
 		}
@@ -12331,16 +12464,22 @@ public:
 
 PYBIND11_MODULE(vnsopttd, m)
 {
+	m.attr("target") = SOPT_TARGET;
+	m.attr("sdk") = CThostFtdcTraderApi::GetApiVersion();
 	class_<TdApi, PyTdApi> tdapi(m, "TdApi", module_local());
 	tdapi
 		.def(init<>())
 		.def("createFtdcTraderApi", &TdApi::createFtdcTraderApi)
+		.def("getApiVersion", &TdApi::getApiVersion)
 		.def("release", &TdApi::release)
 		.def("init", &TdApi::init)
 		.def("join", &TdApi::join)
 		.def("exit", &TdApi::exit, call_guard<gil_scoped_release>())
 		.def("getTradingDay", &TdApi::getTradingDay)
 		.def("registerFront", &TdApi::registerFront)
+		.def("registerFront", &TdApi::registerFront)
+		.def("registerNameServer", &TdApi::registerNameServer)
+		.def("registerFensUserInfo", &TdApi::registerFensUserInfo)
 		.def("subscribePublicTopic", &TdApi::subscribePublicTopic)
 		.def("subscribePrivateTopic", &TdApi::subscribePrivateTopic)
 		.def("reqAuthenticate", &TdApi::reqAuthenticate)
@@ -12352,7 +12491,8 @@ PYBIND11_MODULE(vnsopttd, m)
 		.def("reqParkedOrderInsert", &TdApi::reqParkedOrderInsert)
 		.def("reqParkedOrderAction", &TdApi::reqParkedOrderAction)
 		.def("reqOrderAction", &TdApi::reqOrderAction)
-		.def("reqQueryMaxOrderVolume", &TdApi::reqQueryMaxOrderVolume)
+		.def("reqQueryMaxOrderVolume", &TdApi::reqQryMaxOrderVolume)
+		.def("reqQryMaxOrderVolume", &TdApi::reqQryMaxOrderVolume)
 		.def("reqSettlementInfoConfirm", &TdApi::reqSettlementInfoConfirm)
 		.def("reqRemoveParkedOrder", &TdApi::reqRemoveParkedOrder)
 		.def("reqRemoveParkedOrderAction", &TdApi::reqRemoveParkedOrderAction)
@@ -12406,6 +12546,7 @@ PYBIND11_MODULE(vnsopttd, m)
 		.def("reqQryInvestorLevel", &TdApi::reqQryInvestorLevel)
 		.def("reqQryExecFreeze", &TdApi::reqQryExecFreeze)
 		.def("reqQryLimitAmount", &TdApi::reqQryLimitAmount)
+		.def("reqQrySecInvestorPosition", &TdApi::reqQrySecInvestorPosition)
 		.def("reqQryCombInstrumentGuard", &TdApi::reqQryCombInstrumentGuard)
 		.def("reqQryCombAction", &TdApi::reqQryCombAction)
 		.def("reqQryTransferSerial", &TdApi::reqQryTransferSerial)
@@ -12442,7 +12583,8 @@ PYBIND11_MODULE(vnsopttd, m)
 		.def("onRspParkedOrderInsert", &TdApi::onRspParkedOrderInsert)
 		.def("onRspParkedOrderAction", &TdApi::onRspParkedOrderAction)
 		.def("onRspOrderAction", &TdApi::onRspOrderAction)
-		.def("onRspQueryMaxOrderVolume", &TdApi::onRspQueryMaxOrderVolume)
+		.def("onRspQueryMaxOrderVolume", &TdApi::onRspQryMaxOrderVolume)
+		.def("onRspQryMaxOrderVolume", &TdApi::onRspQryMaxOrderVolume)
 		.def("onRspSettlementInfoConfirm", &TdApi::onRspSettlementInfoConfirm)
 		.def("onRspRemoveParkedOrder", &TdApi::onRspRemoveParkedOrder)
 		.def("onRspRemoveParkedOrderAction", &TdApi::onRspRemoveParkedOrderAction)
@@ -12496,6 +12638,7 @@ PYBIND11_MODULE(vnsopttd, m)
 		.def("onRspQryInvestorLevel", &TdApi::onRspQryInvestorLevel)
 		.def("onRspQryExecFreeze", &TdApi::onRspQryExecFreeze)
 		.def("onRspQryLimitAmount", &TdApi::onRspQryLimitAmount)
+		.def("onRspQrySecInvestorPosition", &TdApi::onRspQrySecInvestorPosition)
 		.def("onRspQryCombInstrumentGuard", &TdApi::onRspQryCombInstrumentGuard)
 		.def("onRspQryCombAction", &TdApi::onRspQryCombAction)
 		.def("onRspQryTransferSerial", &TdApi::onRspQryTransferSerial)

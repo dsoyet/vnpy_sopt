@@ -1,9 +1,8 @@
-#include "vnsoptmd.h"
+﻿#include "vnsoptmd.h"
 
-///-------------------------------------------------------------------------------------
-///C++的回调函数将数据保存到队列中
-///-------------------------------------------------------------------------------------
-
+///////////////////////////////////////////////////////////////////////////
+/////////////原生回调接口生成task
+///////////////////////////////////////////////////////////////////////////
 void MdApi::OnFrontConnected()
 {
 	Task task = Task();
@@ -27,7 +26,7 @@ void MdApi::OnHeartBeatWarning(int nTimeLapse)
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUSERLOGIN;
@@ -48,7 +47,7 @@ void MdApi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin, CThostFtd
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUSERLOGOUT;
@@ -69,7 +68,7 @@ void MdApi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout, CThostFtdcRs
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPERROR;
@@ -84,7 +83,7 @@ void MdApi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bI
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPSUBMARKETDATA;
@@ -105,7 +104,7 @@ void MdApi::OnRspSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificInstr
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspUnSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspUnSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUNSUBMARKETDATA;
@@ -126,7 +125,7 @@ void MdApi::OnRspUnSubMarketData(CThostFtdcSpecificInstrumentField *pSpecificIns
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPSUBFORQUOTERSP;
@@ -147,7 +146,7 @@ void MdApi::OnRspSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificInst
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRspUnSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) 
+void MdApi::OnRspUnSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificInstrument, CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast)
 {
 	Task task = Task();
 	task.task_name = ONRSPUNSUBFORQUOTERSP;
@@ -168,7 +167,7 @@ void MdApi::OnRspUnSubForQuoteRsp(CThostFtdcSpecificInstrumentField *pSpecificIn
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRtnDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketData) 
+void MdApi::OnRtnDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketData)
 {
 	Task task = Task();
 	task.task_name = ONRTNDEPTHMARKETDATA;
@@ -181,7 +180,7 @@ void MdApi::OnRtnDepthMarketData(CThostFtdcDepthMarketDataField *pDepthMarketDat
 	this->task_queue.push(task);
 };
 
-void MdApi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp) 
+void MdApi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp)
 {
 	Task task = Task();
 	task.task_name = ONRTNFORQUOTERSP;
@@ -194,98 +193,9 @@ void MdApi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp)
 	this->task_queue.push(task);
 };
 
-///-------------------------------------------------------------------------------------
-///工作线程从队列中取出数据，转化为python对象后，进行推送
-///-------------------------------------------------------------------------------------
-
-void MdApi::processTask()
-{
-	try
-	{
-		while (this->active) {
-			Task task = this->task_queue.pop();
-
-			switch (task.task_name) 
-			{
-			case ONFRONTCONNECTED:
-			{
-				this->processFrontConnected(&task);
-				break;
-			}
-
-			case ONFRONTDISCONNECTED:
-			{
-				this->processFrontDisconnected(&task);
-				break;
-			}
-
-			case ONHEARTBEATWARNING:
-			{
-				this->processHeartBeatWarning(&task);
-				break;
-			}
-
-			case ONRSPUSERLOGIN:
-			{
-				this->processRspUserLogin(&task);
-				break;
-			}
-
-			case ONRSPUSERLOGOUT:
-			{
-				this->processRspUserLogout(&task);
-				break;
-			}
-
-			case ONRSPERROR:
-			{
-				this->processRspError(&task);
-				break;
-			}
-
-			case ONRSPSUBMARKETDATA:
-			{
-				this->processRspSubMarketData(&task);
-				break;
-			}
-
-			case ONRSPUNSUBMARKETDATA:
-			{
-				this->processRspUnSubMarketData(&task);
-				break;
-			}
-
-			case ONRSPSUBFORQUOTERSP:
-			{
-				this->processRspSubForQuoteRsp(&task);
-				break;
-			}
-
-			case ONRSPUNSUBFORQUOTERSP:
-			{
-				this->processRspUnSubForQuoteRsp(&task);
-				break;
-			}
-
-			case ONRTNDEPTHMARKETDATA:
-			{
-				this->processRtnDepthMarketData(&task);
-				break;
-			}
-
-			case ONRTNFORQUOTERSP:
-			{
-				this->processRtnForQuoteRsp(&task);
-				break;
-			}
-			};
-		}
-	}
-	catch (const TerminatedError&)
-	{
-	}
-};
-
+///////////////////////////////////////////////////////////////////////////
+/////////////process
+///////////////////////////////////////////////////////////////////////////
 void MdApi::processFrontConnected(Task *task)
 {
 	gil_scoped_acquire acquire;
@@ -508,9 +418,14 @@ void MdApi::processRtnDepthMarketData(Task *task)
 		data["AskVolume5"] = task_data->AskVolume5;
 		data["AveragePrice"] = task_data->AveragePrice;
 		data["ActionDay"] = toUtf(task_data->ActionDay);
-		data["CircuitRefPrice"] = task_data->CircuitRefPrice;
-		data["SendingTime"] = toUtf(task_data->SendingTime);
 		data["BigVolume"] = task_data->BigVolume;
+		data["SendingTime"] = toUtf(task_data->SendingTime);
+		data["CircuitRefPrice"] = task_data->CircuitRefPrice;
+		data["CloseFixTradeVolume"] = task_data->CloseFixTradeVolume;
+		data["CloseFixTradeTurnover"] = task_data->CloseFixTradeTurnover;
+		data["CloseFixTradePrice"] = task_data->CloseFixTradePrice;
+		data["CloseFixTradeBidVolume"] = task_data->CloseFixTradeBidVolume;
+		data["CloseFixTradeAskVolume"] = task_data->CloseFixTradeAskVolume;
 		delete task_data;
 	}
 	this->onRtnDepthMarketData(data);
@@ -534,10 +449,96 @@ void MdApi::processRtnForQuoteRsp(Task *task)
 	this->onRtnForQuoteRsp(data);
 };
 
-///-------------------------------------------------------------------------------------
-///主动函数
-///-------------------------------------------------------------------------------------
+///////////////////////////////////////////////////////////////////////////
+/////////////处理分发任务
+///////////////////////////////////////////////////////////////////////////
+void MdApi::processTask()
+{
+	try
+	{
+		while (this->active) {
+			Task task = this->task_queue.pop();
+			switch (task.task_name) {
+			case ONFRONTCONNECTED:
+			{
+				this->processFrontConnected(&task);
+				break;
+			}
 
+			case ONFRONTDISCONNECTED:
+			{
+				this->processFrontDisconnected(&task);
+				break;
+			}
+
+			case ONHEARTBEATWARNING:
+			{
+				this->processHeartBeatWarning(&task);
+				break;
+			}
+
+			case ONRSPUSERLOGIN:
+			{
+				this->processRspUserLogin(&task);
+				break;
+			}
+
+			case ONRSPUSERLOGOUT:
+			{
+				this->processRspUserLogout(&task);
+				break;
+			}
+
+			case ONRSPERROR:
+			{
+				this->processRspError(&task);
+				break;
+			}
+
+			case ONRSPSUBMARKETDATA:
+			{
+				this->processRspSubMarketData(&task);
+				break;
+			}
+
+			case ONRSPUNSUBMARKETDATA:
+			{
+				this->processRspUnSubMarketData(&task);
+				break;
+			}
+
+			case ONRSPSUBFORQUOTERSP:
+			{
+				this->processRspSubForQuoteRsp(&task);
+				break;
+			}
+
+			case ONRSPUNSUBFORQUOTERSP:
+			{
+				this->processRspUnSubForQuoteRsp(&task);
+				break;
+			}
+
+			case ONRTNDEPTHMARKETDATA:
+			{
+				this->processRtnDepthMarketData(&task);
+				break;
+			}
+
+			case ONRTNFORQUOTERSP:
+			{
+				this->processRtnForQuoteRsp(&task);
+				break;
+			}
+			}
+		}
+	}
+	catch (const TerminatedError&) {
+	}
+};
+///////////////////////////////////////////////////////////////////////////
+/////////////主动api封装函数
+///////////////////////////////////////////////////////////////////////////
 void MdApi::createFtdcMdApi(string pszFlowPath)
 {
 	this->api = CThostFtdcMdApi::CreateFtdcMdApi(pszFlowPath.c_str());
@@ -631,10 +632,9 @@ int MdApi::reqUserLogin(const dict &req, int reqid)
 	getString(req, "ProtocolInfo", myreq.ProtocolInfo);
 	getString(req, "MacAddress", myreq.MacAddress);
 	getString(req, "OneTimePassword", myreq.OneTimePassword);
-	getString(req, "reserve1", myreq.reserve1);
-	getString(req, "LoginRemark", myreq.LoginRemark);
 	getInt(req, "ClientIPPort", &myreq.ClientIPPort);
 	getString(req, "ClientIPAddress", myreq.ClientIPAddress);
+	getString(req, "LoginRemark", myreq.LoginRemark);
 	int i = this->api->ReqUserLogin(&myreq, reqid);
 	return i;
 };
@@ -649,16 +649,13 @@ int MdApi::reqUserLogout(const dict &req, int reqid)
 	return i;
 };
 
-///-------------------------------------------------------------------------------------
-///Pybind11封装
-///-------------------------------------------------------------------------------------
-
-
+///////////////////////////////////////////////////////////////////////////
+/////////////pybind11封装
+///////////////////////////////////////////////////////////////////////////
 class PyMdApi :public MdApi
 {
 public:
 	using MdApi::MdApi;
-
 	void onFrontConnected() override
 	{
 		try
@@ -806,6 +803,8 @@ public:
 
 PYBIND11_MODULE(vnsoptmd, m)
 {
+	m.attr("target") = SOPT_TARGET;
+	m.attr("sdk") = CThostFtdcMdApi::GetApiVersion();
 	class_<MdApi, PyMdApi> mdapi(m, "MdApi", module_local());
 	mdapi
 		.def(init<>())
