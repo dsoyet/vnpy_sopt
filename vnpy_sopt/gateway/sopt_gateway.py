@@ -390,6 +390,7 @@ class SoptMdApi(MdApi):
         self.gateway_name: str = gateway.gateway_name
 
         self.reqid: int = 0
+        self.login_pending = False
 
         self.connect_status: bool = False
         self.login_status: bool = False
@@ -406,18 +407,27 @@ class SoptMdApi(MdApi):
             self.login()
 
     def onFrontDisconnected(self, reason: int) -> None:
+        self.login_pending = False
         self.reqid += 1
         self.login_status = False
         self.gateway.observe_state(market_data_connected=False)
 
     def onRspUserLogin(self, data: dict, error: dict, reqid: int, last: bool) -> None:
-        if self.gateway.closed or not last or reqid != self.reqid or not reqid:
+        # Some MD fronts return zero instead of echoing the login request ID.
+        if (
+            self.gateway.closed
+            or not self.login_pending
+            or not last
+            or reqid not in (0, self.reqid)
+        ):
             return
+        self.login_pending = False
         self.reqid += 1
         self.login_status = (
             bool(data)
             and not error.get("ErrorID")
             and (not data.get("UserID") or data["UserID"] == self.userid)
+            and (not data.get("BrokerID") or data["BrokerID"] == self.brokerid)
         )
         self.gateway.observe_state(market_data_connected=self.login_status)
         if self.login_status:
@@ -428,7 +438,8 @@ class SoptMdApi(MdApi):
 
     def onRspError(self, error: dict, reqid: int, last: bool) -> None:
         """请求报错回报"""
-        if reqid == self.reqid:
+        if self.login_pending and reqid == self.reqid:
+            self.login_pending = False
             self.reqid += 1
             self.login_status = False
             self.gateway.observe_state(market_data_connected=False)
@@ -548,7 +559,8 @@ class SoptMdApi(MdApi):
         }
 
         self.reqid += 1
-        if self.reqUserLogin(req, self.reqid):
+        self.login_pending = not self.reqUserLogin(req, self.reqid)
+        if not self.login_pending:
             self.reqid += 1
             self.gateway.observe_state(market_data_connected=False)
 
@@ -563,6 +575,7 @@ class SoptMdApi(MdApi):
 
     def close(self) -> None:
         """关闭连接"""
+        self.login_pending = False
         if self.connect_status:
             self.connect_status = self.login_status = False
             self.exit()

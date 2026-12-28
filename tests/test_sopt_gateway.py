@@ -553,6 +553,44 @@ def test_invalid_account(ready: SoptTdApi, row: dict) -> None:
     assert states["account_initialized"] is False
 
 
+def test_md_zero_id_pending_login(
+    md_api: SoptMdApi, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    md = md_api
+    md.userid, md.brokerid = "user", "1010"
+    data = {"UserID": md.userid, "BrokerID": md.brokerid}
+    md.onRspUserLogin(data, {}, 0, True)
+    assert not md.login_status
+    md.onFrontConnected()
+    first = md.reqid
+    md.onFrontDisconnected(1)
+    md.onRspUserLogin(data, {}, 0, True)
+    assert not md.login_status
+    md.onFrontConnected()
+    md.onRspUserLogin(data, {}, first, True)
+    md.onRspUserLogin(data, {}, 0, False)
+    assert not md.login_status
+    md.onRspUserLogin(data, {}, 0, True)
+    assert md.login_status
+    md.onRspUserLogin({}, {"ErrorID": 1}, 0, True)
+    assert md.login_status
+
+    md.onFrontDisconnected(1)
+    monkeypatch.setattr(md, "reqUserLogin", lambda *_: -1)
+    md.onFrontConnected()
+    md.onRspUserLogin(data, {}, 0, True)
+    assert not md.login_status
+
+
+@pytest.mark.parametrize("field", ["UserID", "BrokerID"])
+def test_md_zero_id_rejects_foreign_login(md_api: SoptMdApi, field: str) -> None:
+    md_api.onFrontConnected()
+    md_api.onRspUserLogin({field: "foreign"}, {}, 0, True)
+    assert not md_api.login_status
+    md_api.onRspUserLogin({"TradingDay": "20261228"}, {}, 0, True)
+    assert not md_api.login_status
+
+
 def test_md_reconnect_restores_only_live_leases(
     ready: SoptTdApi, recorder: CallRecorder
 ) -> None:
