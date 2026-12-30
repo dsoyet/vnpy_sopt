@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-    <img src ="https://img.shields.io/badge/version-3.7.5.2-blueviolet.svg"/>
+    <img src ="https://img.shields.io/badge/version-3.7.5.2.post1-blueviolet.svg"/>
     <img src ="https://img.shields.io/badge/platform-windows-yellow.svg"/>
     <img src ="https://img.shields.io/badge/python-3.10|3.11|3.12|3.13-blue.svg" />
     <img src ="https://img.shields.io/github/license/vnpy/vnpy.svg?color=orange"/>
@@ -62,3 +62,18 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+### Public record and operation API
+
+Use query_records(*tables) to prioritize reads. record_snapshot(table) accepts
+securities, locked, locks or positions. Check valid before consuming items.
+Only a live empty list proves no holdings. pending describes a refresh while
+completed_at belongs to the last completed batch. Position rows separate
+ordinary and covered volume and availability by direction.
+
+lock_security(exchange, symbol, volume, unlock=False, before_send=save)
+calls save(token) before the SDK request. Persist that token privately with
+the client request. lock_result(token) returns submitted, confirmed, rejected
+or uncertain. A validation failure before save means no submission. After
+save never retry the write. Query locks to reconcile the same trading day.
+send_order and send_covered accept the same callback with a vt_orderid.

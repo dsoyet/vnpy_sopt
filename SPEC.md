@@ -43,3 +43,17 @@ unverifiable requests. Rate limit queries and submissions, pause new risk on
 stale state, disconnection or uncertain results while retaining safe cancels.
 Distinguish acceptance, confirmation, rejection, partial and uncertain results
 from execution and settlement. Never automatically exercise or resubmit.
+
+Expose record_snapshot(table) for securities, locked, locks and positions,
+with normalized rows, trading day, completion time and validity. Only a final
+successful current batch may establish an empty result. Schedule periodic
+and requested reads together. Invalidate affected data on submission,
+reports, fills and disconnect. Publish ordinary and covered buckets separately.
+Check active reservations against available holdings and broker freezes.
+SSE covered opens consume locked securities, SZSE uses available securities.
+
+Before native lock/unlock submission allow the caller to persist the business
+key. Resolve submitted, confirmed, rejected and uncertain outcomes by matching
+the investor, day, session, reference and operation details against callbacks
+or complete history. Absence is never rejection. Keep cancellation independent.
+Expose the same pre-send correlation for orders. No automatic replay of writes.

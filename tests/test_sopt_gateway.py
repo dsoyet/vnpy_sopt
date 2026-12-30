@@ -801,3 +801,52 @@ def test_exercise_resources(
     assert sent["ExecOrderRef"] == "7" and sent["Volume"] == 1
     ready.onErrRtnExecOrderInsert(sent, {"ErrorID": 22})
     assert ready.action["status"] == "rejected"
+
+
+@pytest.mark.parametrize("unlock", [False, True])
+def test_lock_recovery(ready, monkeypatch, unlock):
+    enable_trading(ready)
+    gate = ready.gateway
+    sent = []
+    tokens = []
+    for method in ("reqQryLockPosition", "reqQrySecInvestorPosition", "reqQryLock"):
+        monkeypatch.setattr(ready, method, lambda *_: 0)
+    monkeypatch.setattr(ready, "reqLockInsert", lambda data, _: sent.append(data) or 0)
+    table = "locked" if unlock else "securities"
+    assert gate.record_snapshot(table)["state"] == "uninitialized"
+
+    def query(name):
+        ready.next_query = 0
+        gate.query_records(name)
+        ready.poll()
+        return ready.reqid
+
+    callback = ready.onRspQryLockPosition if unlock else ready.onRspQrySecInvestorPosition
+    row = dict(ready.identity(), ExchangeID="SSE", InstrumentID="510050", Volume=100,
+               FrozenVolume=10, UnderlyingInstrID="510050", Position=100, TotalFrozen=10)
+    old = query(table)
+    callback(row, {}, old, False)
+    assert gate.record_snapshot(table)["items"] is None
+    callback({}, {"ErrorID": 1}, old, True)
+    assert gate.record_snapshot(table)["state"] == "failed"
+    callback({}, {}, query(table), True)
+    assert gate.record_snapshot(table)["items"] == []
+    callback(row, {}, query(table), True)
+    assert gate.record_snapshot(table)["items"][0]["available"] == 90
+    gate.lock_security(Exchange.SSE, "510050", 90, unlock=unlock, before_send=tokens.append)
+    token, = tokens
+    assert gate.lock_result(token) == "submitted"
+    assert gate.record_snapshot(table)["state"] == "invalid"
+    ready.onFrontDisconnected(1)
+    assert gate.lock_result(token) == "uncertain"
+    login(ready)
+    ready.onRspQryInstrument(instrument(), {}, ready.reqid, True)
+    ready.orders_ready = ready.trades_ready = True
+    report = dict(sent[0], FrontID=1, SessionID=2, TradingDay=ready.day, LockStatus="b")
+    i = query("locks")
+    ready.onRspQryLock(report, {}, i, False)
+    assert gate.lock_result(token) == "uncertain"
+    ready.onRspQryLock({}, {}, i, True)
+    assert gate.lock_result(token) == "confirmed"
+    assert gate.record_snapshot("locks")["items"][0]["kind"] == token["kind"]
+    assert len(sent) == 1

@@ -1,4 +1,4 @@
-project('vnpy_sopt', 'cpp', version: '3.7.5.2+pro', license: 'MIT',
+project('vnpy_sopt', 'cpp', version: '3.7.5.2.post1+pro', license: 'MIT',
         meson_version: '>=1.7.0', default_options: ['cpp_std=c++17', 'buildtype=release'])
 
 if host_machine.system() != 'windows' or host_machine.cpu_family() != 'x86_64'

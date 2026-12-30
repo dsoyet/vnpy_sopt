@@ -194,7 +194,7 @@ class SoptGateway(BaseGateway):
         self.td_api: SoptTdApi = SoptTdApi(self)
         self.md_api: SoptMdApi = SoptMdApi(self)
 
-        self.count: int = 0
+        self.on_records: Callable = lambda table, snapshot: None
         self.closed = False
         self.trading_day: str | None = None
         self.contracts: dict[str, ContractData] = {}
@@ -287,9 +287,11 @@ class SoptGateway(BaseGateway):
         """订阅行情"""
         self.md_api.subscribe(req)
 
-    def send_order(self, req: OrderRequest) -> str:
+    def send_order(
+        self, req: OrderRequest, *, before_send: Callable | None = None
+    ) -> str:
         """委托下单"""
-        return cast(str, self.td_api.send_order(req))
+        return cast(str, self.td_api.send_order(req, before_send=before_send))
 
     def cancel_order(self, req: CancelRequest) -> None:
         """委托撤单"""
@@ -305,11 +307,27 @@ class SoptGateway(BaseGateway):
     def query_records(self, *tables: str) -> None:
         self.td_api.synchronize(*tables)
 
+    def record_snapshot(self, table: str) -> dict:
+        return self.td_api.record_snapshot(table)
+
+    def lock_result(self, token: dict) -> str:
+        return self.td_api.lock_result(token)
+
     def lock_security(
-        self, exchange: Exchange, symbol: str, volume: int, *, unlock: bool = False
+        self,
+        exchange: Exchange,
+        symbol: str,
+        volume: int,
+        *,
+        unlock: bool = False,
+        before_send: Callable | None = None,
     ) -> int:
         return self.td_api.submit(
-            "unlock" if unlock else "lock", exchange, symbol, volume
+            "unlock" if unlock else "lock",
+            exchange,
+            symbol,
+            volume,
+            before_send=before_send,
         )
 
     def exercise(self, exchange: Exchange, symbol: str, volume: int) -> int:
@@ -320,8 +338,10 @@ class SoptGateway(BaseGateway):
     ) -> int:
         return self.td_api.submit("withdraw", exchange, symbol, volume, original)
 
-    def send_covered(self, req: OrderRequest) -> str:
-        return self.td_api.send_order(req, covered=True)
+    def send_covered(
+        self, req: OrderRequest, *, before_send: Callable | None = None
+    ) -> str:
+        return self.td_api.send_order(req, covered=True, before_send=before_send)
 
     def active_orders(self) -> list[OrderData]:
         with self.td_api.lock:
@@ -362,20 +382,8 @@ class SoptGateway(BaseGateway):
         if self.closed:
             return
         self.td_api.poll()
-        if self.td_api.refresh:
-            return
-        self.count += 1
-        if self.count < 2:
-            return
-        self.count = 0
-
-        func: Callable[[], None] = self.query_functions.pop(0)
-        func()
-        self.query_functions.append(func)
 
     def init_query(self) -> None:
-        """初始化查询任务"""
-        self.query_functions: list = [self.query_account, self.query_position]
         self.event_engine.register(EVENT_TIMER, self.process_timer_event)
 
 
@@ -609,6 +617,10 @@ class SoptTdApi(TdApi):
         self.uncertain: set[str] = set()
         self.rules: dict = {}
         self.refresh: list[str] = []
+        self.completed: dict[str, str] = {}
+        self.failed: set[str] = set()
+        self.lock_ops: dict[str, dict] = {}
+        self.lock_deadline = 0.0
         self.require_md = False
         self.failure = ""
         self.contract_inited: bool = False
@@ -643,6 +655,10 @@ class SoptTdApi(TdApi):
         self.publish: Callable | None = None
 
     def invalidate(self) -> None:
+        self.failed.clear()
+        for op in self.lock_ops.values():
+            if op["status"] == "submitted":
+                op["status"] = "uncertain"
         self.snapshots.clear()
         self.updated.clear()
         self.invalidated = monotonic()
@@ -722,6 +738,7 @@ class SoptTdApi(TdApi):
     def fail(self) -> None:
         stage, self.pending = self.pending, ""
         self.updated.pop(stage, None)
+        self.failed.add(stage)
         self.failure = stage
         self.rows.clear()
         if self.publish:
@@ -753,7 +770,10 @@ class SoptTdApi(TdApi):
 
     @serialized
     def onRspError(self, error: dict, reqid: int, last: bool) -> None:
-        if self.action.get("request") == reqid:
+        if self.action.get("request") == reqid and self.action.get("status") in (
+            "submitted",
+            "uncertain",
+        ):
             self.action.update(status="uncertain", error=error.get("ErrorID"))
         if self.pending and reqid == self.pending_id:
             self.fail()
@@ -794,6 +814,8 @@ class SoptTdApi(TdApi):
             self.fail()
             return
         if self.day != day:
+            self.completed.clear()
+            self.lock_ops.clear()
             self.orders.clear()
             self.trades.clear()
             self.references.clear()
@@ -828,6 +850,11 @@ class SoptTdApi(TdApi):
 
     @serialized
     def poll(self) -> None:
+        if self.lock_deadline and monotonic() >= self.lock_deadline:
+            self.lock_deadline = 0.0
+            for op in self.lock_ops.values():
+                if op["status"] == "submitted":
+                    op["status"] = "uncertain"
         if self.pending and monotonic() >= self.deadline:
             self.fail()
         if not self.settled or self.pending or monotonic() < self.next_query:
@@ -838,7 +865,9 @@ class SoptTdApi(TdApi):
             self.request("orders", self.reqQryOrder, self.identity())
         elif not self.trades_ready:
             self.request("trades", self.reqQryTrade, self.identity())
-        elif self.refresh:
+        else:
+            if not self.refresh:
+                self.refresh.extend(self.periodic)
             table = self.refresh.pop(0)
             if table == "accounts":
                 self.query_account()
@@ -912,12 +941,22 @@ class SoptTdApi(TdApi):
         except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError):
             self.fail()
             return
+        if table in self.periodic and self.started < self.invalidated:
+            self.fail()
+            return
+        self.failed.discard(table)
         rows, self.rows = self.rows, {}
         self.pending = ""
         if table in self.queries:
+            if table == "locks":
+                for row in rows.values():
+                    self.resolve_lock(row)
             self.snapshots[table] = rows
-            if self.started >= self.invalidated:
+            if self.started >= self.invalidated or table == "locks":
                 self.updated[table] = self.started
+                self.completed[table] = datetime.now(CHINA_TZ).isoformat()
+                if table != "exercises":
+                    self.gateway.on_records(table, self.record_snapshot(table))
             return
         if table == "orders":
             for order, sysid in rows.values():
@@ -967,8 +1006,8 @@ class SoptTdApi(TdApi):
 
         if publish and publish(emit):
             self.snapshots[table] = rows
-            if self.started >= self.invalidated:
-                self.updated[table] = self.started
+            self.updated[table] = self.started
+            self.completed[table] = datetime.now(CHINA_TZ).isoformat()
             flag = "account_initialized" if account else "positions_initialized"
             self.gateway.observe_state(**{flag: True}, error_code=None)
 
@@ -1040,6 +1079,13 @@ class SoptTdApi(TdApi):
         bucket = pos.extra.setdefault(data["HedgeFlag"], {"volume": 0, "available": 0})
         bucket["volume"] += volume
         bucket["available"] += max(0, volume - frozen)
+        holdings = pos.extra.setdefault("holdings", {})
+        holding = {
+            THOST_FTDC_HF_Speculation: "ordinary",
+            sdk.THOST_FTDC_HF_Covered: "covered",
+        }.get(data["HedgeFlag"])
+        if holding:
+            holdings[holding] = bucket
         # Only speculative single legs can close through ordinary orders.
         pos.frozen += (
             min(volume, frozen)
@@ -1343,6 +1389,7 @@ class SoptTdApi(TdApi):
 
             self.connect_status = True
 
+    periodic = ("accounts", "positions", "securities", "locked", "locks")
     queries = {
         "locked": "reqQryLockPosition",
         "locks": "reqQryLock",
@@ -1352,7 +1399,7 @@ class SoptTdApi(TdApi):
 
     @serialized
     def synchronize(self, *tables: str) -> None:
-        if self.refresh or not self.trades_ready:
+        if not self.trades_ready:
             raise RuntimeError("SYNC_NOT_READY")
         for table in tables:
             if table not in ("accounts", "positions") and table not in self.queries:
@@ -1360,7 +1407,7 @@ class SoptTdApi(TdApi):
         self.failure = ""
         for table in tables:
             self.updated.pop(table, None)
-        self.refresh.extend(tables)
+        self.refresh = list(dict.fromkeys((*tables, *self.refresh)))
 
     def add_record(self, data: dict) -> None:
         market = EXCHANGE_SOPT2VT[data["ExchangeID"]].value
@@ -1384,7 +1431,130 @@ class SoptTdApi(TdApi):
                 quantity(data[name])
         if key in self.rows:
             raise ValueError
-        self.rows[key] = data.copy()
+        self.rows[key] = self.lock_row(data) if self.pending == "locks" else data.copy()
+
+    @serialized
+    def record_snapshot(self, table: str) -> dict:
+        if table not in self.periodic or table == "accounts":
+            raise ValueError(table)
+        state = "invalid" if table in self.completed else "uninitialized"
+        if table in self.failed:
+            state = "failed"
+        elif table in self.updated:
+            state = (
+                "live"
+                if monotonic() - self.updated[table] <= self.max_age
+                else "invalid"
+            )
+        result = dict(
+            state=state,
+            trading_day=self.gateway.trading_day,
+            completed_at=self.completed.get(table),
+            pending=self.pending == table,
+            valid=state == "live",
+            items=None,
+        )
+        if state != "live":
+            return result
+        items = []
+        for key, row in self.snapshots[table].items():
+            if table == "locks":
+                items.append(row.copy())
+            elif table == "positions":
+                items.extend(
+                    dict(
+                        vt_symbol=row.vt_symbol,
+                        direction=row.direction.name,
+                        holding=holding,
+                        **values,
+                    )
+                    for holding, values in row.extra["holdings"].items()
+                )
+            else:
+                volume, frozen = (
+                    (row["Position"], row["TotalFrozen"])
+                    if table == "securities"
+                    else (row["Volume"], row["FrozenVolume"])
+                )
+                items.append(
+                    dict(
+                        vt_symbol=".".join(reversed(key)),
+                        volume=volume,
+                        frozen=frozen,
+                        available=max(0, volume - frozen),
+                    )
+                )
+        return dict(result, items=items)
+
+    def lock_row(self, data: dict) -> dict:
+        kind = {sdk.THOST_FTDC_LCKT_Lock: "lock", sdk.THOST_FTDC_LCKT_Unlock: "unlock"}[
+            data["LockType"]
+        ]
+        if (
+            not data["LockRef"]
+            or not quantity(data["Volume"])
+            or not data["InstrumentID"]
+        ):
+            raise ValueError
+        status = {"a": "submitted", "b": "confirmed", "c": "rejected"}.get(
+            data["LockStatus"], "uncertain"
+        )
+        if data.get("OrderSubmitStatus") == sdk.THOST_FTDC_OSS_InsertRejected:
+            status = "rejected"
+        return dict(
+            id=f"{data['FrontID']}_{data['SessionID']}_{data['LockRef']}",
+            trading_day=data["TradingDay"],
+            kind=kind,
+            market=data["ExchangeID"],
+            symbol=data["InstrumentID"],
+            volume=data["Volume"],
+            status=status,
+        )
+
+    def token(self, op: dict) -> dict:
+        return {
+            "investor": self.userid,
+            "broker": self.brokerid,
+            **{
+                k: op[k]
+                for k in ("id", "trading_day", "kind", "market", "symbol", "volume")
+            },
+        }
+
+    def resolve_lock(self, row: dict) -> None:
+        op = self.lock_ops.get(row["id"])
+        if (
+            not op
+            or self.token(op) != self.token(row)
+            or op["status"] in ("confirmed", "rejected")
+        ):
+            return
+        if row["status"] in ("confirmed", "rejected"):
+            self.uncertain.discard(op["kind"] + ":" + op["id"])
+            self.updated.clear()
+            self.invalidated = monotonic()
+        if row["status"] != "submitted" or monotonic() < self.lock_deadline:
+            op["status"] = row["status"]
+
+    @serialized
+    def lock_result(self, token: dict) -> str:
+        if token["trading_day"] != self.day or not self.login_status:
+            return "uncertain"
+        op = self.lock_ops.get(token["id"])
+        if op and self.token(op) == token:
+            return op["status"]
+        if (
+            "locks" in self.updated
+            and monotonic() - self.updated["locks"] <= self.max_age
+        ):
+            row = self.snapshots["locks"].get(token["id"])
+            if (
+                row
+                and self.token(row) == token
+                and row["status"] in ("confirmed", "rejected")
+            ):
+                return row["status"]
+        return "uncertain"
 
     def onRspQryLockPosition(
         self, data: dict, error: dict, reqid: int, last: bool
@@ -1449,7 +1619,25 @@ class SoptTdApi(TdApi):
             free = row["Volume"] - row["FrozenVolume"]
         else:
             free = row["Position"] - row["TotalFrozen"]
-        if free < needed:
+        reserved = 0
+        for order in self.orders.values():
+            if (
+                not order.is_active()
+                or order.exchange.value != market
+                or order.offset != Offset.OPEN
+            ):
+                continue
+            c = self.gateway.contracts[order.symbol]
+            if (
+                c.option_portfolio == symbol + "_O"
+                and order.direction == Direction.SHORT
+                and (order.extra or {}).get("hedge")
+                in ("", None, sdk.THOST_FTDC_HF_Covered)
+                and (table == "locked" or market == Exchange.SZSE.value)
+            ):
+                reserved += (order.volume - order.traded) * c.size
+        total = row["Volume"] if table == "locked" else row["Position"]
+        if min(free, total - reserved) < needed:
             raise PermissionError("INSUFFICIENT_SECURITY")
 
     @serialized
@@ -1460,6 +1648,7 @@ class SoptTdApi(TdApi):
         symbol: str,
         volume: int,
         original: str = "",
+        before_send: Callable | None = None,
     ) -> int:
         market = exchange.value
         if (
@@ -1574,7 +1763,8 @@ class SoptTdApi(TdApi):
         self.throttle()
         self.reqid += 1
         self.order_ref += 1
-        self.action = dict(
+        op = dict(
+            trading_day=self.day,
             kind=kind,
             request=self.reqid,
             id=f"{front}_{session}_{ref}",
@@ -1583,11 +1773,22 @@ class SoptTdApi(TdApi):
             volume=volume,
             status="uncertain",
         )
+        locking = kind in ("lock", "unlock")
+        if locking:
+            if before_send:
+                before_send(self.token(op))
+            self.lock_ops[op["id"]] = op
+            self.lock_deadline = monotonic() + 30
+            self.synchronize("locks", "accounts", "positions", "locked", "securities")
+        self.action = op
         self.updated.clear()
         self.invalidated = monotonic()
-        self.uncertain.add(kind + ":" + self.action["id"])
-        if send(payload, self.reqid):
+        self.uncertain.add(kind + ":" + op["id"])
+        result = send(payload, self.reqid)
+        if result:
             raise RuntimeError("SUBMISSION_UNCONFIRMED")
+        if locking and result == 0 and op["status"] == "uncertain":
+            op["status"] = "submitted"
         return self.reqid
 
     @serialized
@@ -1600,18 +1801,22 @@ class SoptTdApi(TdApi):
             or any(data.get(k) != v for k, v in self.identity().items())
         ):
             return
-        ref = data.get("LockRef" if locking else "ExecOrderRef")
+        if locking:
+            try:
+                row = self.lock_row(data)
+            except (KeyError, TypeError, ValueError):
+                return
+            self.resolve_lock(row)
+            self.updated.clear()
+            self.invalidated = monotonic()
+            return
+        ref = data.get("ExecOrderRef")
         if (
-            act.get("kind")
-            not in (("lock", "unlock") if locking else ("exercise", "withdraw"))
+            act.get("kind") not in ("exercise", "withdraw")
             or act["id"] != f"{data.get('FrontID')}_{data.get('SessionID')}_{ref}"
             or data.get("InstrumentID") != act["symbol"]
             or data.get("ExchangeID") != act["market"]
             or data.get("Volume") != act["volume"]
-            or (
-                locking
-                and data.get("LockType") != ("1" if act["kind"] == "lock" else "2")
-            )
             or (
                 act["kind"] != "withdraw"
                 and data.get("RequestID") not in (None, 0, act["request"])
@@ -1624,10 +1829,6 @@ class SoptTdApi(TdApi):
             sdk.THOST_FTDC_OSS_CancelRejected,
         ):
             state = "rejected"
-        elif locking:
-            state = {"a": "submitted", "b": "confirmed", "c": "rejected"}.get(
-                data.get("LockStatus"), "uncertain"
-            )
         else:
             result = data.get("ExecResult")
             state = (
@@ -1650,7 +1851,7 @@ class SoptTdApi(TdApi):
         act.update(
             status=state,
             submit=submit,
-            result=data.get("LockStatus" if locking else "ExecResult"),
+            result=data.get("ExecResult"),
         )
         self.updated.clear()
         self.invalidated = monotonic()
@@ -1663,18 +1864,21 @@ class SoptTdApi(TdApi):
 
     @serialized
     def action_error(self, data: dict, error: dict, reqid: int, last: bool) -> None:
+        act = next(
+            (op for op in self.lock_ops.values() if op["request"] == reqid), self.action
+        )
         if (
-            self.action.get("request") == reqid
-            and self.action.get("status") in ("submitted", "uncertain")
+            act.get("request") == reqid
+            and act.get("status") in ("submitted", "uncertain")
             and self.matches(data)
             and error.get("ErrorID")
         ):
-            if self.action["kind"] in ("lock", "unlock", "exercise", "withdraw"):
+            if act["kind"] in ("lock", "unlock", "exercise", "withdraw"):
                 ref = data.get("LockRef") or data.get("ExecOrderRef")
-                if ref and ref != self.action["id"].split("_")[-1]:
+                if ref and ref != act["id"].split("_")[-1]:
                     return
-            self.uncertain.discard(self.action["kind"] + ":" + self.action["id"])
-            self.action.update(status="rejected", error=error["ErrorID"])
+            self.uncertain.discard(act["kind"] + ":" + act["id"])
+            act.update(status="rejected", error=error["ErrorID"])
 
     def action_return(self, data: dict, error: dict) -> None:
         self.action_error(data, error, data.get("RequestID"), True)
@@ -1685,7 +1889,12 @@ class SoptTdApi(TdApi):
     )
 
     @serialized
-    def send_order(self, req: OrderRequest, covered: bool = False) -> str:
+    def send_order(
+        self,
+        req: OrderRequest,
+        covered: bool = False,
+        before_send: Callable | None = None,
+    ) -> str:
         contract = self.gateway.contracts.get(req.symbol)
         if (
             not self.contract_inited
@@ -1701,9 +1910,11 @@ class SoptTdApi(TdApi):
         )
         hedge = sdk.THOST_FTDC_HF_Covered if covered else THOST_FTDC_HF_Speculation
         if covered:
-            if contract.option_type != OptionType.CALL or (
-                req.offset == Offset.OPEN
-            ) != (req.direction == Direction.SHORT):
+            if (
+                not quantity(contract.size)
+                or contract.option_type != OptionType.CALL
+                or (req.offset == Offset.OPEN) != (req.direction == Direction.SHORT)
+            ):
                 raise ValueError("INVALID_COVERED_ORDER")
             if req.offset == Offset.OPEN:
                 market = req.exchange.value
@@ -1718,7 +1929,17 @@ class SoptTdApi(TdApi):
             side = (
                 Direction.SHORT if req.direction == Direction.LONG else Direction.LONG
             )
-            if self.holding(contract, side, hedge)["available"] < req.volume:
+            bucket = self.holding(contract, side, hedge)
+            reserved = sum(
+                o.volume - o.traded
+                for o in self.orders.values()
+                if o.is_active()
+                and o.vt_symbol == req.vt_symbol
+                and o.direction == req.direction
+                and o.offset == Offset.CLOSE
+                and (o.extra or {}).get("hedge") in ("", None, hedge)
+            )
+            if min(bucket["available"], bucket["volume"] - reserved) < req.volume:
                 raise PermissionError("INSUFFICIENT_POSITION")
         self.throttle()
         self.order_ref += 1
@@ -1756,6 +1977,8 @@ class SoptTdApi(TdApi):
         order = req.create_order_data(orderid, self.gateway_name)
         vars(order)["trading_day"] = self.day
         order.extra = {"hedge": hedge}
+        if before_send:
+            before_send(order.vt_orderid)
         self.action = dict(
             kind="covered" if covered else "order",
             id=orderid,
